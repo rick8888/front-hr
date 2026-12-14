@@ -90,6 +90,44 @@ export const dependentApi = {
   },
 };
 
+export const periodClosureApi = {
+  async list() {
+    const { data } = await apiClient.get("/payroll/period-closures");
+    return unwrapList(data);
+  },
+  async status(period) {
+    const { data } = await apiClient.get("/payroll/period-closures/status", { params: { period } });
+    return unwrapResource(data);
+  },
+  async close(period) {
+    const { data } = await apiClient.post("/payroll/period-closures", { period });
+    return unwrapResource(data);
+  },
+  async reopen(id, reason) {
+    const { data } = await apiClient.post(`/payroll/period-closures/${id}/reopen`, { reason });
+    return unwrapResource(data);
+  },
+};
+
+export const retroAdjustmentApi = {
+  async list(params = {}) {
+    const { data } = await apiClient.get("/payroll/retro-adjustments", { params });
+    return unwrapList(data);
+  },
+  async preview(payload) {
+    const { data } = await apiClient.post("/payroll/retro-adjustments/preview", payload);
+    return unwrapResource(data);
+  },
+  async apply(payload) {
+    const { data } = await apiClient.post("/payroll/retro-adjustments", payload);
+    return unwrapResource(data);
+  },
+  async cancel(id) {
+    const { data } = await apiClient.post(`/payroll/retro-adjustments/${id}/cancel`);
+    return unwrapResource(data);
+  },
+};
+
 export const accountingExportApi = {
   async preview(period) {
     const { data } = await apiClient.get("/payroll/accounting-export", { params: { period } });
