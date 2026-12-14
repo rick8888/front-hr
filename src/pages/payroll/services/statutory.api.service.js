@@ -139,6 +139,22 @@ export const simulatorApi = {
   },
 };
 
+export const annualSummaryApi = {
+  async book(year) {
+    const { data } = await apiClient.get("/payroll/annual-summary", { params: { year } });
+    return unwrapResource(data);
+  },
+  async downloadCsv(year) {
+    await downloadFile(`/payroll/annual-summary/csv?year=${encodeURIComponent(year)}`, `livre-de-paie-${year}.csv`);
+  },
+  async downloadCertificate(employeeId, year, matricule) {
+    await downloadFile(
+      `/payroll/annual-summary/employees/${employeeId}/certificate?year=${encodeURIComponent(year)}`,
+      `attestation-remunerations-${matricule || employeeId}-${year}.pdf`,
+    );
+  },
+};
+
 export const accountingExportApi = {
   async preview(period) {
     const { data } = await apiClient.get("/payroll/accounting-export", { params: { period } });
