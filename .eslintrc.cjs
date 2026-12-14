@@ -4,7 +4,7 @@ module.exports = {
   env: { browser: true, es2022: true, node: true },
   parserOptions: { ecmaVersion: "latest", sourceType: "module" },
   extends: ["eslint:recommended", "plugin:vue/vue3-essential"],
-  ignorePatterns: ["dist/", "node_modules/", "public/", "coverage/"],
+  ignorePatterns: ["dist/", "node_modules/", "public/", "coverage/", "test-results/", "playwright-report/"],
   rules: {
     // Bloquant : vraies erreurs (variables non définies, code mort dangereux…).
     "no-undef": "error",
