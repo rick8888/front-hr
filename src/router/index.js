@@ -40,6 +40,7 @@ import PayrollPaymentBatches from "../pages/payroll/PayrollPaymentBatches.vue";
 import PayrollFinalSettlements from "../pages/payroll/PayrollFinalSettlements.vue";
 import PayrollAccountingExport from "../pages/payroll/PayrollAccountingExport.vue";
 import PayrollClosures from "../pages/payroll/PayrollClosures.vue";
+import PayrollSalarySimulator from "../pages/payroll/PayrollSalarySimulator.vue";
 import TenantDeadlines from "../pages/tenant/TenantDeadlines.vue";
 import Settings from "../pages/Settings.vue";
 import LeaveRequests from "../pages/LeaveRequests.vue";
@@ -546,6 +547,12 @@ const routes = [
         name: "PayrollClosures",
         component: PayrollClosures,
         meta: { titleKey: "statutory.closure.title" },
+      },
+      {
+        path: "salary-simulator",
+        name: "PayrollSalarySimulator",
+        component: PayrollSalarySimulator,
+        meta: { titleKey: "statutory.simulator.title" },
       },
     ],
   },

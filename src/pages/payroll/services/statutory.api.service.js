@@ -128,6 +128,17 @@ export const retroAdjustmentApi = {
   },
 };
 
+export const simulatorApi = {
+  async components() {
+    const { data } = await apiClient.get("/payroll/simulator/components");
+    return unwrapList(data);
+  },
+  async simulate(payload) {
+    const { data } = await apiClient.post("/payroll/simulator", payload);
+    return unwrapResource(data);
+  },
+};
+
 export const accountingExportApi = {
   async preview(period) {
     const { data } = await apiClient.get("/payroll/accounting-export", { params: { period } });

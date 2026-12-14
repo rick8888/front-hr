@@ -558,6 +558,7 @@ const payrollSubItems = computed(() => {
     { id: "pfs", labelKey: "nav.payroll.finalSettlements", path: "/payroll/final-settlements" },
     { id: "pacc", labelKey: "nav.payroll.accountingExport", path: "/payroll/accounting-export" },
     { id: "pclo", labelKey: "nav.payroll.closures", path: "/payroll/closures" },
+    { id: "psim", labelKey: "nav.payroll.salarySimulator", path: "/payroll/salary-simulator" },
     { type: "group", labelKey: "nav.payroll.setup", id: "pg-setup" },
     { id: "pc", labelKey: "nav.payroll.components", path: "/payroll/components" },
     { id: "pm", labelKey: "nav.payroll.modifiers", path: "/payroll/modifiers" },
