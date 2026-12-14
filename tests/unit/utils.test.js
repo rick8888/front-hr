@@ -11,7 +11,8 @@ describe("parseApiError", () => {
 
   it("reprend le message métier (422) puis l'erreur réseau", () => {
     expect(parseApiError({ response: { data: { message: "La période 2026-09 est clôturée." } } })).toBe("La période 2026-09 est clôturée.");
-    expect(parseApiError(new Error("Network Error"))).toBe("Network Error");
+    expect(parseApiError(new Error("Network Error"))).toBe("Pas de connexion au serveur. Vérifiez votre réseau puis réessayez.");
+    expect(parseApiError(new Error("timeout of 1000ms exceeded"))).toBe("timeout of 1000ms exceeded");
     expect(parseApiError(undefined)).toBe("Une erreur est survenue.");
   });
 });

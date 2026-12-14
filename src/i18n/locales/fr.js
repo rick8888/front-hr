@@ -1128,4 +1128,6 @@ export default {
 
   "settings.title": "Paramètres",
   "settings.subtitle": "Configuration de votre société",
+  "offline.noNetwork": "Hors connexion : les données affichées peuvent ne pas être à jour. Les modifications seront possibles au retour du réseau.",
+  "offline.staleData": "Hors connexion : données enregistrées le {date}. Elles seront actualisées au retour du réseau.",
 };

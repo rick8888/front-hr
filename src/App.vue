@@ -1,5 +1,6 @@
 <template>
   <div id="app" class="min-h-screen bg-neutral-50">
+    <OfflineBanner />
     <AppLayout v-if="usesStandardLayout">
       <RouterView />
     </AppLayout>
@@ -14,6 +15,7 @@ import { useAuthStore } from "./stores/authStore";
 import { useEntityStatusCatalogStore } from "./stores/entityStatusCatalog.store.js";
 import { isPublicPath } from "./router/publicRoutes.js";
 import AppLayout from "./components/layout/AppLayout.vue";
+import OfflineBanner from "./components/common/OfflineBanner.vue";
 
 const route = useRoute();
 const router = useRouter();

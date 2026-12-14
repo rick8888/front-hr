@@ -1128,4 +1128,6 @@ export default {
 
   "settings.title": "Settings",
   "settings.subtitle": "Company configuration",
+  "offline.noNetwork": "Offline: displayed data may be outdated. Changes will be possible once the network is back.",
+  "offline.staleData": "Offline: data saved on {date}. It will refresh once the network is back.",
 };

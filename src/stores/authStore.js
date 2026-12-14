@@ -3,6 +3,7 @@ import { ref, computed } from "vue";
 import { authApiService } from "../services/auth.api.service.js";
 import { ensureCsrfCookie } from "../services/api.js";
 import { clearToken, hasSessionHint, setToken } from "../services/authSession.js";
+import { clearOfflineCache } from "../services/offline/offlineCache.js";
 
 function normalizeRole(role) {
   if (role === "employee") return "employe";
@@ -80,7 +81,11 @@ export const useAuthStore = defineStore("auth", () => {
       user.value = mapApiUser(apiUser);
       isAuthenticated.value = true;
       persistUser();
-    } catch {
+    } catch (error) {
+      // Sans réseau (aucune réponse du serveur), on garde la session locale :
+      // le libre-service reste consultable hors-ligne. Seul un refus explicite
+      // du serveur (401, 403…) déconnecte.
+      if (!error?.response) return;
       logout();
     }
   }
@@ -106,6 +111,7 @@ export const useAuthStore = defineStore("auth", () => {
     clearToken();
     localStorage.removeItem("rememberMe");
     localStorage.removeItem("user");
+    await clearOfflineCache();
   }
 
   async function initAuth() {

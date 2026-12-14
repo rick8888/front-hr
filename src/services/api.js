@@ -1,5 +1,7 @@
 import axios from "axios";
 import { clearToken, getToken, isCookieAuth } from "./authSession.js";
+import { cacheKeyFor, clearOfflineCache, readCached, writeCached } from "./offline/offlineCache.js";
+import { markOnline, markServedFromCache } from "./offline/offlineState.js";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
@@ -38,14 +40,46 @@ apiClient.interceptors.request.use(
 
 // Add response interceptor
 apiClient.interceptors.response.use(
-  (response) => response,
-  (error) => {
+  async (response) => {
+    markOnline();
+    const key = cacheKeyFor(response.config);
+    if (key) {
+      const headers = {
+        "content-type": response.headers?.["content-type"],
+        "content-disposition": response.headers?.["content-disposition"],
+      };
+      // L'échec d'écriture du cache ne doit jamais bloquer l'écran.
+      writeCached(key, response.data, headers).catch(() => {});
+    }
+    return response;
+  },
+  async (error) => {
+    // Pas de réponse du serveur (réseau coupé) : on sert la dernière copie
+    // enregistrée des lectures du libre-service, si elle existe.
+    if (!error.response && error.config) {
+      const key = cacheKeyFor(error.config);
+      const cached = key ? await readCached(key) : null;
+      if (cached) {
+        markServedFromCache(cached.cachedAt);
+        return {
+          data: cached.data,
+          status: 200,
+          statusText: "OK (hors-ligne)",
+          headers: cached.headers || {},
+          config: error.config,
+          offline: true,
+          cachedAt: cached.cachedAt,
+        };
+      }
+    }
+
     if (
       error.response?.status === 401 &&
       !error.config?.skipAuthRedirect
     ) {
       clearToken();
       localStorage.removeItem("user");
+      clearOfflineCache();
       const path = window.location.pathname;
       if (path !== "/" && !path.startsWith("/login")) {
         window.location.href = "/login";
