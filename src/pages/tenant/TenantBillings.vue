@@ -8,28 +8,6 @@
         <p class="mt-2 text-sm text-neutral-500">
           {{ t("tenant.billings.subtitle") }}
         </p>
-        <div class="mt-4 flex justify-center">
-          <RouterLink
-            to="/tenant/invoices"
-            class="inline-flex items-center gap-2 rounded-md bg-secondary-100/80 px-4 py-2 text-sm font-semibold text-[#7c7cf8] transition-colors hover:bg-secondary-200/70"
-          >
-            <svg
-              class="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
-            {{ t("tenant.billings.viewInvoices") }}
-          </RouterLink>
-        </div>
       </header>
 
       <div
@@ -67,7 +45,9 @@
         v-model:search-query="searchQuery"
         :rows="filteredRows"
         :loading="loading"
-        @action="onRowAction"
+        :downloading-id="downloadingId"
+        @view="onView"
+        @download="onDownload"
       />
     </div>
   </div>
@@ -79,12 +59,14 @@ import { useRouter } from "vue-router";
 import TenantBillingsKpiCard from "../../components/tenant/TenantBillingsKpiCard.vue";
 import TenantPaymentHistoryCard from "../../components/tenant/TenantPaymentHistoryCard.vue";
 import { useTenantBillings } from "../../composables/useTenantBillings.js";
+import { tenantInvoicesApiService } from "./services/tenant-invoices.api.service.js";
 import { useI18n } from "../../i18n/index.js";
 
 const router = useRouter();
 const { t } = useI18n();
 const { loading, error, kpis, rows, load } = useTenantBillings();
 const searchQuery = ref("");
+const downloadingId = ref(null);
 
 const filteredRows = computed(() => {
   const q = searchQuery.value.trim().toLowerCase();
@@ -105,12 +87,29 @@ const filteredRows = computed(() => {
   });
 });
 
-function onRowAction(row) {
+function onView(row) {
   if (!row?.invoiceId) return;
   router.push({
-    name: "TenantInvoiceView",
+    name: "TenantBillingInvoiceView",
     params: { id: row.invoiceId },
   });
+}
+
+async function onDownload(row) {
+  if (!row?.invoiceId) return;
+  downloadingId.value = row.invoiceId;
+  error.value = "";
+  try {
+    const fallback = `${row.invoiceNumber || `invoice-${row.invoiceId}`}.pdf`;
+    await tenantInvoicesApiService.downloadInvoicePdf(row.invoiceId, fallback);
+  } catch (e) {
+    error.value =
+      e.message ||
+      e.response?.data?.message ||
+      t("tenant.invoices.downloadError");
+  } finally {
+    downloadingId.value = null;
+  }
 }
 
 onMounted(() => {

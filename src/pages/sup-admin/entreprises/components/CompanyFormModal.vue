@@ -67,6 +67,37 @@
               <label class="mb-1 block text-sm font-medium text-neutral-800">N° TVA / Identifiant fiscal</label>
               <input v-model="form.vat_number" type="text" class="input-base w-full" placeholder="ex: FR12345678901" />
             </div>
+            <template v-if="showCnssFields">
+              <div>
+                <label class="mb-1 block text-sm font-medium text-neutral-800">N° affiliation CNSS</label>
+                <input
+                  v-model="form.cnss_affiliation_number"
+                  type="text"
+                  :inputmode="selectedCountryCode === 'MA' ? 'numeric' : 'text'"
+                  maxlength="11"
+                  class="input-base w-full"
+                  :placeholder="cnssAffiliationPlaceholder"
+                />
+                <p v-if="errors.cnss_affiliation_number" class="mt-1 text-xs text-red-600">
+                  {{ errors.cnss_affiliation_number }}
+                </p>
+                <p v-else class="mt-1 text-xs text-neutral-400">{{ cnssAffiliationHelp }}</p>
+              </div>
+              <div v-if="selectedCountryCode === 'MA'">
+                <label class="mb-1 block text-sm font-medium text-neutral-800">Code ville CNSS</label>
+                <input
+                  v-model="form.cnss_city_code"
+                  type="text"
+                  inputmode="numeric"
+                  maxlength="3"
+                  class="input-base w-full"
+                  placeholder="1 à 3 chiffres (ex: 01)"
+                />
+                <p v-if="errors.cnss_city_code" class="mt-1 text-xs text-red-600">
+                  {{ errors.cnss_city_code }}
+                </p>
+              </div>
+            </template>
             <div>
               <label class="mb-1 block text-sm font-medium text-neutral-800">Secteur d'activité</label>
               <select v-model="form.industry" class="input-base w-full">
@@ -485,6 +516,8 @@ const emptyForm = () => ({
   legal_form: "SARL",
   registration_number: "",
   vat_number: "",
+  cnss_affiliation_number: "",
+  cnss_city_code: "",
   industry: "Services",
   founded_at: "",
   country_id: null,
@@ -503,6 +536,24 @@ const emptyForm = () => ({
 const form = reactive(emptyForm());
 const errors = reactive({});
 
+const selectedCountryCode = computed(() => {
+  const country = props.countries.find((c) => c.id === form.country_id);
+  return String(country?.code || "").toUpperCase();
+});
+const showCnssFields = computed(() =>
+  ["MA", "CD"].includes(selectedCountryCode.value)
+);
+const cnssAffiliationPlaceholder = computed(() =>
+  selectedCountryCode.value === "CD"
+    ? "11 caractères (ex: AB123456789)"
+    : "7 chiffres (ex: 1234567)"
+);
+const cnssAffiliationHelp = computed(() =>
+  selectedCountryCode.value === "CD"
+    ? "Requis pour les exports DMFP (e-declaration.cnss.cd)."
+    : "Requis pour les exports DAMANCOM / BDS."
+);
+
 function resetErrors() {
   Object.keys(errors).forEach((k) => delete errors[k]);
 }
@@ -515,6 +566,8 @@ function mapCompanyToForm(company) {
     legal_form: company.legal_form ?? "SARL",
     registration_number: company.registration_number ?? "",
     vat_number: company.vat_number ?? "",
+    cnss_affiliation_number: company.cnss_affiliation_number ?? "",
+    cnss_city_code: company.cnss_city_code ?? "",
     industry: company.industry ?? "Services",
     founded_at: company.founded_at ?? "",
     country_id: company.country_id ?? null,
@@ -580,7 +633,7 @@ function onCountryChange() {
 }
 
 const tabErrorMap = {
-  legal: ["name", "code"],
+  legal: ["name", "code", "cnss_affiliation_number", "cnss_city_code"],
   settings: ["country_id"],
   address: [],
   contact: [
@@ -616,6 +669,26 @@ function validate() {
     errors.country_id = "Le pays est obligatoire.";
     valid = false;
     firstErrorTab ??= "settings";
+  }
+  if (showCnssFields.value) {
+    const affiliation = String(form.cnss_affiliation_number || "").replace(/[\s-]+/g, "");
+    const cityCode = String(form.cnss_city_code || "").replace(/\D+/g, "");
+    if (affiliation) {
+      if (selectedCountryCode.value === "CD" && affiliation.length !== 11) {
+        errors.cnss_affiliation_number = "Le n° d'affiliation CNSS RDC doit contenir 11 caractères.";
+        valid = false;
+        firstErrorTab ??= "legal";
+      } else if (selectedCountryCode.value === "MA" && !/^\d{7}$/.test(affiliation)) {
+        errors.cnss_affiliation_number = "Le n° d'affiliation CNSS doit contenir 7 chiffres.";
+        valid = false;
+        firstErrorTab ??= "legal";
+      }
+    }
+    if (selectedCountryCode.value === "MA" && cityCode && (cityCode.length < 1 || cityCode.length > 3)) {
+      errors.cnss_city_code = "Le code ville CNSS doit contenir 1 à 3 chiffres.";
+      valid = false;
+      firstErrorTab ??= "legal";
+    }
   }
   if (!form.primary_contact.first_name.trim()) {
     errors["primary_contact.first_name"] = "Le prénom est obligatoire.";
@@ -688,6 +761,18 @@ function submit() {
     legal_form: form.legal_form,
     registration_number: form.registration_number.trim(),
     vat_number: form.vat_number.trim(),
+    ...(showCnssFields.value
+      ? {
+          cnss_affiliation_number:
+            String(form.cnss_affiliation_number || "").replace(/[\s-]+/g, "") || null,
+          ...(selectedCountryCode.value === "MA"
+            ? {
+                cnss_city_code:
+                  String(form.cnss_city_code || "").replace(/\D+/g, "") || null,
+              }
+            : {}),
+        }
+      : {}),
     industry: form.industry,
     founded_at: form.founded_at || null,
     country_id: form.country_id,

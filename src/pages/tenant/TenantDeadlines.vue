@@ -25,16 +25,61 @@
         {{ store.error }}
       </div>
 
-      <section class="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+      <nav class="flex gap-2 border-b border-neutral-200" role="tablist" aria-label="Sections des déclarations">
+        <button
+          id="declarations-tab"
+          type="button"
+          role="tab"
+          class="border-b-2 px-4 py-3 text-sm font-semibold transition-colors"
+          :class="activeTab === 'declarations' ? 'border-primary-600 text-primary-700' : 'border-transparent text-neutral-500 hover:text-neutral-800'"
+          :aria-selected="activeTab === 'declarations'"
+          aria-controls="declarations-panel"
+          @click="activeTab = 'declarations'"
+        >
+          Déclarations
+        </button>
+        <button
+          id="calendar-tab"
+          type="button"
+          role="tab"
+          class="border-b-2 px-4 py-3 text-sm font-semibold transition-colors"
+          :class="activeTab === 'calendar' ? 'border-primary-600 text-primary-700' : 'border-transparent text-neutral-500 hover:text-neutral-800'"
+          :aria-selected="activeTab === 'calendar'"
+          aria-controls="calendar-panel"
+          @click="activeTab = 'calendar'"
+        >
+          Calendrier des échéances
+        </button>
+        <button
+          id="evolution-tab"
+          type="button"
+          role="tab"
+          class="border-b-2 px-4 py-3 text-sm font-semibold transition-colors"
+          :class="activeTab === 'evolution' ? 'border-primary-600 text-primary-700' : 'border-transparent text-neutral-500 hover:text-neutral-800'"
+          :aria-selected="activeTab === 'evolution'"
+          aria-controls="evolution-panel"
+          @click="activeTab = 'evolution'"
+        >
+          Évolution
+        </button>
+      </nav>
+
+      <section
+        v-if="activeTab === 'declarations'"
+        id="declarations-panel"
+        role="tabpanel"
+        aria-labelledby="declarations-tab"
+        class="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5"
+      >
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <h2 class="text-base font-semibold text-neutral-900">Montants estimés à reverser</h2>
             <p class="mt-1 text-xs text-neutral-500">
-              Retenues salariales et cotisations patronales issues des bulletins du mois.
+              Retenues salariales et cotisations patronales calculées sur la période de référence de chaque obligation.
             </p>
           </div>
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <label for="declaration-period" class="text-sm font-medium text-neutral-700">Mois</label>
+            <label for="declaration-period" class="text-sm font-medium text-neutral-700">Mois d’échéance</label>
             <input
               id="declaration-period"
               v-model="store.reportPeriod"
@@ -65,8 +110,15 @@
         </div>
         <template v-else-if="store.report">
           <p class="mt-4 text-xs text-neutral-500">
-            {{ store.report.payroll_count }} bulletin(s) calculé(s), validé(s) ou payé(s) pris en compte.
+            {{ store.report.payroll_count }} bulletin(s) calculé(s), validé(s) ou payé(s) pris en compte pour les périodes de référence.
           </p>
+          <div
+            v-if="store.report.unmapped_obligations?.length"
+            class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
+          >
+            Certaines obligations ne peuvent pas être intégrées au rapport, car leur fréquence et leur période de référence ne sont pas compatibles :
+            {{ store.report.unmapped_obligations.map((obligation) => obligation.name).join(", ") }}.
+          </div>
           <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <article
               v-for="row in store.report.obligations"
@@ -77,6 +129,12 @@
                 <div>
                   <h3 class="text-sm font-semibold text-neutral-800">{{ row.authority || row.name }}</h3>
                   <p class="mt-0.5 text-xs text-neutral-500">{{ row.name }}</p>
+                  <p class="mt-1 text-[11px] text-neutral-500">
+                    Référence {{ row.reference_period_label }} — échéance {{ formatFrenchDate(row.due_date) }}
+                  </p>
+                  <p v-if="row.missing_payroll_periods?.length" class="mt-1 text-[11px] font-medium text-amber-700">
+                    Bulletins manquants : {{ row.missing_payroll_periods.join(", ") }}. Montant à confirmer.
+                  </p>
                 </div>
                 <span
                   class="rounded-md px-2 py-0.5 text-xs font-semibold"
@@ -88,29 +146,253 @@
               <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-200 pt-3">
                 <p
                   class="text-xs font-medium"
-                  :class="row.payment.is_paid ? 'text-emerald-700' : 'text-neutral-500'"
+                  :class="row.payment.status === 'paid' ? 'text-emerald-700' : row.payment.status === 'partial' ? 'text-amber-700' : 'text-neutral-500'"
                 >
-                  {{ row.payment.is_paid ? `Payée le ${formatDateTime(row.payment.paid_at)}` : "Paiement non enregistré" }}
-                  <span v-if="row.payment.paid_by"> par {{ row.payment.paid_by }}</span>
+                  {{ paymentStatusLabel(row.payment.status) }}
                 </p>
                 <button
                   type="button"
-                  class="rounded-md px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-                  :class="row.payment.is_paid
-                    ? 'border border-neutral-300 bg-white text-neutral-700 hover:bg-neutral-50'
-                    : 'bg-emerald-600 text-white hover:bg-emerald-700'"
-                  :disabled="store.paymentUpdating[row.id]"
-                  @click="store.updateDeclarationPayment(row)"
+                  role="switch"
+                  class="inline-flex items-center gap-2 rounded-md px-1 py-0.5 text-xs font-semibold transition-colors disabled:opacity-60"
+                  :class="row.payment.status === 'paid' ? 'text-emerald-700' : 'text-neutral-600'"
+                  :aria-checked="row.payment.status === 'paid'"
+                  :aria-label="row.payment.status === 'paid' ? 'Marquer comme non soldé' : 'Marquer comme soldé'"
+                  :disabled="store.paymentUpdating[row.id] || store.paymentSaving[row.id]"
+                  @click="togglePaymentSettlement(row)"
                 >
-                  {{
-                    store.paymentUpdating[row.id]
-                      ? "Enregistrement…"
-                      : row.payment.is_paid
-                        ? "Annuler le paiement"
-                        : "Marquer comme payée"
-                  }}
+                  <span
+                    class="relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors"
+                    :class="row.payment.status === 'paid' ? 'bg-emerald-600' : 'bg-neutral-300'"
+                  >
+                    <span
+                      class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform"
+                      :class="row.payment.status === 'paid' ? 'translate-x-4' : 'translate-x-0.5'"
+                    />
+                  </span>
+                  <span>
+                    {{
+                      store.paymentUpdating[row.id]
+                        ? "Mise à jour…"
+                        : row.payment.status === "paid"
+                          ? "Soldé"
+                          : "Non soldé"
+                    }}
+                  </span>
                 </button>
               </div>
+              <div v-if="paymentFormOpen[row.id] && row.payment.status !== 'paid'" class="mt-3 rounded-lg border border-emerald-200 bg-white p-3">
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <label class="text-xs font-medium text-neutral-700">
+                    Montant payé
+                    <input
+                      v-model="paymentForms[row.id].amount"
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      required
+                      class="input-base mt-1 w-full text-sm"
+                    />
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700">
+                    Devise
+                    <input
+                      v-model.trim="paymentForms[row.id].currency"
+                      type="text"
+                      maxlength="3"
+                      placeholder="MAD"
+                      required
+                      class="input-base mt-1 w-full text-sm uppercase"
+                    />
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700">
+                    Date du paiement
+                    <input
+                      v-model="paymentForms[row.id].paid_at"
+                      type="datetime-local"
+                      required
+                      class="input-base mt-1 w-full text-sm"
+                    />
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700">
+                    Référence du paiement
+                    <input
+                      v-model.trim="paymentForms[row.id].reference"
+                      type="text"
+                      maxlength="120"
+                      class="input-base mt-1 w-full text-sm"
+                    />
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700 sm:col-span-2">
+                    Justificatif (PDF ou image, 10 Mo max.)
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      class="mt-1 block w-full text-xs text-neutral-600"
+                      @change="setPaymentProof(row.id, $event)"
+                    />
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700 sm:col-span-2">
+                    Note (facultative)
+                    <textarea
+                      v-model.trim="paymentForms[row.id].notes"
+                      rows="2"
+                      maxlength="2000"
+                      class="input-base mt-1 w-full text-sm"
+                    />
+                  </label>
+                </div>
+                <div class="mt-3 flex justify-end gap-2">
+                  <button type="button" class="rounded-md border border-neutral-300 px-3 py-1.5 text-xs" @click="paymentFormOpen[row.id] = false">
+                    Annuler
+                  </button>
+                  <button
+                    type="button"
+                    class="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+                    :disabled="store.paymentSaving[row.id] || !paymentForms[row.id].amount || !paymentForms[row.id].currency || !paymentForms[row.id].paid_at"
+                    @click="savePayment(row)"
+                  >
+                    {{ store.paymentSaving[row.id] ? "Enregistrement…" : "Enregistrer le paiement" }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 border-t border-neutral-200 pt-3">
+                <h4 class="text-xs font-semibold uppercase text-neutral-600">État du dépôt</h4>
+                <div class="mt-2 grid gap-2 sm:grid-cols-2">
+                  <label class="text-xs font-medium text-neutral-700">
+                    Statut
+                    <select v-model="filingForms[row.id].status" class="input-base mt-1 w-full text-sm">
+                      <option
+                        v-for="status in filingStatuses(row.filing.status)"
+                        :key="status.value"
+                        :value="status.value"
+                      >
+                        {{ status.label }}
+                      </option>
+                    </select>
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700">
+                    Référence de l’organisme
+                    <input
+                      v-model.trim="filingForms[row.id].external_reference"
+                      type="text"
+                      maxlength="120"
+                      class="input-base mt-1 w-full text-sm"
+                    />
+                  </label>
+                  <label v-if="filingForms[row.id].status === 'rejected'" class="text-xs font-medium text-neutral-700 sm:col-span-2">
+                    Motif du rejet
+                    <textarea
+                      v-model.trim="filingForms[row.id].rejection_reason"
+                      rows="2"
+                      required
+                      maxlength="5000"
+                      class="input-base mt-1 w-full text-sm"
+                    />
+                  </label>
+                  <label class="text-xs font-medium text-neutral-700 sm:col-span-2">
+                    Accusé de dépôt ou document (PDF ou image, 10 Mo max.)
+                    <input
+                      type="file"
+                      accept=".pdf,.jpg,.jpeg,.png"
+                      class="mt-1 block w-full text-xs text-neutral-600"
+                      @change="setSubmissionFile(row.id, $event)"
+                    />
+                  </label>
+                </div>
+                <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    v-if="row.filing.id && row.filing.has_file"
+                    type="button"
+                    class="text-xs font-medium text-primary-700 hover:underline"
+                    @click="store.downloadDeclarationFile(`/compliance-declarations/${row.filing.id}/submission-file`, `declaration-${row.code}-${store.reportPeriod}.pdf`)"
+                  >
+                    Télécharger le document de dépôt
+                  </button>
+                  <button
+                    type="button"
+                    class="ml-auto rounded-md bg-primary-600 px-3 py-1.5 text-xs font-semibold text-white disabled:opacity-60"
+                    :disabled="store.filingUpdating[row.id] || (filingForms[row.id].status === 'rejected' && !filingForms[row.id].rejection_reason)"
+                    @click="saveFiling(row)"
+                  >
+                    {{ store.filingUpdating[row.id] ? "Enregistrement…" : "Enregistrer le dépôt" }}
+                  </button>
+                </div>
+              </div>
+
+              <div class="mt-4 border-t border-neutral-200 pt-3 space-y-2">
+                <div class="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    class="rounded-md border border-primary-300 px-3 py-1.5 text-xs font-semibold text-primary-700 hover:bg-primary-50 disabled:opacity-60"
+                    :disabled="store.receiptLoading[row.id]"
+                    @click="previewReceipt(row)"
+                  >
+                    {{ store.receiptLoading[row.id] ? "Génération du reçu…" : "Visualiser le reçu BravoRH" }}
+                  </button>
+                </div>
+
+                <div
+                  v-if="supportsPreetabli(row)"
+                  class="rounded-md border border-sky-200 bg-sky-50/60 p-3"
+                >
+                  <p class="text-xs font-semibold text-sky-900">Préétabli AFFEBDS (DAMANCOM)</p>
+                  <p v-if="row.preetabli?.has_file" class="mt-1 text-[11px] text-sky-800">
+                    Importé : {{ row.preetabli.source_filename || "fichier" }}
+                    — {{ row.preetabli.insured_count ?? 0 }} assuré(s)
+                    <span v-if="row.preetabli.period_token"> · {{ row.preetabli.period_token }}</span>
+                  </p>
+                  <p v-else class="mt-1 text-[11px] text-sky-800">
+                    Obligatoire pour une déclaration principale DS_. Sans fichier → export DSC_ (entrants).
+                  </p>
+                  <label class="mt-2 inline-flex items-center gap-2 text-xs font-medium text-sky-900">
+                    <input
+                      type="file"
+                      accept=".txt,text/plain"
+                      class="block w-full text-xs"
+                      :disabled="store.preetabliUploading[row.id]"
+                      @change="onPreetabliSelected(row, $event)"
+                    />
+                  </label>
+                  <p v-if="store.preetabliUploading[row.id]" class="mt-1 text-[11px] text-sky-700">Import en cours…</p>
+                </div>
+
+                <div class="flex flex-wrap items-end gap-2">
+                  <label class="text-[11px] font-medium text-neutral-600">
+                    Export officiel
+                    <select
+                      v-model="exportFormats[row.id]"
+                      class="input-base mt-1 block min-w-[14rem] text-xs"
+                      :disabled="store.exportLoading[row.id] || !row.is_calculable"
+                    >
+                      <option
+                        v-for="fmt in availableFormats(row)"
+                        :key="fmt.id"
+                        :value="fmt.id"
+                        :disabled="!fmt.available"
+                      >
+                        {{ fmt.label }}{{ fmt.available ? "" : " (indisponible)" }}
+                      </option>
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    class="rounded-md border border-neutral-300 px-3 py-1.5 text-xs font-semibold text-neutral-700 hover:bg-neutral-100 disabled:opacity-60"
+                    :disabled="store.exportLoading[row.id] || !row.is_calculable || !selectedFormatAvailable(row)"
+                    @click="downloadExport(row)"
+                  >
+                    {{ store.exportLoading[row.id] ? "Export…" : "Télécharger" }}
+                  </button>
+                </div>
+                <p v-if="exportNotices[row.id]" class="text-[11px] text-amber-700">
+                  {{ exportNotices[row.id] }}
+                </p>
+                <p class="text-[11px] text-neutral-500">
+                  CSV / XML workfile toujours disponibles. Formats officiels selon le pays :
+                  BDS / XML IR (Maroc), DMFP CNSS / annexe IPR (RDC).
+                </p>
+              </div>
+
               <template v-if="row.is_calculable">
                 <div v-for="amount in row.amounts" :key="amount.currency" class="mt-3">
                   <p class="text-lg font-bold text-neutral-900">
@@ -120,6 +402,11 @@
                     Salarié : {{ formatAmount(amount.employee, amount.currency) }}
                     <span aria-hidden="true">·</span>
                     Employeur : {{ formatAmount(amount.employer, amount.currency) }}
+                  </p>
+                  <p class="mt-1 text-xs font-medium text-neutral-700">
+                    Payé : {{ formatAmount(amount.paid, amount.currency) }}
+                    <span aria-hidden="true">·</span>
+                    Solde : {{ amount.is_complete ? formatAmount(amount.remaining, amount.currency) : "À confirmer" }}
                   </p>
                   <p v-if="amount.missing_employer_codes.length" class="mt-1 text-xs text-amber-700">
                     Part patronale absente des lignes de paie pour : {{ amount.missing_employer_codes.join(", ") }}.
@@ -132,6 +419,53 @@
               <p v-if="row.is_calculable && !row.amounts.length" class="mt-3 text-xs text-neutral-500">
                 Aucune paie disponible pour ce mois.
               </p>
+              <details v-if="row.payment.payments.length" class="mt-4 border-t border-neutral-200 pt-3">
+                <summary class="cursor-pointer text-xs font-semibold text-neutral-700">Justificatifs de paiement</summary>
+                <div v-if="row.payment.payments.length" class="mt-2 space-y-2">
+                  <div v-for="payment in row.payment.payments" :key="payment.id" class="rounded-md bg-white p-2 text-xs">
+                    <p class="font-medium text-neutral-800">
+                      {{ formatAmount(payment.amount, payment.currency) }} — {{ formatDateTime(payment.paid_at) }}
+                    </p>
+                    <p v-if="payment.reference" class="mt-0.5 text-neutral-500">Référence : {{ payment.reference }}</p>
+                    <p v-if="payment.paid_by" class="text-neutral-500">Saisi par {{ payment.paid_by }}</p>
+                    <button
+                      v-if="payment.has_proof"
+                      type="button"
+                      class="mt-1 font-medium text-primary-700 hover:underline"
+                      @click="store.downloadDeclarationFile(`/compliance-declarations/${row.filing.id}/payments/${payment.id}/proof`, `justificatif-${payment.id}`)"
+                    >
+                      Télécharger le justificatif
+                    </button>
+                  </div>
+                </div>
+              </details>
+              <section class="mt-4 border-t border-neutral-200 pt-3">
+                <h4 class="text-xs font-semibold uppercase text-neutral-600">
+                  Historique de la déclaration
+                  <span class="ml-1 font-normal normal-case text-neutral-500">({{ row.history.length }} action{{ row.history.length > 1 ? "s" : "" }})</span>
+                </h4>
+                <ol v-if="row.history.length" class="mt-3 space-y-3 border-l border-neutral-200 pl-3">
+                  <li
+                    v-for="(event, index) in row.history"
+                    :key="`${event.created_at}-${index}`"
+                    class="relative text-xs text-neutral-600"
+                  >
+                    <span class="absolute -left-[17px] top-1 h-2 w-2 rounded-full bg-primary-500" aria-hidden="true" />
+                    <p class="font-medium text-neutral-800">{{ historyEventLabel(event.event) }}</p>
+                    <p v-if="historyEventDetails(event)" class="mt-0.5 whitespace-pre-line">
+                      {{ historyEventDetails(event) }}
+                    </p>
+                    <p class="mt-0.5 text-neutral-500">
+                      <span v-if="event.user">{{ event.user }}</span>
+                      <span v-if="event.user && event.created_at"> · </span>
+                      <span v-if="event.created_at">{{ formatDateTime(event.created_at) }}</span>
+                    </p>
+                  </li>
+                </ol>
+                <p v-else class="mt-2 text-xs text-neutral-500">
+                  Aucune action enregistrée pour cette déclaration.
+                </p>
+              </section>
             </article>
           </div>
           <div class="mt-4 border-t border-neutral-200 pt-4">
@@ -157,6 +491,13 @@
         </template>
       </section>
 
+      <div
+        v-else-if="activeTab === 'calendar'"
+        id="calendar-panel"
+        role="tabpanel"
+        aria-labelledby="calendar-tab"
+        class="space-y-6"
+      >
       <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <KpiCard
           title="Ce mois-ci"
@@ -284,6 +625,13 @@
               </td>
               <td class="px-4 py-3 text-sm">
                 <span
+                  v-if="row.status === 'paid'"
+                  class="font-medium text-emerald-700"
+                >
+                  Réglée
+                </span>
+                <span
+                  v-else
                   :class="row.days_until < 0 ? 'text-red-600 font-medium' : row.days_until <= 7 ? 'text-amber-700 font-medium' : 'text-neutral-600'"
                 >
                   <template v-if="row.days_until < 0">J+{{ Math.abs(row.days_until) }} de retard</template>
@@ -308,16 +656,64 @@
         v-if="!store.loading && store.obligations.length"
         class="rounded-lg border border-neutral-200 bg-neutral-50/60 px-4 py-3 text-xs text-neutral-500"
       >
-        Les statuts sont calculés à partir des échéances configurées pour le pays de l’entreprise.
-        Ce rapport ne confirme pas le dépôt effectif des déclarations.
+        Les délais calendaires viennent des échéances du pays. Dès qu’un règlement est enregistré
+        dans le rapport de déclaration pour la même période, le statut passe à « Payée ».
       </div>
+      </div>
+
+      <div
+        v-else-if="activeTab === 'evolution'"
+        id="evolution-panel"
+        role="tabpanel"
+        aria-labelledby="evolution-tab"
+      >
+        <ComplianceEvolutionPanel :active="activeTab === 'evolution'" />
+      </div>
+    </div>
+    <div
+      v-if="receiptPreview"
+      class="fixed inset-0 z-[100] flex items-center justify-center bg-neutral-950/60 p-3 backdrop-blur-sm sm:p-6"
+      @click.self="closeReceiptPreview"
+    >
+      <section
+        class="flex h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-xl"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="receipt-preview-title"
+      >
+        <header class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
+          <div>
+            <h2 id="receipt-preview-title" class="text-base font-semibold text-neutral-900">Reçu de suivi BravoRH</h2>
+            <p class="text-xs text-neutral-500">Document interne — ne remplace pas l’accusé officiel de l’organisme.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a
+              :href="receiptPreview.url"
+              :download="receiptPreview.filename"
+              class="rounded-md bg-primary-600 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-700"
+            >
+              Télécharger pour joindre au dossier
+            </a>
+            <button
+              type="button"
+              class="rounded-md border border-neutral-300 px-3 py-2 text-xs font-medium text-neutral-700"
+              @click="closeReceiptPreview"
+            >
+              Fermer
+            </button>
+          </div>
+        </header>
+        <iframe :src="receiptPreview.url" :title="receiptPreview.filename" class="min-h-0 flex-1" />
+      </section>
     </div>
   </div>
 </template>
 
 <script setup>
-import { onMounted } from "vue";
+import { onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import KpiCard from "../../components/common/KpiCard.vue";
+import ComplianceEvolutionPanel from "./components/ComplianceEvolutionPanel.vue";
 import TableCard from "../../components/common/TableCard.vue";
 import { typeLabel } from "../../data/compliance-obligation/index.js";
 import {
@@ -331,6 +727,50 @@ const props = defineProps({
 });
 
 const store = useMyDeadlinesStore();
+const route = useRoute();
+const allowedTabs = new Set(["declarations", "calendar", "evolution"]);
+const initialTab = allowedTabs.has(String(route.query.tab))
+  ? String(route.query.tab)
+  : "declarations";
+
+const activeTab = ref(initialTab);
+const filingForms = reactive({});
+const paymentForms = reactive({});
+const paymentFormOpen = ref({});
+const exportFormats = reactive({});
+const exportNotices = reactive({});
+const receiptPreview = ref(null);
+
+watch(
+  () => store.report,
+  (report) => {
+    for (const row of report?.obligations ?? []) {
+      filingForms[row.id] = {
+        status: row.filing.status,
+        external_reference: row.filing.external_reference ?? "",
+        rejection_reason: row.filing.rejection_reason ?? "",
+        file: null,
+      };
+      if (!paymentForms[row.id]) {
+        const firstAmount = row.amounts[0];
+        paymentForms[row.id] = {
+          amount: firstAmount?.remaining > 0 ? String(firstAmount.remaining) : "",
+          currency: firstAmount?.currency ?? "",
+          paid_at: dateTimeLocalNow(),
+          reference: "",
+          notes: "",
+          proof: null,
+        };
+      }
+      if (!exportFormats[row.id]) {
+        const preferred = availableFormats(row).find((fmt) => fmt.available && fmt.id !== "csv")
+          ?? availableFormats(row).find((fmt) => fmt.available);
+        exportFormats[row.id] = preferred?.id ?? "csv";
+      }
+    }
+  },
+  { immediate: true },
+);
 
 const typeTabs = [
   { id: "all", label: "Toutes" },
@@ -344,6 +784,8 @@ function statusClass(status) {
     grace: "bg-orange-50 text-orange-800",
     due_soon: "bg-amber-50 text-amber-800",
     upcoming: "bg-emerald-50 text-emerald-800",
+    paid: "bg-emerald-50 text-emerald-800",
+    partial: "bg-amber-50 text-amber-800",
   }[status] ?? "bg-neutral-100 text-neutral-600";
 }
 
@@ -367,5 +809,190 @@ function formatDateTime(value) {
   }).format(new Date(value));
 }
 
+function dateTimeLocalNow() {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0, 16);
+}
+
+function availableFormats(row) {
+  const formats = row.export_formats ?? [];
+  if (formats.length) return formats;
+  return [
+    { id: "csv", label: "CSV nominatif", available: true },
+    { id: "xml", label: "XML workfile (audit)", available: true },
+  ];
+}
+
+function selectedFormatAvailable(row) {
+  const selected = exportFormats[row.id] ?? "csv";
+  return availableFormats(row).some((fmt) => fmt.id === selected && fmt.available);
+}
+
+function supportsPreetabli(row) {
+  return availableFormats(row).some((fmt) => fmt.id === "ma_bds" && fmt.available);
+}
+
+async function onPreetabliSelected(row, event) {
+  const file = event.target.files?.[0];
+  event.target.value = "";
+  if (!file) return;
+  const result = await store.uploadPreetabli(row, file);
+  if (result?.preetabli) {
+    exportFormats[row.id] = "ma_bds";
+    exportNotices[row.id] = `Préétabli importé (${result.preetabli.insured_count} assuré(s)). Vous pouvez télécharger le BDS principal DS_.`;
+  }
+}
+
+async function downloadExport(row) {
+  const format = exportFormats[row.id] ?? "csv";
+  const result = await store.downloadOfficialExport(row, format);
+  if (!result) return;
+  const bits = [];
+  if (result.notice) bits.push(result.notice);
+  if (result.warningsCount > 0) bits.push(`${result.warningsCount} avertissement(s) côté serveur.`);
+  exportNotices[row.id] = bits.join(" ");
+}
+
+function paymentStatusLabel(status) {
+  return {
+    paid: "Paiement soldé",
+    partial: "Paiement partiel",
+    unpaid: "Paiement non enregistré",
+  }[status] ?? "Paiement non enregistré";
+}
+
+function filingStatuses(current) {
+  const available = {
+    draft: ["draft", "generated", "submitted"],
+    generated: ["generated", "submitted", "draft"],
+    submitted: ["submitted", "accepted", "rejected"],
+    accepted: ["accepted"],
+    rejected: ["rejected", "generated", "submitted"],
+  }[current] ?? ["draft"];
+  const labels = {
+    draft: "À préparer",
+    generated: "Prête à déposer",
+    submitted: "Soumise",
+    accepted: "Acceptée",
+    rejected: "Rejetée",
+  };
+  return available.map((value) => ({ value, label: labels[value] }));
+}
+
+function historyEventLabel(event) {
+  return {
+    filing_status_changed: "Statut de dépôt modifié",
+    payment_recorded: "Règlement enregistré",
+    payment_marked_legacy: "Paiement marqué payé",
+    payment_unmarked_legacy: "Marquage de paiement annulé",
+    preetabli_imported: "Préétabli AFFEBDS importé",
+  }[event] ?? event;
+}
+
+function historyEventDetails(event) {
+  const details = event.details ?? {};
+  if (event.event === "filing_status_changed") {
+    const labels = {
+      draft: "À préparer",
+      generated: "Prête à déposer",
+      submitted: "Soumise",
+      accepted: "Acceptée",
+      rejected: "Rejetée",
+    };
+    const from = labels[details.from] ?? details.from;
+    const to = labels[details.to] ?? details.to;
+    return [
+      from || to ? `${from || "—"} → ${to || "—"}` : null,
+      details.external_reference ? `Référence : ${details.external_reference}` : null,
+      details.rejection_reason ? `Motif : ${details.rejection_reason}` : null,
+    ].filter(Boolean).join(" · ");
+  }
+  if (event.event === "payment_recorded") {
+    return [
+      details.amount != null
+        ? formatAmount(details.amount, details.currency || "")
+        : null,
+      details.reference ? `Référence : ${details.reference}` : null,
+    ].filter(Boolean).join(" · ");
+  }
+  return "";
+}
+
+function openPaymentForm(row) {
+  const amount = row.amounts[0];
+  paymentForms[row.id] = {
+    ...paymentForms[row.id],
+    amount: amount?.remaining > 0 ? String(amount.remaining) : "",
+    currency: amount?.currency ?? "",
+    paid_at: dateTimeLocalNow(),
+    proof: null,
+  };
+  paymentFormOpen.value[row.id] = true;
+}
+
+async function togglePaymentSettlement(row) {
+  if (row.payment.status === "paid") {
+    paymentFormOpen.value[row.id] = false;
+    await store.updateDeclarationPayment(row);
+    return;
+  }
+
+  // Passage à soldé : formulaire détaillé si un solde reste à saisir, sinon bascule rapide.
+  const hasRemaining = (row.amounts || []).some((amount) => Number(amount.remaining) > 0);
+  if (hasRemaining) {
+    openPaymentForm(row);
+    return;
+  }
+  await store.updateDeclarationPayment(row);
+}
+
+function setSubmissionFile(id, event) {
+  filingForms[id].file = event.target.files?.[0] ?? null;
+}
+
+function setPaymentProof(id, event) {
+  paymentForms[id].proof = event.target.files?.[0] ?? null;
+}
+
+async function saveFiling(row) {
+  const form = filingForms[row.id];
+  await store.updateDeclarationFiling(row, {
+    status: form.status,
+    externalReference: form.external_reference,
+    rejectionReason: form.rejection_reason,
+    file: form.file,
+  });
+}
+
+async function savePayment(row) {
+  const form = paymentForms[row.id];
+  await store.recordDeclarationPayment(row, {
+    amount: form.amount,
+    currency: form.currency,
+    paidAt: form.paid_at,
+    reference: form.reference,
+    notes: form.notes,
+    proof: form.proof,
+  });
+  if (!store.reportError) paymentFormOpen.value[row.id] = false;
+}
+
+async function previewReceipt(row) {
+  const blob = await store.fetchDeclarationReceipt(row);
+  if (!blob) return;
+  closeReceiptPreview();
+  receiptPreview.value = {
+    url: URL.createObjectURL(blob),
+    filename: `recu-declaration-${row.code}-${store.reportPeriod}.pdf`,
+  };
+}
+
+function closeReceiptPreview() {
+  if (receiptPreview.value?.url) URL.revokeObjectURL(receiptPreview.value.url);
+  receiptPreview.value = null;
+}
+
+onBeforeUnmount(closeReceiptPreview);
 onMounted(() => store.init({ tenantPortal: props.audience === "tenant" }));
 </script>

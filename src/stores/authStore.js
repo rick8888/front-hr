@@ -1,6 +1,8 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { authApiService } from "../services/auth.api.service.js";
+import { ensureCsrfCookie } from "../services/api.js";
+import { clearToken, hasSessionHint, setToken } from "../services/authSession.js";
 
 function normalizeRole(role) {
   if (role === "employee") return "employe";
@@ -54,9 +56,8 @@ export const useAuthStore = defineStore("auth", () => {
 
   function hydrateAuth() {
     const savedUser = localStorage.getItem("user");
-    const token = localStorage.getItem("token");
 
-    if (savedUser && token) {
+    if (savedUser && hasSessionHint()) {
       try {
         const parsed = JSON.parse(savedUser);
         user.value = {
@@ -72,8 +73,7 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   async function validateAuth() {
-    const token = localStorage.getItem("token");
-    if (!token) return;
+    if (!hasSessionHint()) return;
 
     try {
       const apiUser = await authApiService.me();
@@ -86,8 +86,9 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   async function login(credentials) {
+    await ensureCsrfCookie();
     const data = await authApiService.login(credentials);
-    localStorage.setItem("token", data.token);
+    setToken(data.token);
     user.value = mapApiUser(data.user);
     isAuthenticated.value = true;
     persistUser();
@@ -102,7 +103,7 @@ export const useAuthStore = defineStore("auth", () => {
 
     user.value = null;
     isAuthenticated.value = false;
-    localStorage.removeItem("token");
+    clearToken();
     localStorage.removeItem("rememberMe");
     localStorage.removeItem("user");
   }

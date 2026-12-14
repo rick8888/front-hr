@@ -5,11 +5,6 @@
       :breadcrumbs="[{ label: 'Super Admin' }, { label: 'Facturation' }]"
     />
 
-    <p class="mb-4 text-sm text-neutral-500">
-      Suivi et émission des factures d'abonnement — synchronisé avec l'API HR
-      <code class="rounded bg-neutral-100 px-1.5 py-0.5 text-xs">/api/v1/invoices</code>.
-    </p>
-
     <div
       v-if="billingStore.error"
       class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"

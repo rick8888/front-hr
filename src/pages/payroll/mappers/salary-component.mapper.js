@@ -26,6 +26,8 @@ export function mapComponentFromApi(raw) {
     is_statutory: !!raw.is_statutory,
     is_active: raw.is_active !== false,
     depends_on: raw.depends_on ?? null,
+    excluded_tax_codes: Array.isArray(raw.excluded_tax_codes) ? raw.excluded_tax_codes : [],
+    exemption_cap_formula: raw.exemption_cap_formula ?? null,
     description: raw.description ?? null,
   };
 }
@@ -62,8 +64,18 @@ export function mapComponentToApi(form) {
     affects_gross: isBase ? true : !!form.affects_gross,
     affects_net: isBase ? true : !!form.affects_net,
     is_taxable: isBase ? true : !!form.is_taxable,
+    // Matrice d'assujettissement : cotisations dont l'assiette exclut ce composant.
+    excluded_tax_codes: isBase ? [] : parseTaxCodes(form.excluded_tax_codes),
+    // Plafond d'exonération (ex. logement : BASE_SALARY * 0.3).
+    exemption_cap_formula: isBase ? null : (form.exemption_cap_formula || "").trim() || null,
     is_active: true,
   };
+}
+
+/** "CNSS_RDC, inpp" ou ["CNSS_RDC"] → ["CNSS_RDC", "INPP"] */
+export function parseTaxCodes(value) {
+  const list = Array.isArray(value) ? value : String(value || "").split(/[,;\s]+/);
+  return [...new Set(list.map((c) => String(c).trim().toUpperCase()).filter(Boolean))];
 }
 
 /** Catalogue pour le builder de structure */

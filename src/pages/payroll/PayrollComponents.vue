@@ -587,6 +587,33 @@
                 </label>
               </div>
 
+              <div v-if="!form.base && form.type === 'earning'" class="md:col-span-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-sm font-medium text-neutral-800">
+                    {{ t("admin.payroll.components.form.excludedTaxCodes") }}
+                  </label>
+                  <input
+                    v-model="form.excluded_tax_codes"
+                    type="text"
+                    class="input-base w-full font-mono text-sm"
+                    placeholder="CNSS_RDC, INPP"
+                  />
+                  <p class="mt-1 text-xs text-neutral-500">{{ t("admin.payroll.components.form.excludedTaxCodesHelp") }}</p>
+                </div>
+                <div>
+                  <label class="mb-1 block text-sm font-medium text-neutral-800">
+                    {{ t("admin.payroll.components.form.exemptionCap") }}
+                  </label>
+                  <input
+                    v-model="form.exemption_cap_formula"
+                    type="text"
+                    class="input-base w-full font-mono text-sm"
+                    placeholder="BASE_SALARY * 0.3"
+                  />
+                  <p class="mt-1 text-xs text-neutral-500">{{ t("admin.payroll.components.form.exemptionCapHelp") }}</p>
+                </div>
+              </div>
+
               <label
                 class="inline-flex items-center gap-2 text-sm text-neutral-700 md:col-span-2"
                 :class="systemLocked ? 'cursor-not-allowed opacity-80' : 'cursor-pointer'"
@@ -657,6 +684,8 @@ function emptyForm() {
     affects_gross: true,
     affects_net: true,
     is_taxable: true,
+    excluded_tax_codes: "",
+    exemption_cap_formula: "",
     display_order: 0,
     base: false,
     is_system: false,
@@ -864,6 +893,8 @@ function openEdit(row) {
     affects_gross: raw.affects_gross ?? true,
     affects_net: raw.affects_net ?? true,
     is_taxable: raw.is_taxable ?? true,
+    excluded_tax_codes: (raw.excluded_tax_codes ?? []).join(", "),
+    exemption_cap_formula: raw.exemption_cap_formula ?? "",
     display_order: raw.display_order,
     base: raw.base ?? false,
     is_system: raw.is_system ?? false,

@@ -14,6 +14,11 @@ export const contactRequestsApiService = {
     return data.data ?? data;
   },
 
+  async createTenant(id, payload = {}) {
+    const { data } = await apiClient.post(`/contact-requests/${id}/create-tenant`, payload);
+    return data;
+  },
+
   async remove(id) {
     await apiClient.delete(`/contact-requests/${id}`);
     return true;

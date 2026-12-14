@@ -6,10 +6,6 @@
       home-to="/sup-admin/entreprises"
     />
 
-    <p class="mb-6 text-sm text-neutral-500">
-      Administration globale de l'application : rôles, catalogues, messagerie et intégrations.
-    </p>
-
     <div class="mb-4 lg:hidden">
       <label class="mb-1.5 block text-xs font-medium text-neutral-500">Section</label>
       <select v-model="activeTab" class="input-base w-full text-sm">

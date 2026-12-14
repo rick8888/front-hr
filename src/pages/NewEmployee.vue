@@ -654,6 +654,66 @@
               ></textarea>
             </div>
           </div>
+
+          <!-- Statut fiscal & paiement (paie RDC / Afrique) -->
+          <div class="pt-6 border-t border-neutral-100">
+            <div class="flex items-center gap-2 mb-4 text-sm font-semibold text-secondary-600">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              {{ t("statutory.employee.section") }}
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <FieldLabel>{{ t("statutory.employee.nationality") }}</FieldLabel>
+                <input v-model="form.nationality" maxlength="2" class="input-base text-sm uppercase" placeholder="CD" />
+                <p v-if="errors.nationality" class="text-xs text-error-600 mt-1">{{ errors.nationality }}</p>
+              </div>
+              <div>
+                <FieldLabel>{{ t("statutory.employee.maritalStatus") }}</FieldLabel>
+                <select v-model="form.maritalStatus" class="input-base text-sm">
+                  <option value="">—</option>
+                  <option v-for="m in MARITAL_STATUSES" :key="m" :value="m">{{ t(`statutory.employee.marital.${m}`) }}</option>
+                </select>
+              </div>
+              <label class="md:col-span-2 inline-flex items-center gap-2 text-sm text-neutral-800">
+                <input v-model="form.isExpatriate" type="checkbox" class="rounded border-neutral-300" />
+                {{ t("statutory.employee.expatriate") }}
+              </label>
+              <div>
+                <FieldLabel>{{ t("statutory.employee.paymentMethod") }}</FieldLabel>
+                <select v-model="form.paymentMethod" class="input-base text-sm">
+                  <option v-for="m in PAYMENT_METHODS" :key="m" :value="m">{{ t(`statutory.batches.method.${m}`) }}</option>
+                </select>
+              </div>
+              <div v-if="form.paymentMethod === 'bank'">
+                <FieldLabel>{{ t("statutory.employee.bankAccount") }}</FieldLabel>
+                <input v-model="form.bankAccount" maxlength="64" class="input-base text-sm font-mono" />
+              </div>
+              <template v-if="form.paymentMethod === 'mobile_money'">
+                <div>
+                  <FieldLabel required>{{ t("statutory.employee.mobileOperator") }}</FieldLabel>
+                  <select v-model="form.mobileMoneyOperator" class="input-base text-sm" :class="{ 'border-error-500 ring-1 ring-error-500': errors.mobileMoneyOperator }">
+                    <option value="">—</option>
+                    <option v-for="op in MOBILE_MONEY_OPERATORS" :key="op.id" :value="op.id">{{ op.label }}</option>
+                  </select>
+                  <p v-if="errors.mobileMoneyOperator" class="text-xs text-error-600 mt-1">{{ errors.mobileMoneyOperator }}</p>
+                </div>
+                <div>
+                  <FieldLabel required>{{ t("statutory.employee.mobileNumber") }}</FieldLabel>
+                  <input
+                    v-model="form.mobileMoneyNumber"
+                    maxlength="40"
+                    class="input-base text-sm font-mono"
+                    :class="{ 'border-error-500 ring-1 ring-error-500': errors.mobileMoneyNumber }"
+                    :placeholder="mobileMoneyPlaceholder"
+                  />
+                  <p v-if="errors.mobileMoneyNumber" class="text-xs text-error-600 mt-1">{{ errors.mobileMoneyNumber }}</p>
+                </div>
+              </template>
+            </div>
+            <p class="text-xs text-neutral-400 mt-2">{{ t("statutory.employee.dependentsLater") }}</p>
+          </div>
         </div>
 
         <!-- ============== STEP 3 : Review & Create ============== -->
@@ -709,6 +769,13 @@
           <ReviewSection :title="t('admin.employees.create.probation')" icon="clock">
             <ReviewRow :label="t('admin.employees.create.review.duration')" :value="probationDurationLabel" />
             <ReviewRow :label="t('admin.employees.create.review.endDate')" :value="probationEndDate" />
+          </ReviewSection>
+
+          <ReviewSection :title="t('statutory.employee.section')" icon="lock">
+            <ReviewRow :label="t('statutory.employee.nationality')" :value="form.nationality.toUpperCase()" />
+            <ReviewRow :label="t('statutory.employee.maritalStatus')" :value="form.maritalStatus ? t(`statutory.employee.marital.${form.maritalStatus}`) : ''" />
+            <ReviewRow :label="t('statutory.employee.expatriateShort')" :value="form.isExpatriate ? t('common.yes') : t('common.no')" />
+            <ReviewRow :label="t('statutory.employee.paymentMethod')" :value="paymentSummary" />
           </ReviewSection>
         </div>
       </div>
@@ -805,6 +872,10 @@ import { useI18n } from "../i18n/index.js";
 import { useNewEmployeeResources } from "./employees/composables/useNewEmployeeResources.js";
 import { employeesApiService } from "./employees/services/employees.api.service.js";
 import { parseApiError } from "../utils/apiErrors.js";
+import { MOBILE_MONEY_OPERATORS } from "../config/mobileMoneyOperators.js";
+
+const MARITAL_STATUSES = ["single", "married", "divorced", "widowed", "cohabiting"];
+const PAYMENT_METHODS = ["bank", "mobile_money", "cash"];
 
 const { t } = useI18n();
 const router = useRouter();
@@ -893,6 +964,14 @@ function emptyForm() {
     // Probation
     probationMonths: 0,
     probationNotes: "",
+    // Fiscalité & paiement
+    nationality: "",
+    maritalStatus: "",
+    isExpatriate: false,
+    paymentMethod: "bank",
+    bankAccount: "",
+    mobileMoneyOperator: "",
+    mobileMoneyNumber: "",
   };
 }
 
@@ -914,6 +993,21 @@ const relationships = computed(() => [
 ]);
 
 // === Computeds ===
+
+const mobileMoneyPlaceholder = computed(
+  () => MOBILE_MONEY_OPERATORS.find((op) => op.id === form.value.mobileMoneyOperator)?.phonePlaceholder ?? "+243",
+);
+
+const paymentSummary = computed(() => {
+  const f = form.value;
+  const method = t(`statutory.batches.method.${f.paymentMethod}`);
+  if (f.paymentMethod === "mobile_money") {
+    const op = MOBILE_MONEY_OPERATORS.find((o) => o.id === f.mobileMoneyOperator)?.label ?? "";
+    return [method, op, f.mobileMoneyNumber].filter(Boolean).join(" · ");
+  }
+  if (f.paymentMethod === "bank" && f.bankAccount) return `${method} · ${f.bankAccount}`;
+  return method;
+});
 
 const genderLabel = computed(() => {
   const map = {
@@ -1002,6 +1096,12 @@ function validateStep2() {
     if (!form.value.password || form.value.password.length < 8)
       e.password = t("admin.employees.create.error.passwordMin");
   }
+  if (form.value.nationality && !/^[A-Za-z]{2}$/.test(form.value.nationality.trim()))
+    e.nationality = t("statutory.employee.error.nationality");
+  if (form.value.paymentMethod === "mobile_money") {
+    if (!form.value.mobileMoneyOperator) e.mobileMoneyOperator = t("statutory.employee.error.operatorRequired");
+    if (!form.value.mobileMoneyNumber.trim()) e.mobileMoneyNumber = t("statutory.employee.error.numberRequired");
+  }
   errors.value = e;
   return Object.keys(e).length === 0;
 }
@@ -1066,6 +1166,13 @@ async function createEmployee() {
     use_default_password: !!form.value.useDefaultPassword,
     password: form.value.useDefaultPassword ? null : form.value.password,
     notify_by_email: !!form.value.sendWelcomeEmail,
+    nationality: form.value.nationality.trim().toUpperCase() || null,
+    marital_status: form.value.maritalStatus || null,
+    is_expatriate: !!form.value.isExpatriate,
+    payment_method: form.value.paymentMethod,
+    bank_account: form.value.paymentMethod === "bank" ? form.value.bankAccount.trim() || null : null,
+    mobile_money_operator: form.value.paymentMethod === "mobile_money" ? form.value.mobileMoneyOperator : null,
+    mobile_money_number: form.value.paymentMethod === "mobile_money" ? form.value.mobileMoneyNumber.trim() : null,
     metadata: {
       gender: form.value.gender || null,
       blood_group: form.value.bloodGroup || null,

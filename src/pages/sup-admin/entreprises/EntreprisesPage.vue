@@ -5,12 +5,7 @@
       :breadcrumbs="[{ label: 'Super Admin' }, { label: 'Entreprises' }]"
     />
 
-    <p class="mb-4 text-sm text-neutral-500">
-      Données synchronisées avec l'API HR
-      (<code class="rounded bg-neutral-100 px-1.5 py-0.5 text-xs">/api/v1/companies</code>).
-    </p>
-
-    <div class="mb-6 grid gap-4 sm:grid-cols-3">
+    <div class="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <KpiCard
         title="Total"
         :value="store.companies.length"
@@ -50,6 +45,19 @@
           </svg>
         </template>
       </KpiCard>
+      <KpiCard
+        title="Profils à compléter"
+        :value="incompleteProfileCount"
+        unit-label="Entreprises"
+        tone="red"
+        :loading="store.loading"
+      >
+        <template #icon>
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M10.29 3.86l-8.1 14.02A2 2 0 004.02 21h15.96a2 2 0 001.83-3.12l-8.1-14.02a2 2 0 00-3.42 0z" />
+          </svg>
+        </template>
+      </KpiCard>
     </div>
 
     <div
@@ -81,6 +89,7 @@
           <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Code</th>
           <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Contact principal</th>
           <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Pays</th>
+          <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Complétude du profil</th>
           <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Plan</th>
           <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Statut</th>
           <th class="px-5 py-3 text-right text-xs font-semibold uppercase text-neutral-500">Actions</th>
@@ -88,10 +97,10 @@
       </thead>
       <tbody class="divide-y divide-neutral-100">
         <tr v-if="store.loading">
-          <td colspan="7" class="px-6 py-16 text-center text-sm text-neutral-500">Chargement…</td>
+          <td colspan="8" class="px-6 py-16 text-center text-sm text-neutral-500">Chargement…</td>
         </tr>
         <tr v-else-if="paginatedRows.length === 0">
-          <td colspan="7" class="px-6 py-16 text-center text-sm text-neutral-500">Aucune entreprise trouvée.</td>
+          <td colspan="8" class="px-6 py-16 text-center text-sm text-neutral-500">Aucune entreprise trouvée.</td>
         </tr>
         <tr
           v-for="row in paginatedRows"
@@ -111,6 +120,44 @@
             <p class="text-xs text-neutral-500">{{ row.primary_contact?.email ?? row.email }}</p>
           </td>
           <td class="px-5 py-4 text-sm text-neutral-700">{{ row.country }}</td>
+          <td class="px-5 py-4">
+            <div class="min-w-36">
+              <div class="mb-1 flex items-center justify-between gap-2 text-xs">
+                <span
+                  class="font-semibold"
+                  :class="row.profile_completion?.percentage === 100 ? 'text-emerald-700' : 'text-amber-700'"
+                >
+                  {{ row.profile_completion?.percentage ?? "—" }}%
+                </span>
+                <span class="text-neutral-500">
+                  {{ row.profile_completion?.completed_fields ?? 0 }}/{{ row.profile_completion?.total_fields ?? 0 }}
+                </span>
+              </div>
+              <div
+                class="h-1.5 overflow-hidden rounded-full bg-neutral-100"
+                role="progressbar"
+                :aria-valuenow="row.profile_completion?.percentage ?? 0"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                :aria-label="`Complétude du profil de ${row.name}`"
+              >
+                <div
+                  class="h-full rounded-full transition-all"
+                  :class="row.profile_completion?.percentage === 100 ? 'bg-emerald-500' : 'bg-amber-500'"
+                  :style="{ width: `${row.profile_completion?.percentage ?? 0}%` }"
+                />
+              </div>
+              <p
+                v-if="row.profile_completion?.missing_fields?.length"
+                class="mt-1 max-w-48 text-[11px] leading-4 text-neutral-500"
+              >
+                À renseigner : {{ missingProfileLabels(row.profile_completion.missing_fields) }}
+              </p>
+              <p v-else class="mt-1 text-[11px] leading-4 text-emerald-700">
+                Profil complet
+              </p>
+            </div>
+          </td>
           <td class="px-5 py-4">
             <span class="inline-flex rounded-md bg-blue-50 px-2 py-0.5 text-xs font-medium text-blue-800 ring-1 ring-inset ring-blue-600/15">
               {{ row.plan }}
@@ -199,7 +246,7 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
 import { storeToRefs } from "pinia";
 import PageHero from "../../../components/common/PageHero.vue";
 import KpiCard from "../../../components/common/KpiCard.vue";
@@ -210,9 +257,23 @@ import CompanyFormModal from "./components/CompanyFormModal.vue";
 import { useCompaniesStore } from "./store/companies.store.js";
 import { usePaginatedSearch } from "../../../composables/usePaginatedSearch.js";
 
+const PROFILE_FIELD_LABELS = {
+  name: "nom",
+  phone: "téléphone",
+  website: "site web",
+  tax_id: "identifiant fiscal",
+  "address.street": "rue",
+  "address.city": "ville",
+  "address.state": "province",
+  "address.postal_code": "code postal",
+};
+
 const store = useCompaniesStore();
 const { companies } = storeToRefs(store);
 
+const incompleteProfileCount = computed(
+  () => companies.value.filter((company) => company.profile_completion?.percentage < 100).length,
+);
 const formOpen = ref(false);
 const editingCompany = ref(null);
 const deleteOpen = ref(false);
@@ -239,6 +300,10 @@ function contactName(row) {
   const pc = row.primary_contact;
   if (!pc?.first_name && !pc?.last_name) return "—";
   return [pc.title, pc.first_name, pc.last_name].filter(Boolean).join(" ");
+}
+
+function missingProfileLabels(fields = []) {
+  return fields.map((field) => PROFILE_FIELD_LABELS[field] ?? field).join(", ");
 }
 
 function openCreate() {

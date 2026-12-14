@@ -7,7 +7,7 @@ export const MOBILE_MONEY_OPERATORS = [
     id: "orange_money",
     label: "Orange Money",
     description: "Paiement via portefeuille Orange Money",
-    phonePlaceholder: "+212 6 12 34 56 78",
+    phonePlaceholder: "+243 89 123 4567",
   },
   {
     id: "airtel_money",

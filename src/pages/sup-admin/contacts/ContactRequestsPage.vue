@@ -5,10 +5,6 @@
       :breadcrumbs="[{ label: 'Super Admin' }, { label: 'Demandes de contact' }]"
     />
 
-    <p class="mb-4 text-sm text-neutral-500">
-      Messages envoyés depuis le formulaire de contact de la page d'accueil.
-    </p>
-
     <div
       v-if="error"
       class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
@@ -119,18 +115,27 @@
             <td class="whitespace-nowrap px-4 py-3 text-right" @click.stop>
               <button
                 type="button"
-                class="mr-2 text-sm font-medium text-primary-600 hover:text-primary-800"
+                class="mr-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-primary-600 transition-colors hover:bg-primary-50 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                :aria-label="`Voir la demande de ${row.name}`"
+                :title="`Voir la demande de ${row.name}`"
                 @click="openDetail(row)"
               >
-                Voir
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M2.25 12s3.5-7 9.75-7 9.75 7 9.75 7-3.5 7-9.75 7-9.75-7-9.75-7Z" />
+                  <circle cx="12" cy="12" r="3" stroke-width="1.8" />
+                </svg>
               </button>
               <button
                 type="button"
-                class="text-sm text-red-600 hover:text-red-800"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-red-600 transition-colors hover:bg-red-50 hover:text-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                :aria-label="`Supprimer la demande de ${row.name}`"
+                :title="`Supprimer la demande de ${row.name}`"
                 :disabled="saving"
                 @click="requestDelete(row)"
               >
-                Suppr.
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 6h18m-2 0-.867 12.142A2 2 0 0 1 16.138 20H7.862a2 2 0 0 1-1.995-1.858L5 6m4 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m-6 4v6m4-6v6" />
+                </svg>
               </button>
             </td>
           </tr>
@@ -186,6 +191,52 @@
               <option v-for="s in STATUSES" :key="s.id" :value="s.id">{{ s.label }}</option>
             </select>
           </div>
+          <div class="rounded-xl border border-neutral-200 bg-neutral-50 p-4">
+            <h3 class="text-sm font-semibold text-neutral-900">
+              {{ selected.created_company_id ? "Compte tenant créé" : "Créer le compte tenant" }}
+            </h3>
+            <p class="mt-1 text-xs text-neutral-600">
+              Le tenant recevra un lien pour définir son mot de passe et compléter le profil de son entreprise.
+            </p>
+            <div v-if="!selected.created_company_id" class="mt-3 grid gap-3 sm:grid-cols-2">
+              <label class="block text-xs font-medium text-neutral-700">
+                Nom de l’entreprise
+                <input
+                  v-model.trim="tenantForm.company_name"
+                  type="text"
+                  maxlength="160"
+                  class="input-base mt-1 w-full text-sm"
+                  :disabled="saving"
+                  required
+                />
+              </label>
+              <label class="block text-xs font-medium text-neutral-700">
+                Pays
+                <select
+                  v-model="tenantForm.country_id"
+                  class="input-base mt-1 w-full text-sm"
+                  :disabled="saving || countriesLoading"
+                  required
+                >
+                  <option value="" disabled>Sélectionner un pays</option>
+                  <option v-for="country in countries" :key="country.id" :value="country.id">
+                    {{ country.name }}
+                  </option>
+                </select>
+              </label>
+            </div>
+            <p v-else class="mt-3 text-xs font-medium text-emerald-700">
+              Vous pouvez renvoyer le lien d’invitation si nécessaire.
+            </p>
+            <button
+              type="button"
+              class="mt-3 rounded-lg bg-primary-600 px-4 py-2 text-sm font-medium text-white hover:bg-primary-700 disabled:cursor-not-allowed disabled:opacity-50"
+              :disabled="saving || (!selected.created_company_id && (!tenantForm.company_name || !tenantForm.country_id))"
+              @click="createTenant"
+            >
+              {{ saving ? "Envoi…" : selected.created_company_id ? "Renvoyer l’invitation" : "Créer et inviter" }}
+            </button>
+          </div>
         </div>
         <div class="flex flex-wrap justify-end gap-2 border-t border-neutral-200 px-6 py-4">
           <a
@@ -218,6 +269,7 @@ import ConfirmDialog from "../../../components/common/ConfirmDialog.vue";
 import ListingTableShell from "../../../components/leave-management/ListingTableShell.vue";
 import { usePaginatedSearch } from "../../../composables/usePaginatedSearch.js";
 import { contactRequestsApiService } from "./contact-requests.api.service.js";
+import { countriesApiService } from "../../organization/services/countries.api.service.js";
 
 const STATUSES = [
   { id: "new", label: "Nouvelle", cls: "bg-violet-50 text-violet-800" },
@@ -237,6 +289,9 @@ const selected = ref(null);
 const deleteOpen = ref(false);
 const deleteMessage = ref("");
 const pendingDelete = ref(null);
+const countries = ref([]);
+const countriesLoading = ref(false);
+const tenantForm = ref({ company_name: "", country_id: "" });
 
 const filteredItems = computed(() =>
   statusFilter.value === "all" ? items.value : items.value.filter((i) => i.status === statusFilter.value),
@@ -302,7 +357,29 @@ async function changeStatus(row, status) {
 
 function openDetail(row) {
   selected.value = row;
+  tenantForm.value = {
+    company_name: row.company || "",
+    country_id: "",
+  };
   if (row.status === "new") changeStatus(row, "read");
+}
+
+async function createTenant() {
+  if (!selected.value || saving.value) return;
+  saving.value = true;
+  error.value = "";
+  try {
+    const result = await contactRequestsApiService.createTenant(selected.value.id, {
+      company_name: tenantForm.value.company_name,
+      country_id: tenantForm.value.country_id,
+    });
+    if (result.data) replaceItem(result.data);
+  } catch (e) {
+    if (e?.response?.data?.data) replaceItem(e.response.data.data);
+    error.value = errorMessage(e, "Impossible de créer le compte ou d’envoyer l’invitation.");
+  } finally {
+    saving.value = false;
+  }
 }
 
 function requestDelete(row) {
@@ -328,5 +405,15 @@ async function confirmDelete() {
   }
 }
 
-onMounted(load);
+onMounted(async () => {
+  await load();
+  countriesLoading.value = true;
+  try {
+    countries.value = await countriesApiService.fetchAll();
+  } catch (e) {
+    error.value = errorMessage(e, "Impossible de charger la liste des pays.");
+  } finally {
+    countriesLoading.value = false;
+  }
+});
 </script>

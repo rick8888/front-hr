@@ -9,10 +9,13 @@ export function emptyProfileForm() {
     phone: "",
     website: "",
     taxId: "",
+    cnssAffiliationNumber: "",
+    cnssCityCode: "",
     streetAddress: "",
     city: "",
     state: "",
     country: "",
+    countryCode: "",
     postalCode: "",
     accountStatus: "",
     memberSince: "",
@@ -29,10 +32,13 @@ function mapProfileToForm(apiProfile) {
     phone: apiProfile.phone ?? "",
     website: apiProfile.website ?? "",
     taxId: apiProfile.tax_id ?? "",
+    cnssAffiliationNumber: apiProfile.cnss_affiliation_number ?? "",
+    cnssCityCode: apiProfile.cnss_city_code ?? "",
     streetAddress: apiProfile.address?.street ?? "",
     city: apiProfile.address?.city ?? "",
     state: apiProfile.address?.state ?? "",
     country: apiProfile.country ?? "",
+    countryCode: apiProfile.country_code ?? "",
     postalCode: apiProfile.address?.postal_code ?? "",
     accountStatus: apiProfile.account_status ?? "",
     memberSince: apiProfile.member_since ?? "",
@@ -41,7 +47,7 @@ function mapProfileToForm(apiProfile) {
 }
 
 function mapFormToPayload(form) {
-  return {
+  const payload = {
     name: form.companyName.trim(),
     phone: form.phone.trim() || null,
     website: form.website.trim() || null,
@@ -53,6 +59,18 @@ function mapFormToPayload(form) {
       postal_code: form.postalCode.trim(),
     },
   };
+
+  const country = String(form.countryCode || "").toUpperCase();
+  if (country === "MA" || country === "CD") {
+    payload.cnss_affiliation_number =
+      String(form.cnssAffiliationNumber || "").replace(/[\s-]+/g, "") || null;
+    if (country === "MA") {
+      payload.cnss_city_code =
+        String(form.cnssCityCode || "").replace(/\D+/g, "") || null;
+    }
+  }
+
+  return payload;
 }
 
 export function useTenantCompanyProfile() {

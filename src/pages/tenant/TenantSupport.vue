@@ -49,7 +49,6 @@ const topics = computed(() => {
   const linkKeys = {
     "View payment history": "tenant.support.link.paymentHistory",
     "Manage subscription": "tenant.support.link.subscription",
-    "Download invoices": "tenant.support.link.invoices",
   };
   return tenantSupportTopics.map((topic) => ({
     ...topic,

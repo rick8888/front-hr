@@ -154,7 +154,6 @@ const quickActions = computed(() => {
   void locale.value;
   return [
     { label: t("tenant.dashboard.viewBillingHistory"), to: "/tenant/billings", icon: "document" },
-    { label: t("tenant.dashboard.downloadInvoices"), to: "/tenant/invoices", icon: "download" },
     { label: t("tenant.dashboard.checkUsage"), to: "/tenant/usage", icon: "chart" },
   ];
 });

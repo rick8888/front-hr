@@ -99,20 +99,59 @@
                 {{ statusLabel(row.statusCode || row.status) }}
               </span>
             </td>
-            <td class="px-4 py-4 text-center">
-              <button
-                type="button"
-                class="inline-flex h-7 w-7 items-center justify-center rounded-full text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600"
-                :aria-label="t('tenant.billings.viewInvoice')"
-                :title="t('tenant.billings.viewInvoice')"
-                @click="$emit('action', row)"
-              >
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                  <circle cx="12" cy="5" r="1.5" />
-                  <circle cx="12" cy="12" r="1.5" />
-                  <circle cx="12" cy="19" r="1.5" />
-                </svg>
-              </button>
+            <td class="px-4 py-4 mobile-table-actions-cell">
+              <div class="flex flex-wrap items-center gap-2 mobile-table-actions">
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center gap-1.5 rounded-md border border-secondary-200 bg-secondary-50 px-3 py-1.5 text-xs font-semibold text-[#7c7cf8] transition-colors hover:bg-secondary-100 mobile-table-action-button"
+                  :disabled="!row.invoiceId"
+                  @click="$emit('view', row)"
+                >
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                    />
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
+                    />
+                  </svg>
+                  {{ t("tenant.billings.view") }}
+                </button>
+                <button
+                  type="button"
+                  class="inline-flex items-center justify-center gap-1.5 rounded-md bg-[#7c7cf8] px-3 py-1.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-[#6b6be8] disabled:cursor-not-allowed disabled:opacity-60 mobile-table-action-button"
+                  :disabled="!row.invoiceId || downloadingId === row.invoiceId"
+                  @click="$emit('download', row)"
+                >
+                  <svg
+                    class="h-3.5 w-3.5"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"
+                    />
+                  </svg>
+                  {{ downloadingId === row.invoiceId ? "…" : t("tenant.billings.download") }}
+                </button>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -131,9 +170,10 @@ defineProps({
   rows: { type: Array, required: true },
   searchQuery: { type: String, default: "" },
   loading: { type: Boolean, default: false },
+  downloadingId: { type: [Number, String], default: null },
 });
 
-defineEmits(["update:searchQuery", "action"]);
+defineEmits(["update:searchQuery", "view", "download"]);
 
 const COLUMNS = [
   { key: "date", label: "tenant.billings.date" },
@@ -141,7 +181,7 @@ const COLUMNS = [
   { key: "description", label: "tenant.billings.description" },
   { key: "amount", label: "tenant.billings.amount" },
   { key: "status", label: "tenant.billings.status" },
-  { key: "actions", label: "tenant.billings.actions", align: "center" },
+  { key: "actions", label: "tenant.billings.actions" },
 ];
 
 function statusClass(status) {

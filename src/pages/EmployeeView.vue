@@ -913,6 +913,12 @@
       />
     </div>
 
+    <!-- ============== STATUT FISCAL & PAIEMENT ============== -->
+    <div v-else-if="tab === 'statutory'" class="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <EmployeeStatutoryCard :employee-id="employee.id" :can-edit="canManageEmployees" />
+      <EmployeeDependentsCard :employee-id="employee.id" :can-edit="canManageEmployees" />
+    </div>
+
     <!-- ============== TIMELINE ============== -->
     <div v-else-if="tab === 'timeline'">
       <Card :title="t('admin.employees.view.timelineTitle')">
@@ -1099,6 +1105,8 @@ import { ref, computed, h, onMounted, onBeforeUnmount, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import EditBasicInfoModal from "../components/employee/EditBasicInfoModal.vue";
 import EditWorkInfoModal from "../components/employee/EditWorkInfoModal.vue";
+import EmployeeStatutoryCard from "../components/employee/EmployeeStatutoryCard.vue";
+import EmployeeDependentsCard from "../components/employee/EmployeeDependentsCard.vue";
 import SuspendEmployeeModal from "../components/employee/SuspendEmployeeModal.vue";
 import TerminateEmployeeModal from "../components/employee/TerminateEmployeeModal.vue";
 import GenerateEmployeeDocumentModal from "../components/employee/GenerateEmployeeDocumentModal.vue";
@@ -1249,7 +1257,8 @@ watch(
   }
 );
 
-const tab = ref("overview");
+const TAB_IDS = ["overview", "personal", "employment", "attendance", "leave", "documents", "statutory", "timeline"];
+const tab = ref(TAB_IDS.includes(String(route.query.tab)) ? String(route.query.tab) : "overview");
 const timelineFilter = ref("all");
 
 // === Menus (Edit + Actions) ===
@@ -1272,6 +1281,12 @@ const editActions = computed(() => {
       label: t("admin.employees.view.workInfo"),
       target: "employment",
       icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>`,
+    },
+    {
+      id: "statutory",
+      label: t("admin.employees.view.tab.statutory"),
+      target: "statutory",
+      icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`,
     },
   ];
   if (canEditTeamWorkInfo.value && !canManageEmployees.value) {
@@ -1298,10 +1313,7 @@ function runEditAction(action) {
     workInfoModalOpen.value = true;
     return;
   }
-  router.push({
-    path: `/employees/edit/${employee.value.id}`,
-    query: { section: action.id },
-  });
+  tab.value = action.target || action.id;
 }
 
 /** Conserve les blocs déjà chargés (KPI, congés, timeline) après une édition. */
@@ -1628,6 +1640,11 @@ const tabs = computed(() => {
       id: "documents",
       label: t("admin.employees.view.tab.documents"),
       icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`,
+    },
+    {
+      id: "statutory",
+      label: t("admin.employees.view.tab.statutory"),
+      icon: `<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"/></svg>`,
     },
     {
       id: "timeline",

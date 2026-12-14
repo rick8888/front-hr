@@ -22,12 +22,6 @@ export const TENANT_NAV = [
     icon: "\u{1F4B3}",
   },
   {
-    id: "invoices",
-    labelKey: "nav.tenant.invoices",
-    path: "/tenant/invoices",
-    icon: "\u{1F4C4}",
-  },
-  {
     id: "usage",
     labelKey: "nav.tenant.usage",
     path: "/tenant/usage",
@@ -66,7 +60,9 @@ export const TENANT_NAV = [
 ];
 
 export function pathMatchesTenantNav(path) {
-  return TENANT_NAV.some(
-    (item) => path === item.path || path.startsWith(`${item.path}/`)
-  );
+  const clean = String(path || "").split("?")[0];
+  return TENANT_NAV.some((item) => {
+    const base = String(item.path).split("?")[0];
+    return clean === base || clean.startsWith(`${base}/`);
+  });
 }

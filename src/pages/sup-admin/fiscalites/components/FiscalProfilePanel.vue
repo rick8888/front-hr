@@ -13,25 +13,20 @@
         <div class="min-w-0">
           <h2 class="text-lg font-semibold text-neutral-900">{{ profile?.country_name ?? "—" }}</h2>
           <p class="text-sm text-neutral-500">
-            {{ profile?.country_code ?? "—" }} · {{ profile?.locale ?? "—" }}
+            {{ profile?.country_code ?? "—" }}
+            <span v-if="profile?.locale"> · {{ profile.locale }}</span>
           </p>
-          <p v-if="profile?.legal_framework" class="mt-1 text-xs text-blue-700 bg-blue-50 inline-block px-2 py-0.5 rounded-md">
-            {{ profile.legal_framework }}
+          <p class="mt-1 inline-block rounded-md bg-emerald-50 px-2 py-0.5 text-xs text-emerald-800">
+            Source moteur : LegalTax + Obligations
           </p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <span class="text-xs text-neutral-500">v{{ profile?.version ?? 1 }}</span>
-        <span
-          class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
-          :class="profile?.status === 'active' ? 'bg-green-50 text-green-800 ring-green-600/15' : 'bg-red-50 text-red-700 ring-red-600/15'"
-        >
-          {{ profile?.status === "active" ? "Actif" : "Inactif" }}
-        </span>
-        <button type="button" class="btn-outline text-sm px-3 py-1.5" :disabled="disabled" @click="$emit('toggle-status')">
-          {{ profile?.status === "active" ? "Désactiver" : "Activer" }}
-        </button>
-      </div>
+      <span
+        class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
+        :class="profile?.status === 'active' ? 'bg-green-50 text-green-800 ring-green-600/15' : 'bg-amber-50 text-amber-800 ring-amber-600/15'"
+      >
+        {{ profile?.status === "active" ? "Règles actives" : "Aucune règle active" }}
+      </span>
     </div>
 
     <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -40,15 +35,15 @@
         <p class="mt-1 text-lg font-semibold">{{ profile?.currency ?? "—" }}</p>
       </div>
       <div class="rounded-lg border border-neutral-100 bg-neutral-50/80 px-4 py-3">
-        <p class="text-xs font-medium uppercase text-neutral-500">Exercice fiscal</p>
-        <p class="mt-1 text-sm font-medium">{{ profile?.fiscal_year_start ?? "—" }}</p>
-      </div>
-      <div class="rounded-lg border border-neutral-100 bg-neutral-50/80 px-4 py-3">
-        <p class="text-xs font-medium uppercase text-neutral-500">Règles actives</p>
+        <p class="text-xs font-medium uppercase text-neutral-500">Cotisations actives</p>
         <p class="mt-1 text-lg font-semibold text-green-700">{{ activeRulesCount }}</p>
       </div>
       <div class="rounded-lg border border-neutral-100 bg-neutral-50/80 px-4 py-3">
-        <p class="text-xs font-medium uppercase text-neutral-500">Dernière MAJ</p>
+        <p class="text-xs font-medium uppercase text-neutral-500">Obligations actives</p>
+        <p class="mt-1 text-lg font-semibold text-sky-700">{{ activeObligationsCount }}</p>
+      </div>
+      <div class="rounded-lg border border-neutral-100 bg-neutral-50/80 px-4 py-3">
+        <p class="text-xs font-medium uppercase text-neutral-500">Dernière MAJ connue</p>
         <p class="mt-1 text-sm font-medium">{{ formattedDate }}</p>
       </div>
     </div>
@@ -61,13 +56,15 @@ import { computed } from "vue";
 const props = defineProps({
   profile: { type: Object, default: null },
   activeRulesCount: { type: Number, default: 0 },
-  disabled: { type: Boolean, default: false },
+  activeObligationsCount: { type: Number, default: 0 },
 });
-defineEmits(["toggle-status"]);
 
 const formattedDate = computed(() =>
   props.profile?.last_updated
-    ? new Date(props.profile.last_updated).toLocaleString("fr-FR", { dateStyle: "medium", timeStyle: "short" })
+    ? new Date(props.profile.last_updated).toLocaleString("fr-FR", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      })
     : "—"
 );
 </script>

@@ -2,7 +2,10 @@ import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 import { tenantProfileApiService } from "../services/tenant-profile.api.service.js";
 import { complianceObligationApiService } from "../../sup-admin/declarations/services/compliance-obligation.api.service.js";
-import { computeAllDeadlines } from "../../../data/compliance-obligation/deadlines.js";
+import {
+  applyPaymentStatusToDeadlines,
+  computeAllDeadlines,
+} from "../../../data/compliance-obligation/deadlines.js";
 import { parseApiError } from "../../../utils/apiErrors.js";
 import { useAuthStore } from "../../../stores/authStore.js";
 import { complianceDeclarationReportApiService } from "../services/compliance-declaration-report.api.service.js";
@@ -18,9 +21,19 @@ export const useMyDeadlinesStore = defineStore("myDeadlines", () => {
   const reportLoading = ref(false);
   const reportError = ref(null);
   const pdfLoading = ref(false);
+  const receiptLoading = ref({});
   const paymentUpdating = ref({});
+  const filingUpdating = ref({});
+  const paymentSaving = ref({});
+  const exportLoading = ref({});
+  const preetabliUploading = ref({});
 
-  const deadlines = computed(() => computeAllDeadlines(obligations.value));
+  const deadlines = computed(() =>
+    applyPaymentStatusToDeadlines(
+      computeAllDeadlines(obligations.value),
+      report.value?.obligations,
+    ),
+  );
 
   const filteredDeadlines = computed(() => {
     if (typeFilter.value === "all") return deadlines.value;
@@ -88,6 +101,116 @@ export const useMyDeadlinesStore = defineStore("myDeadlines", () => {
     }
   }
 
+  async function updateDeclarationFiling(row, form) {
+    if (!company.value || filingUpdating.value[row.id]) return;
+    filingUpdating.value = { ...filingUpdating.value, [row.id]: true };
+    reportError.value = null;
+    try {
+      await complianceDeclarationReportApiService.updateFiling({
+        period: reportPeriod.value,
+        obligationId: row.id,
+        ...form,
+      });
+      await loadReport();
+    } catch (e) {
+      reportError.value = parseApiError(e);
+    } finally {
+      const updating = { ...filingUpdating.value };
+      delete updating[row.id];
+      filingUpdating.value = updating;
+    }
+  }
+
+  async function recordDeclarationPayment(row, form) {
+    if (!company.value || paymentSaving.value[row.id]) return;
+    paymentSaving.value = { ...paymentSaving.value, [row.id]: true };
+    reportError.value = null;
+    try {
+      await complianceDeclarationReportApiService.storePayment({
+        period: reportPeriod.value,
+        obligationId: row.id,
+        ...form,
+      });
+      await loadReport();
+    } catch (e) {
+      reportError.value = parseApiError(e);
+    } finally {
+      const saving = { ...paymentSaving.value };
+      delete saving[row.id];
+      paymentSaving.value = saving;
+    }
+  }
+
+  async function downloadDeclarationFile(url, filename) {
+    reportError.value = null;
+    try {
+      await complianceDeclarationReportApiService.downloadEvidence(url, filename);
+    } catch (e) {
+      reportError.value = parseApiError(e);
+    }
+  }
+
+  async function fetchDeclarationReceipt(row) {
+    if (!company.value || receiptLoading.value[row.id]) return null;
+    receiptLoading.value = { ...receiptLoading.value, [row.id]: true };
+    reportError.value = null;
+    try {
+      return await complianceDeclarationReportApiService.fetchReceiptPdf(
+        reportPeriod.value,
+        row.id,
+      );
+    } catch (e) {
+      reportError.value = parseApiError(e);
+      return null;
+    } finally {
+      const loading = { ...receiptLoading.value };
+      delete loading[row.id];
+      receiptLoading.value = loading;
+    }
+  }
+
+  async function uploadPreetabli(row, file) {
+    if (!company.value || !file || preetabliUploading.value[row.id]) return null;
+    preetabliUploading.value = { ...preetabliUploading.value, [row.id]: true };
+    reportError.value = null;
+    try {
+      const result = await complianceDeclarationReportApiService.uploadPreetabli({
+        period: reportPeriod.value,
+        obligationId: row.id,
+        file,
+      });
+      await loadReport();
+      return result;
+    } catch (e) {
+      reportError.value = parseApiError(e);
+      return null;
+    } finally {
+      const loading = { ...preetabliUploading.value };
+      delete loading[row.id];
+      preetabliUploading.value = loading;
+    }
+  }
+
+  async function downloadOfficialExport(row, format = "csv") {
+    if (!company.value || exportLoading.value[row.id]) return null;
+    exportLoading.value = { ...exportLoading.value, [row.id]: true };
+    reportError.value = null;
+    try {
+      return await complianceDeclarationReportApiService.downloadOfficialExport({
+        period: reportPeriod.value,
+        obligationId: row.id,
+        format,
+      });
+    } catch (e) {
+      reportError.value = parseApiError(e);
+      return null;
+    } finally {
+      const loading = { ...exportLoading.value };
+      delete loading[row.id];
+      exportLoading.value = loading;
+    }
+  }
+
   async function init({ tenantPortal = true } = {}) {
     loading.value = true;
     error.value = null;
@@ -144,10 +267,21 @@ export const useMyDeadlinesStore = defineStore("myDeadlines", () => {
     reportLoading,
     reportError,
     pdfLoading,
+    receiptLoading,
+    exportLoading,
+    preetabliUploading,
     paymentUpdating,
+    filingUpdating,
+    paymentSaving,
     loadReport,
     downloadReportPdf,
     updateDeclarationPayment,
+    updateDeclarationFiling,
+    recordDeclarationPayment,
+    downloadDeclarationFile,
+    fetchDeclarationReceipt,
+    uploadPreetabli,
+    downloadOfficialExport,
     typeFilter,
     loading,
     error,

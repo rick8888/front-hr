@@ -1,23 +1,8 @@
 /**
- * Référentiel fiscal initial, aligné sur bravo-api-K/database/data/fiscal/.
- * Les modifications sont persistées dans les paramètres de la plateforme.
+ * Libellés UI du hub Fiscalités.
+ * Données (pays, cotisations, obligations) : /api/v1/countries, /api/v1/legal-taxes,
+ * /api/v1/compliance-obligations — aucun référentiel fiscal local.
  */
-import countries from "./countries.json";
-import maProfile from "./profiles/MA.json";
-import frProfile from "./profiles/FR.json";
-import snProfile from "./profiles/SN.json";
-import ciProfile from "./profiles/CI.json";
-import tnProfile from "./profiles/TN.json";
-
-export const FISCAL_COUNTRIES = countries;
-
-export const FISCAL_PROFILES_BY_CODE = {
-  MA: maProfile,
-  FR: frProfile,
-  SN: snProfile,
-  CI: ciProfile,
-  TN: tnProfile,
-};
 
 export const FISCAL_BASE_LABELS = {
   gross_salary: "Salaire brut",

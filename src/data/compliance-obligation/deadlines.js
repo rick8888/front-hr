@@ -207,11 +207,81 @@ export function computeAllDeadlines(obligations, fromDate = new Date()) {
     .sort((a, b) => a.due_date.localeCompare(b.due_date));
 }
 
+/**
+ * Applique le statut de règlement du rapport de déclaration
+ * pour ne plus afficher « En retard » si le paiement est déjà enregistré.
+ *
+ * @param {Array<object>} deadlineRows
+ * @param {Array<object>|null|undefined} reportObligations
+ */
+function deadlinePaymentLookupKey(row) {
+  const code = String(row.code || "").toUpperCase();
+  const label = String(row.reference_period_label || "").trim().toLowerCase();
+  const due = String(row.due_date || "").slice(0, 10);
+  return {
+    byLabel: `${code}|${label}`,
+    byDue: `${code}|${due}`,
+  };
+}
+
+export function applyPaymentStatusToDeadlines(deadlineRows, reportObligations) {
+  if (!Array.isArray(reportObligations) || reportObligations.length === 0) {
+    return deadlineRows;
+  }
+
+  const byLabel = new Map();
+  const byDue = new Map();
+  for (const row of reportObligations) {
+    const keys = deadlinePaymentLookupKey(row);
+    byLabel.set(keys.byLabel, row);
+    if (String(row.due_date || "").slice(0, 10)) {
+      byDue.set(keys.byDue, row);
+    }
+  }
+
+  return deadlineRows.map((deadline) => {
+    const keys = deadlinePaymentLookupKey(deadline);
+    const match = byLabel.get(keys.byLabel) || byDue.get(keys.byDue);
+    if (!match?.payment) {
+      return deadline;
+    }
+
+    const paymentStatus = match.payment.status || "unpaid";
+    if (paymentStatus === "paid" || match.payment.is_paid) {
+      return {
+        ...deadline,
+        status: "paid",
+        payment_status: "paid",
+        calendar_status: deadline.status,
+      };
+    }
+
+    if (paymentStatus === "partial") {
+      return {
+        ...deadline,
+        status: deadline.status === "upcoming" || deadline.status === "due_soon"
+          ? deadline.status
+          : "partial",
+        payment_status: "partial",
+        calendar_status: deadline.status,
+      };
+    }
+
+    return {
+      ...deadline,
+      payment_status: paymentStatus,
+      calendar_status: deadline.status,
+    };
+  });
+}
+
 export const DEADLINE_STATUS_LABELS = {
   overdue: "En retard",
   grace: "Délai de grâce",
   due_soon: "À échéance proche",
   upcoming: "À venir",
+  paid: "Payée",
+  partial: "Paiement partiel",
 };
 
 export function deadlineStatusLabel(status) {

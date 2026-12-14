@@ -26,6 +26,7 @@ const route = useRoute();
 const { t } = useI18n();
 
 function isActive(path) {
-  return route.path === path || route.path.startsWith(`${path}/`);
+  const base = String(path).split("?")[0];
+  return route.path === base || route.path.startsWith(`${base}/`);
 }
 </script>

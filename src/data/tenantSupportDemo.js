@@ -16,7 +16,6 @@ export const tenantSupportTopics = [
     links: [
       { label: "View payment history", to: "/tenant/billings" },
       { label: "Manage subscription", to: "/tenant/subscription" },
-      { label: "Download invoices", to: "/tenant/invoices" },
     ],
   },
   {

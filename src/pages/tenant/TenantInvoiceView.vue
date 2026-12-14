@@ -1,9 +1,9 @@
-<template>
+﻿<template>
   <div class="invoice-page px-4 py-6 sm:px-6">
     <div class="mx-auto max-w-4xl space-y-4">
       <div class="print:hidden flex flex-wrap items-center justify-between gap-3">
         <RouterLink
-          to="/tenant/invoices"
+          to="/tenant/billings"
           class="inline-flex items-center gap-2 text-sm font-medium text-neutral-600 transition-colors hover:text-neutral-900"
         >
           <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -14,7 +14,7 @@
               d="M15 19l-7-7 7-7"
             />
           </svg>
-          {{ t("tenant.invoices.backToList") }}
+          {{ t("tenant.billings.backToList") }}
         </RouterLink>
 
         <div class="flex items-center gap-2">

@@ -1432,7 +1432,7 @@ const getAvatarColor = (name) => {
 };
 
 const editEmployee = () => {
-  router.push(`/employees/edit/${employee.value.id}`);
+  router.push(`/employees/view/${employee.value.id}`);
 };
 
 const handleMainTabChange = (tab) => {

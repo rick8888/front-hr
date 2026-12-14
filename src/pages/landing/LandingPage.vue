@@ -285,23 +285,23 @@
             <div class="grid gap-4 sm:grid-cols-2">
               <label class="block text-sm font-medium">
                 {{ t("landing.contact.name") }}
-                <input v-model="contactForm.name" required maxlength="160" autocomplete="name" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
+                <input v-model="contactForm.name" required maxlength="160" autocomplete="name" :placeholder="t('landing.contact.namePlaceholder')" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
               </label>
               <label class="block text-sm font-medium">
                 {{ t("landing.contact.email") }}
-                <input v-model="contactForm.email" required maxlength="180" type="email" autocomplete="email" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
+                <input v-model="contactForm.email" required maxlength="180" type="email" autocomplete="email" :placeholder="t('landing.contact.emailPlaceholder')" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
               </label>
               <label class="block text-sm font-medium sm:col-span-2">
                 {{ t("landing.contact.company") }}
-                <input v-model="contactForm.company" maxlength="160" autocomplete="organization" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
+                <input v-model="contactForm.company" maxlength="160" autocomplete="organization" :placeholder="t('landing.contact.companyPlaceholder')" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
               </label>
               <label class="block text-sm font-medium sm:col-span-2">
                 {{ t("landing.contact.subject") }}
-                <input v-model="contactForm.subject" required maxlength="160" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
+                <input v-model="contactForm.subject" required maxlength="160" :placeholder="t('landing.contact.subjectPlaceholder')" class="mt-1.5 w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
               </label>
               <label class="block text-sm font-medium sm:col-span-2">
                 {{ t("landing.contact.message") }}
-                <textarea v-model="contactForm.message" required minlength="10" maxlength="5000" rows="4" class="mt-1.5 w-full resize-y rounded-lg border border-neutral-300 px-3 py-2.5 text-sm focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
+                <textarea v-model="contactForm.message" required minlength="10" maxlength="5000" rows="4" :placeholder="t('landing.contact.messagePlaceholder')" class="mt-1.5 w-full resize-y rounded-lg border border-neutral-300 px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/25" />
               </label>
             </div>
             <p v-if="contactError" class="mt-4 rounded-lg bg-red-50 px-3 py-2.5 text-sm text-red-700" role="alert">

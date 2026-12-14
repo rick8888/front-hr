@@ -8,7 +8,6 @@ export function createChatRealtime() {
   }
 
   const apiBaseUrl = apiClient.defaults.baseURL.replace(/\/api\/v1\/?$/, "");
-  const token = localStorage.getItem("token");
 
   return new Echo({
     broadcaster: "reverb",
@@ -18,9 +17,19 @@ export function createChatRealtime() {
     wssPort: Number(import.meta.env.VITE_REVERB_PORT || 8080),
     forceTLS: (import.meta.env.VITE_REVERB_SCHEME || "http") === "https",
     enabledTransports: ["ws", "wss"],
-    authEndpoint: `${apiBaseUrl}/broadcasting/auth`,
-    auth: {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    },
+    // Autorisation des canaux privés via apiClient : jeton Bearer ou session
+    // cookie selon VITE_AUTH_MODE, sans lire le jeton ici.
+    authorizer: (channel) => ({
+      authorize: (socketId, callback) => {
+        apiClient
+          .post(
+            `${apiBaseUrl}/broadcasting/auth`,
+            { socket_id: socketId, channel_name: channel.name },
+            { skipAuthRedirect: true },
+          )
+          .then((response) => callback(null, response.data))
+          .catch((error) => callback(error, null));
+      },
+    }),
   });
 }

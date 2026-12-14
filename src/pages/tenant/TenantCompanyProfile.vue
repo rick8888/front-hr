@@ -127,6 +127,51 @@
           </div>
         </TenantProfileFormSection>
 
+        <TenantProfileFormSection
+          v-if="showCnssFields"
+          :title="t('tenant.profile.cnssInformation')"
+        >
+          <p class="mb-4 text-xs text-neutral-500">
+            {{ t("tenant.profile.cnssHelp") }}
+          </p>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div>
+              <label
+                for="tenant-cnss-affiliation"
+                class="mb-1.5 block text-xs font-semibold text-neutral-600"
+              >
+                {{ t("tenant.profile.cnssAffiliation") }}
+              </label>
+              <input
+                id="tenant-cnss-affiliation"
+                v-model="form.cnssAffiliationNumber"
+                type="text"
+                :inputmode="countryCode === 'MA' ? 'numeric' : 'text'"
+                maxlength="11"
+                class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                :placeholder="t('tenant.profile.cnssAffiliationPlaceholder')"
+              />
+            </div>
+            <div v-if="showCnssCityCode">
+              <label
+                for="tenant-cnss-city"
+                class="mb-1.5 block text-xs font-semibold text-neutral-600"
+              >
+                {{ t("tenant.profile.cnssCityCode") }}
+              </label>
+              <input
+                id="tenant-cnss-city"
+                v-model="form.cnssCityCode"
+                type="text"
+                inputmode="numeric"
+                maxlength="3"
+                class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
+                :placeholder="t('tenant.profile.cnssCityCodePlaceholder')"
+              />
+            </div>
+          </div>
+        </TenantProfileFormSection>
+
         <TenantProfileFormSection :title="t('tenant.profile.addressInformation')">
           <div class="space-y-4">
             <div>
@@ -300,6 +345,10 @@ watch(
   { immediate: true }
 );
 
+const countryCode = computed(() => String(form.countryCode || "").toUpperCase());
+const showCnssFields = computed(() => ["MA", "CD"].includes(countryCode.value));
+const showCnssCityCode = computed(() => countryCode.value === "MA");
+
 const subdomainHref = computed(() => {
   const s = (form.subdomain || "").trim();
   if (!s) return "#";
@@ -337,6 +386,25 @@ async function onSave() {
   if (!form.companyName.trim()) {
     error.value = t("tenant.profile.companyNameRequired");
     return;
+  }
+
+  if (showCnssFields.value) {
+    const affiliation = String(form.cnssAffiliationNumber || "").replace(/[\s-]+/g, "");
+    const cityCode = String(form.cnssCityCode || "").replace(/\D+/g, "");
+    if (affiliation) {
+      if (countryCode.value === "CD" && affiliation.length !== 11) {
+        error.value = t("tenant.profile.cnssAffiliationInvalidCd");
+        return;
+      }
+      if (countryCode.value === "MA" && !/^\d{7}$/.test(affiliation)) {
+        error.value = t("tenant.profile.cnssAffiliationInvalid");
+        return;
+      }
+    }
+    if (showCnssCityCode.value && cityCode && (cityCode.length < 1 || cityCode.length > 3)) {
+      error.value = t("tenant.profile.cnssCityCodeInvalid");
+      return;
+    }
   }
 
   try {

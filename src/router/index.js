@@ -6,12 +6,10 @@ import LandingPage from "../pages/landing/LandingPage.vue";
 import Dashboard from "../pages/Dashboard.vue";
 import Dashboard2 from "../pages/Dashboard2.vue";
 import Employees from "../pages/Employees.vue";
-import EmployeeShow from "../pages/EmployeeShow.vue";
 import EmployeeOnboarding from "../pages/EmployeeOnboarding.vue";
 import EmployeeOffboarding from "../pages/EmployeeOffboarding.vue";
 import EmployeeView from "../pages/EmployeeView.vue";
 import NewEmployee from "../pages/NewEmployee.vue";
-import EditEmployee from "../pages/EditEmployee.vue";
 import Attendance from "../pages/Attendance.vue";
 import Shifts from "../pages/attendance/Shifts.vue";
 import AttendanceTypes from "../pages/attendance/AttendanceTypes.vue";
@@ -37,6 +35,9 @@ import PayrollSettings from "../pages/payroll/PayrollSettings.vue";
 import PayrollShow from "../pages/payroll/PayrollShow.vue";
 import PayrollAdjustments from "../pages/payroll/PayrollAdjustments.vue";
 import PayrollSimulator from "../pages/payroll/PayrollSimulator.vue";
+import PayrollExchangeRates from "../pages/payroll/PayrollExchangeRates.vue";
+import PayrollPaymentBatches from "../pages/payroll/PayrollPaymentBatches.vue";
+import PayrollFinalSettlements from "../pages/payroll/PayrollFinalSettlements.vue";
 import TenantDeadlines from "../pages/tenant/TenantDeadlines.vue";
 import Settings from "../pages/Settings.vue";
 import LeaveRequests from "../pages/LeaveRequests.vue";
@@ -102,7 +103,6 @@ import TenantDashboard from "../pages/tenant/TenantDashboard.vue";
 import TenantSubscription from "../pages/tenant/TenantSubscription.vue";
 import TenantSubscriptionChange from "../pages/tenant/TenantSubscriptionChange.vue";
 import TenantBillings from "../pages/tenant/TenantBillings.vue";
-import TenantInvoices from "../pages/tenant/TenantInvoices.vue";
 import TenantInvoiceView from "../pages/tenant/TenantInvoiceView.vue";
 import TenantUsage from "../pages/tenant/TenantUsage.vue";
 import TenantCompanyProfile from "../pages/tenant/TenantCompanyProfile.vue";
@@ -234,14 +234,8 @@ const routes = [
     meta: { title: "Billings" },
   },
   {
-    path: "/tenant/invoices",
-    name: "TenantInvoices",
-    component: TenantInvoices,
-    meta: { title: "Invoices" },
-  },
-  {
-    path: "/tenant/invoices/:id",
-    name: "TenantInvoiceView",
+    path: "/tenant/billings/invoice/:id",
+    name: "TenantBillingInvoiceView",
     component: TenantInvoiceView,
     meta: { title: "Invoice" },
   },
@@ -355,16 +349,20 @@ const routes = [
     meta: { titleKey: "admin.employees.onboarding.title" },
   },
   {
-    path: "/employees/:id",
+    // EmployeeShow.vue est une maquette à données fictives : on renvoie vers la fiche réelle.
+    path: "/employees/:id(\\d+)",
     name: "EmployeeShow",
-    component: EmployeeShow,
-    meta: { titleKey: "admin.employees.view.title" },
+    redirect: (to) => ({ path: `/employees/view/${to.params.id}`, query: to.query }),
   },
   {
+    // L'ancien formulaire EditEmployee était une maquette non branchée à l'API :
+    // l'édition se fait depuis la fiche salarié (modales + onglet Fiscalité & paiement).
     path: "/employees/edit/:id",
     name: "EditEmployee",
-    component: EditEmployee,
-    meta: { titleKey: "admin.employees.edit.title" },
+    redirect: (to) => ({
+      path: `/employees/view/${to.params.id}`,
+      query: to.query.section ? { tab: to.query.section } : {},
+    }),
   },
   {
     path: "/attendance",
@@ -516,6 +514,24 @@ const routes = [
         name: "PayrollSimulator",
         component: PayrollSimulator,
         meta: { titleKey: "admin.payroll.simulator.title" },
+      },
+      {
+        path: "exchange-rates",
+        name: "PayrollExchangeRates",
+        component: PayrollExchangeRates,
+        meta: { titleKey: "statutory.rates.title" },
+      },
+      {
+        path: "payment-batches",
+        name: "PayrollPaymentBatches",
+        component: PayrollPaymentBatches,
+        meta: { titleKey: "statutory.batches.title" },
+      },
+      {
+        path: "final-settlements",
+        name: "PayrollFinalSettlements",
+        component: PayrollFinalSettlements,
+        meta: { titleKey: "statutory.settlement.title" },
       },
     ],
   },

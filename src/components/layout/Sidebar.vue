@@ -554,6 +554,8 @@ const payrollSubItems = computed(() => {
   return withLabels([
     { id: "pd", labelKey: "nav.payroll.dashboard", path: "/payroll/dashboard" },
     { id: "pr", labelKey: "nav.payroll.records", path: "/payroll/records" },
+    { id: "ppb", labelKey: "nav.payroll.paymentBatches", path: "/payroll/payment-batches" },
+    { id: "pfs", labelKey: "nav.payroll.finalSettlements", path: "/payroll/final-settlements" },
     { type: "group", labelKey: "nav.payroll.setup", id: "pg-setup" },
     { id: "pc", labelKey: "nav.payroll.components", path: "/payroll/components" },
     { id: "pm", labelKey: "nav.payroll.modifiers", path: "/payroll/modifiers" },
@@ -579,8 +581,14 @@ const payrollSubItems = computed(() => {
       labelKey: "nav.payroll.history",
       path: "/payroll/reports/employee-history",
     },
+    {
+      id: "pevol",
+      labelKey: "nav.payroll.complianceEvolution",
+      path: "/compliance/declarations?tab=evolution",
+    },
     { type: "group", labelKey: "nav.payroll.system", id: "pg-sys" },
     { id: "pset", labelKey: "nav.payroll.settings", path: "/payroll/settings" },
+    { id: "pfx", labelKey: "nav.payroll.exchangeRates", path: "/payroll/exchange-rates" },
   ]);
 });
 
@@ -693,20 +701,24 @@ function isLeaveManagementSubActive(path) {
 
 function isPayrollSubActive(path) {
   if (!path) return false;
-  if (path === "/expenses") {
+  const [base, query = ""] = String(path).split("?");
+  if (base === "/expenses") {
     return route.path === "/expenses" || route.path.startsWith("/expenses/");
   }
-  if (path === "/payroll/records") {
+  if (base === "/payroll/records") {
     return (
       route.path === "/payroll/records" ||
       route.path.startsWith("/payroll/show/") ||
       route.path.startsWith("/payroll/generate")
     );
   }
-  if (path === "/payroll/salary-structures") {
+  if (base === "/payroll/salary-structures") {
     return route.path.startsWith("/payroll/salary-structures");
   }
-  return route.path === path || route.path.startsWith(path + "/");
+  if (base === "/compliance/declarations" && query.includes("tab=evolution")) {
+    return route.path === "/compliance/declarations" && route.query.tab === "evolution";
+  }
+  return route.path === base || route.path.startsWith(base + "/");
 }
 
 const isActive = (path) => route.path === path;

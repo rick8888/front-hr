@@ -146,9 +146,44 @@
           placeholder="Ex. : MIN(TAX_AMOUNT, BASE * 0.3)"
         />
         <p class="mt-1 text-xs text-neutral-500">
-          Variables disponibles : BASE (assiette plafonnée) et TAX_AMOUNT (impôt progressif calculé).
+          Variables disponibles : BASE (assiette plafonnée), TAX_AMOUNT (impôt progressif calculé),
+          DEPENDENTS (personnes à charge). Ex. RDC :
+          <code>MIN(TAX_AMOUNT, BASE * 0.3) * (1 - 0.02 * MIN(DEPENDENTS, 9))</code>
         </p>
         <p v-if="errors.formula" class="mt-1 text-xs text-red-600">{{ errors.formula }}</p>
+      </div>
+
+      <div v-if="form.type === 'percent' || form.type === 'formula'">
+        <label class="mb-1 block text-sm font-medium text-neutral-800">
+          Part employeur par formule (facultatif)
+        </label>
+        <textarea
+          v-model="form.employer_formula"
+          rows="2"
+          class="input-base w-full resize-y font-mono text-sm"
+          placeholder="Ex. INPP : BASE * IF(HEADCOUNT <= 50, 0.03, IF(HEADCOUNT <= 300, 0.02, 0.01))"
+        />
+        <p class="mt-1 text-xs text-neutral-500">
+          Remplace le taux employeur. Variables : BASE, EMPLOYER_RATE, HEADCOUNT (effectif),
+          IS_EXPAT, SENIORITY_MONTHS, DEPENDENTS.
+        </p>
+        <p v-if="errors.employer_formula" class="mt-1 text-xs text-red-600">{{ errors.employer_formula }}</p>
+      </div>
+
+      <div>
+        <label class="mb-1 block text-sm font-medium text-neutral-800">
+          Condition d'application (facultatif)
+        </label>
+        <input
+          v-model="form.applies_if"
+          type="text"
+          class="input-base w-full font-mono text-sm"
+          placeholder="Ex. IERE : IS_EXPAT"
+        />
+        <p class="mt-1 text-xs text-neutral-500">
+          La cotisation n'est appliquée que si l'expression est vraie (≠ 0). Vide : toujours appliquée.
+        </p>
+        <p v-if="errors.applies_if" class="mt-1 text-xs text-red-600">{{ errors.applies_if }}</p>
       </div>
 
       <TaxBracketsEditor
@@ -220,6 +255,8 @@ const form = reactive({
   ceiling: null,
   floor: null,
   formula: "",
+  employer_formula: "",
+  applies_if: "",
   reduces_taxable: false,
   is_active: true,
   sequence: 100,
@@ -249,6 +286,8 @@ watch(
         ceiling: props.tax.ceiling,
         floor: props.tax.floor,
         formula: props.tax.formula ?? "",
+        employer_formula: props.tax.employer_formula ?? "",
+        applies_if: props.tax.applies_if ?? "",
         reduces_taxable: !!props.tax.reduces_taxable,
         is_active: props.tax.is_active !== false,
         sequence: props.tax.sequence ?? 100,
@@ -274,6 +313,8 @@ watch(
         ceiling: null,
         floor: null,
         formula: "",
+        employer_formula: "",
+        applies_if: "",
         reduces_taxable: false,
         is_active: true,
         sequence: 100,
@@ -325,6 +366,11 @@ function buildPayload() {
         : form.type === "progressive"
           ? form.formula.trim() || null
           : null,
+    employer_formula:
+      form.type === "percent" || form.type === "formula"
+        ? form.employer_formula?.trim() || null
+        : null,
+    applies_if: form.applies_if?.trim() || null,
     reduces_taxable: form.reduces_taxable,
     is_active: form.is_active,
     sequence: form.sequence,

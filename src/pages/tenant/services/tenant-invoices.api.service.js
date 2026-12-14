@@ -1,4 +1,4 @@
-import apiClient from "../../../services/api.js";
+﻿import apiClient from "../../../services/api.js";
 import { t } from "../../../i18n/index.js";
 
 function filenameFromDisposition(header, fallback) {
