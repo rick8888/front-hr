@@ -38,6 +38,7 @@ import PayrollSimulator from "../pages/payroll/PayrollSimulator.vue";
 import PayrollExchangeRates from "../pages/payroll/PayrollExchangeRates.vue";
 import PayrollPaymentBatches from "../pages/payroll/PayrollPaymentBatches.vue";
 import PayrollFinalSettlements from "../pages/payroll/PayrollFinalSettlements.vue";
+import PayrollAccountingExport from "../pages/payroll/PayrollAccountingExport.vue";
 import TenantDeadlines from "../pages/tenant/TenantDeadlines.vue";
 import Settings from "../pages/Settings.vue";
 import LeaveRequests from "../pages/LeaveRequests.vue";
@@ -532,6 +533,12 @@ const routes = [
         name: "PayrollFinalSettlements",
         component: PayrollFinalSettlements,
         meta: { titleKey: "statutory.settlement.title" },
+      },
+      {
+        path: "accounting-export",
+        name: "PayrollAccountingExport",
+        component: PayrollAccountingExport,
+        meta: { titleKey: "statutory.accounting.title" },
       },
     ],
   },

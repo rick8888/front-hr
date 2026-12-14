@@ -556,6 +556,7 @@ const payrollSubItems = computed(() => {
     { id: "pr", labelKey: "nav.payroll.records", path: "/payroll/records" },
     { id: "ppb", labelKey: "nav.payroll.paymentBatches", path: "/payroll/payment-batches" },
     { id: "pfs", labelKey: "nav.payroll.finalSettlements", path: "/payroll/final-settlements" },
+    { id: "pacc", labelKey: "nav.payroll.accountingExport", path: "/payroll/accounting-export" },
     { type: "group", labelKey: "nav.payroll.setup", id: "pg-setup" },
     { id: "pc", labelKey: "nav.payroll.components", path: "/payroll/components" },
     { id: "pm", labelKey: "nav.payroll.modifiers", path: "/payroll/modifiers" },

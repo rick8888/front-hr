@@ -90,6 +90,16 @@ export const dependentApi = {
   },
 };
 
+export const accountingExportApi = {
+  async preview(period) {
+    const { data } = await apiClient.get("/payroll/accounting-export", { params: { period } });
+    return unwrapResource(data);
+  },
+  async downloadCsv(period) {
+    await downloadFile(`/payroll/accounting-export/csv?period=${encodeURIComponent(period)}`, `journal-paie-${period}.csv`);
+  },
+};
+
 /** Télécharge un fichier de l'API (nom repris de Content-Disposition). */
 async function downloadFile(path, fallbackName) {
   const response = await apiClient.get(path, { responseType: "blob" });
