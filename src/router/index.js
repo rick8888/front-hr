@@ -56,7 +56,6 @@ const DepartmentDetail = () => import("../pages/DepartmentDetail.vue");
 const Recruitment = () => import("../pages/Recruitment.vue");
 const CandidateManagement = () => import("../pages/CandidateManagement.vue");
 const CompanyInfo = () => import("../pages/CompanyInfo.vue");
-const Entreprise = () => import("../pages/Entreprise.vue");
 const Holidays = () => import("../pages/Holidays.vue");
 const Login = () => import("../pages/Login.vue");
 const ForgotPassword = () => import("../pages/ForgotPassword.vue");
@@ -351,13 +350,13 @@ const routes = [
     meta: { titleKey: "admin.employees.onboarding.title" },
   },
   {
-    // EmployeeShow.vue est une maquette à données fictives : on renvoie vers la fiche réelle.
+    // Ancienne maquette EmployeeShow (supprimée) : on renvoie vers la fiche réelle.
     path: "/employees/:id(\\d+)",
     name: "EmployeeShow",
     redirect: (to) => ({ path: `/employees/view/${to.params.id}`, query: to.query }),
   },
   {
-    // L'ancien formulaire EditEmployee était une maquette non branchée à l'API :
+    // Ancien formulaire EditEmployee (maquette supprimée) :
     // l'édition se fait depuis la fiche salarié (modales + onglet Fiscalité & paiement).
     path: "/employees/edit/:id",
     name: "EditEmployee",
@@ -756,9 +755,10 @@ const routes = [
     component: CompanyInfo,
   },
   {
+    // Ancienne maquette « Entreprise » (supprimée) : vers la vraie page.
     path: "/entreprise",
     name: "Entreprise",
-    component: Entreprise,
+    redirect: "/company-info",
   },
   {
     path: "/settings",
