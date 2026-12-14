@@ -921,115 +921,7 @@
 
     <!-- ============== TIMELINE ============== -->
     <div v-else-if="tab === 'timeline'">
-      <Card :title="t('admin.employees.view.timelineTitle')">
-        <template #header-right>
-          <div class="inline-flex flex-wrap rounded-lg border border-neutral-200 overflow-hidden text-xs">
-            <button
-              v-for="f in timelineFilters"
-              :key="f.id"
-              type="button"
-              class="px-3 py-1.5 font-medium transition-colors"
-              :class="
-                timelineFilter === f.id
-                  ? 'bg-secondary-500 text-white'
-                  : 'text-secondary-600 hover:bg-secondary-50'
-              "
-              @click="timelineFilter = f.id"
-            >
-              {{ f.label }}
-            </button>
-          </div>
-        </template>
-
-        <div
-          v-if="extrasLoading"
-          class="relative border-l border-neutral-200 ml-3 space-y-5"
-          aria-busy="true"
-        >
-          <div v-for="i in 4" :key="'tl-sk-' + i" class="ml-6 space-y-2">
-            <Skeleton box-class="h-4 w-48" />
-            <Skeleton box-class="h-3 w-24" />
-            <Skeleton box-class="h-3 w-64" />
-          </div>
-        </div>
-        <EmptyState
-          v-else-if="filteredTimelineTotal === 0"
-          :message="t('admin.employees.view.emptyTimeline')"
-        >
-          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        </EmptyState>
-        <template v-else>
-          <ol class="relative border-l border-neutral-200 ml-3 space-y-5">
-            <li
-              v-for="(ev, i) in paginatedTimeline"
-              :key="ev.id ?? i"
-              class="ml-6"
-            >
-              <span
-                class="absolute -left-1.5 w-3 h-3 rounded-full bg-secondary-500 border-2 border-white"
-              ></span>
-              <div class="text-sm font-medium text-neutral-800">{{ ev.title }}</div>
-              <div class="text-xs text-neutral-500">{{ ev.date }}</div>
-              <p v-if="ev.description" class="text-sm text-neutral-600 mt-1">
-                {{ ev.description }}
-              </p>
-            </li>
-          </ol>
-
-          <div
-            v-if="timelinePageCount > 1"
-            class="mt-5 flex flex-col gap-3 border-t border-neutral-100 pt-4 sm:flex-row sm:items-center sm:justify-between"
-          >
-            <p class="text-xs text-neutral-500">
-              {{ t("common.showingEntries", {
-                from: timelineRange.from,
-                to: timelineRange.to,
-                total: filteredTimelineTotal,
-              }) }}
-            </p>
-            <nav
-              class="flex flex-wrap items-center justify-end gap-2"
-              :aria-label="t('admin.employees.view.timelinePagination')"
-            >
-              <button
-                type="button"
-                class="inline-flex items-center rounded-md bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-40"
-                :disabled="timelinePage <= 1"
-                @click="timelinePage = timelinePage - 1"
-              >
-                {{ t("common.previous") }}
-              </button>
-              <template v-for="(item, idx) in timelineVisiblePages" :key="idx">
-                <span
-                  v-if="item === 'ellipsis'"
-                  class="px-1 text-xs text-neutral-400"
-                >...</span>
-                <button
-                  v-else
-                  type="button"
-                  class="inline-flex h-8 min-w-[2rem] items-center justify-center rounded-md text-xs font-medium transition-colors"
-                  :class="
-                    item === timelinePage
-                      ? 'bg-secondary-500 text-white shadow-sm'
-                      : 'text-neutral-600 hover:bg-neutral-100'
-                  "
-                  @click="timelinePage = item"
-                >
-                  {{ item }}
-                </button>
-              </template>
-              <button
-                type="button"
-                class="inline-flex items-center rounded-md bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-200 disabled:pointer-events-none disabled:opacity-40"
-                :disabled="timelinePage >= timelinePageCount"
-                @click="timelinePage = timelinePage + 1"
-              >
-                {{ t("common.next") }}
-              </button>
-            </nav>
-          </div>
-        </template>
-      </Card>
+      <EmployeeTimelineTab :key="employee.id" :events="employee.timeline || []" :loading="extrasLoading" />
     </div>
 
     <!-- Modal : Edit Basic Information -->
@@ -1101,7 +993,7 @@
 </template>
 
 <script setup>
-import { ref, computed, h, onMounted, onBeforeUnmount, watch } from "vue";
+import { ref, computed, onMounted, onBeforeUnmount, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import EditBasicInfoModal from "../components/employee/EditBasicInfoModal.vue";
 import EditWorkInfoModal from "../components/employee/EditWorkInfoModal.vue";
@@ -1111,9 +1003,11 @@ import SuspendEmployeeModal from "../components/employee/SuspendEmployeeModal.vu
 import TerminateEmployeeModal from "../components/employee/TerminateEmployeeModal.vue";
 import GenerateEmployeeDocumentModal from "../components/employee/GenerateEmployeeDocumentModal.vue";
 import EmployeeProfileDocumentsPanel from "../components/employee/EmployeeProfileDocumentsPanel.vue";
+import EmployeeTimelineTab from "../components/employee/view/EmployeeTimelineTab.vue";
 import ConfirmDialog from "../components/common/ConfirmDialog.vue";
 import Skeleton from "../components/common/Skeleton.vue";
 import EmployeeAvatar from "../components/common/EmployeeAvatar.vue";
+import { Card, KpiCard, SubTitle, Divider, Field, InfoLine, EmptyState, EditPill } from "../components/employee/view/primitives.js";
 import { employeesApiService } from "./employees/services/employees.api.service.js";
 import { normalizeEmployeeDetail } from "./employees/composables/useEmployees.js";
 import { useEditWorkInfo } from "./employees/composables/useEditWorkInfo.js";
@@ -1123,7 +1017,6 @@ import {
   emptyExtras,
   loadEmployeeDetailExtras,
 } from "./employees/composables/useEmployeeDetailExtras.js";
-import { getVisiblePages } from "../composables/useLeaveRequestsTable.js";
 import { parseApiError } from "../utils/apiErrors.js";
 import { useI18n } from "../i18n/index.js";
 import { useAuthStore } from "../stores/authStore.js";
@@ -1215,8 +1108,6 @@ async function loadEmployee() {
   profileLoading.value = true;
   pageError.value = "";
   extrasError.value = "";
-  timelinePage.value = 1;
-  timelineFilter.value = "all";
   try {
     const raw = await employeesApiService.fetchById(route.params.id);
     const detail = normalizeEmployeeDetail(raw);
@@ -1259,7 +1150,6 @@ watch(
 
 const TAB_IDS = ["overview", "personal", "employment", "attendance", "leave", "documents", "statutory", "timeline"];
 const tab = ref(TAB_IDS.includes(String(route.query.tab)) ? String(route.query.tab) : "overview");
-const timelineFilter = ref("all");
 
 // === Menus (Edit + Actions) ===
 const editOpen = ref(false);
@@ -1654,65 +1544,6 @@ const tabs = computed(() => {
   ];
 });
 
-const timelineFilters = computed(() => {
-  void locale.value;
-  return [
-    { id: "all", label: t("admin.employees.view.filter.all") },
-    { id: "status", label: t("admin.employees.view.filter.status") },
-    { id: "probation", label: t("admin.employees.view.filter.probation") },
-    { id: "onboarding", label: t("admin.employees.view.filter.onboarding") },
-    { id: "performance", label: t("admin.employees.view.filter.performance") },
-    { id: "training", label: t("admin.employees.view.filter.training") },
-    { id: "equipment", label: t("admin.employees.view.filter.equipment") },
-    { id: "payroll", label: t("admin.employees.view.filter.payroll") },
-    { id: "offboarding", label: t("admin.employees.view.filter.offboarding") },
-    { id: "changes", label: t("admin.employees.view.filter.changes") },
-  ];
-});
-
-const timelinePage = ref(1);
-const timelinePageSize = 5;
-
-const filteredTimeline = computed(() => {
-  const events = employee.value.timeline || [];
-  if (timelineFilter.value === "all") return events;
-  return events.filter((e) => e.category === timelineFilter.value);
-});
-
-const filteredTimelineTotal = computed(() => filteredTimeline.value.length);
-
-const timelinePageCount = computed(() =>
-  Math.max(1, Math.ceil(filteredTimelineTotal.value / timelinePageSize))
-);
-
-const paginatedTimeline = computed(() => {
-  const current = Math.min(timelinePage.value, timelinePageCount.value);
-  const start = (current - 1) * timelinePageSize;
-  return filteredTimeline.value.slice(start, start + timelinePageSize);
-});
-
-const timelineRange = computed(() => {
-  if (filteredTimelineTotal.value === 0) return { from: 0, to: 0 };
-  const current = Math.min(timelinePage.value, timelinePageCount.value);
-  return {
-    from: (current - 1) * timelinePageSize + 1,
-    to: Math.min(current * timelinePageSize, filteredTimelineTotal.value),
-  };
-});
-
-const timelineVisiblePages = computed(() =>
-  getVisiblePages(timelinePage.value, timelinePageCount.value)
-);
-
-watch(timelineFilter, () => {
-  timelinePage.value = 1;
-});
-
-watch(filteredTimelineTotal, (total) => {
-  const max = Math.max(1, Math.ceil(total / timelinePageSize));
-  if (timelinePage.value > max) timelinePage.value = max;
-});
-
 // === Labels ===
 const statusLabel = computed(() => {
   void locale.value;
@@ -1851,7 +1682,6 @@ function displayRecordStatus(status) {
     pending: t("admin.leave.status.pending"),
     approved: t("admin.leave.status.approved"),
     rejected: t("admin.employees.view.leaveStatus.rejected"),
-    cancelled: t("admin.leave.status.cancelled"),
     warning: t("admin.employees.view.leaveStatus.warning"),
     active: t("admin.employees.status.active"),
     inactive: t("admin.employees.status.inactive"),
@@ -1946,275 +1776,4 @@ function formatRelative(ts) {
     year: "numeric",
   });
 }
-
-
-// ============== Sous-composants internes =================================
-
-const Card = {
-  props: { title: String },
-  setup(props, { slots }) {
-    return () =>
-      h(
-        "section",
-        { class: "rounded-xl border border-neutral-200 bg-white p-6" },
-        [
-          h(
-            "header",
-            { class: "flex items-center justify-between mb-4" },
-            [
-              h(
-                "h3",
-                { class: "text-base font-semibold text-neutral-900" },
-                props.title
-              ),
-              slots["header-right"]?.(),
-            ]
-          ),
-          h("div", slots.default?.()),
-        ]
-      );
-  },
-};
-
-const KpiCard = {
-  props: {
-    label: String,
-    value: [String, Number],
-    sub: String,
-    loading: { type: Boolean, default: false },
-    iconBg: { type: String, default: "bg-secondary-50" },
-    iconColor: { type: String, default: "text-secondary-500" },
-  },
-  setup(props, { slots }) {
-    return () =>
-      h(
-        "div",
-        { class: "rounded-xl border border-neutral-200 bg-white p-5" },
-        [
-          h("div", { class: "flex items-start justify-between" }, [
-            h("div", { class: "min-w-0" }, [
-              h(
-                "div",
-                { class: "text-sm font-medium text-neutral-600" },
-                props.label
-              ),
-              props.loading
-                ? h("div", {
-                    class: "mt-2 h-8 w-20 animate-pulse rounded-md bg-neutral-200",
-                    "aria-busy": "true",
-                    "aria-label": t("common.loading"),
-                  })
-                : h(
-                    "div",
-                    { class: "text-3xl font-bold text-neutral-900 mt-1" },
-                    props.value
-                  ),
-              h(
-                "div",
-                {
-                  class: `text-xs text-neutral-500 mt-1 ${
-                    props.loading ? "opacity-40" : ""
-                  }`,
-                },
-                props.sub
-              ),
-            ]),
-            h(
-              "div",
-              {
-                class: `w-10 h-10 rounded-lg flex items-center justify-center ${props.iconBg} ${props.iconColor} [&_svg]:w-5 [&_svg]:h-5 ${
-                  props.loading ? "opacity-50" : ""
-                }`,
-              },
-              slots.default?.()
-            ),
-          ]),
-        ]
-      );
-  },
-};
-
-const SubTitle = {
-  setup(_, { slots }) {
-    return () =>
-      h(
-        "h4",
-        { class: "text-sm font-medium text-neutral-500" },
-        slots.default?.()
-      );
-  },
-};
-
-const Divider = {
-  setup() {
-    return () =>
-      h("hr", { class: "my-6 border-neutral-100" });
-  },
-};
-
-const Field = {
-  props: {
-    label: String,
-    value: [String, Number, null],
-    icon: String,
-    isLink: Boolean,
-  },
-  setup(props, { slots }) {
-    const icons = {
-      mail: "M3 8l9 6 9-6m-18 0v8a2 2 0 002 2h14a2 2 0 002-2V8M3 8l2-2h14l2 2",
-      phone:
-        "M3 5a2 2 0 012-2h3.28a1 1 0 01.95.68l1.5 4.5a1 1 0 01-.5 1.21l-2.26 1.13a11.04 11.04 0 005.52 5.52l1.13-2.26a1 1 0 011.21-.5l4.5 1.5a1 1 0 01.68.95V19a2 2 0 01-2 2h-1C9.72 21 3 14.28 3 6V5z",
-      pin: "M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z",
-    };
-    return () => {
-      const displayValue =
-        props.value !== "" && props.value != null ? String(props.value) : t("common.notApplicable");
-      const valueNode = slots.value
-        ? slots.value()
-        : props.isLink && props.value
-          ? h(
-              "a",
-              {
-                href: `mailto:${props.value}`,
-                class: "text-secondary-600 hover:underline",
-              },
-              displayValue
-            )
-          : h(
-              "span",
-              { class: props.value ? "text-neutral-900" : "text-neutral-400" },
-              displayValue
-            );
-
-      const labelChildren = [
-        h("div", { class: "text-xs text-neutral-500 mb-1" }, props.label),
-        h(
-          "div",
-          { class: "text-sm font-medium inline-flex items-center gap-1.5" },
-          [
-            props.icon
-              ? h(
-                  "svg",
-                  {
-                    class: "w-4 h-4 text-neutral-400",
-                    fill: "none",
-                    stroke: "currentColor",
-                    viewBox: "0 0 24 24",
-                  },
-                  [
-                    h("path", {
-                      "stroke-linecap": "round",
-                      "stroke-linejoin": "round",
-                      "stroke-width": "2",
-                      d: icons[props.icon],
-                    }),
-                  ]
-                )
-              : null,
-            valueNode,
-          ]
-        ),
-      ];
-      return h("div", {}, labelChildren);
-    };
-  },
-};
-
-const InfoLine = {
-  props: { icon: String },
-  setup(props, { slots }) {
-    const icons = {
-      status: "M9 12l2 2 4-4m-6 9A9 9 0 1121 12 9 9 0 013 12z",
-      briefcase:
-        "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z",
-      users:
-        "M17 20h5v-2a4 4 0 00-4-4h-1M9 20H4v-2a4 4 0 014-4h1m4 0a4 4 0 100-8 4 4 0 000 8z",
-      user: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z",
-      calendar:
-        "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
-      clock: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
-    };
-    return () =>
-      h("div", { class: "flex items-start gap-2" }, [
-        h(
-          "svg",
-          {
-            class: "w-4 h-4 text-neutral-400 mt-0.5 flex-shrink-0",
-            fill: "none",
-            stroke: "currentColor",
-            viewBox: "0 0 24 24",
-          },
-          [
-            h("path", {
-              "stroke-linecap": "round",
-              "stroke-linejoin": "round",
-              "stroke-width": "2",
-              d: icons[props.icon],
-            }),
-          ]
-        ),
-        h("span", { class: "text-neutral-500" }, slots.label?.()),
-        h("span", { class: "ml-1" }, slots.value?.()),
-      ]);
-  },
-};
-
-const EmptyState = {
-  props: { message: String },
-  setup(props, { slots }) {
-    return () =>
-      h(
-        "div",
-        {
-          class:
-            "py-10 flex flex-col items-center justify-center text-neutral-400 gap-2",
-        },
-        [
-          h(
-            "div",
-            {
-              class:
-                "w-10 h-10 rounded-full bg-neutral-100 flex items-center justify-center [&_svg]:w-5 [&_svg]:h-5",
-            },
-            slots.default?.()
-          ),
-          h("p", { class: "text-sm" }, props.message),
-        ]
-      );
-  },
-};
-
-const EditPill = {
-  setup() {
-    return () =>
-      h(
-        "button",
-        {
-          type: "button",
-          class:
-            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-medium bg-secondary-500 text-white hover:bg-secondary-600",
-        },
-        [
-          h(
-            "svg",
-            {
-              class: "w-3.5 h-3.5",
-              fill: "none",
-              stroke: "currentColor",
-              viewBox: "0 0 24 24",
-            },
-            [
-              h("path", {
-                "stroke-linecap": "round",
-                "stroke-linejoin": "round",
-                "stroke-width": "2",
-                d: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z",
-              }),
-            ]
-          ),
-          t("admin.employees.view.edit"),
-        ]
-      );
-  },
-};
 </script>

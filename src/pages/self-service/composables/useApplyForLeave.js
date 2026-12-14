@@ -126,11 +126,7 @@ export function useApplyForLeave() {
     let types = [];
     let balancesByCode = {};
 
-    try {
-      types = await leaveTypesApiService.fetchAll();
-    } catch (e) {
-      throw e;
-    }
+    types = await leaveTypesApiService.fetchAll();
 
     try {
       const balancePayload = await myLeaveBalanceApiService.fetchMine(year);

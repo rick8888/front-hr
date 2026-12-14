@@ -20,7 +20,6 @@ export default {
   "admin.performance.deadlines.soon": "Due within 7 days",
   "admin.performance.deadlines.overdueDays": "{days} day(s) overdue",
   "admin.performance.deadlines.daysRemaining": "in {days} day(s)",
-  "admin.performance.objectiveDueDate": "Due date",
   "admin.performance.strengths": "Strengths",
   "admin.performance.improvements": "Areas for improvement",
   "admin.performance.comments": "Comments",

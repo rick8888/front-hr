@@ -203,6 +203,7 @@ export default {
   "settings.whatsapp.attendance": "Autoriser le pointage via WhatsApp",
   "settings.whatsapp.attendanceHint": "Les employés identifiés par leur n° de téléphone peuvent envoyer ENTREE / SORTIE.",
   "settings.whatsapp.credentials": "Identifiants Meta Cloud API",
+  "settings.whatsapp.credentialsHint": "Récupérez ces valeurs sur Meta for Developers.",
   "settings.notifications.saved": "Paramètres de notifications enregistrés.",
 
   "admin.trainingCategories.title": "Catégorie Formation",
