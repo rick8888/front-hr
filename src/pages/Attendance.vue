@@ -37,6 +37,13 @@
           <option value="absent">{{ t("admin.attendance.status.absent") }}</option>
         </select>
       </label>
+      <label class="text-sm font-medium text-neutral-700">
+        <span class="block mb-1.5">{{ t("admin.attendance.review.filter") }}</span>
+        <select v-model="reviewFilter" class="input-base min-w-[200px] bg-white" @change="loadData()">
+          <option value="">{{ t("admin.attendance.review.all") }}</option>
+          <option value="1">{{ t("admin.attendance.review.only") }}</option>
+        </select>
+      </label>
     </div>
 
     <div class="bg-white border border-neutral-200 rounded-xl shadow-sm overflow-hidden">
@@ -82,7 +89,30 @@
                   <p class="font-semibold text-neutral-900">{{ record.employee }}</p>
                   <p class="text-xs text-neutral-500">{{ record.employeeCode }}</p>
                 </td>
-                <td class="px-4 py-3">{{ statusLabel(record.status) }}</td>
+                <td class="px-4 py-3">
+                  {{ statusLabel(record.status) }}
+                  <div v-if="record.needsReview" class="mt-1">
+                    <span
+                      class="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800"
+                      :title="eventsSummary(record)"
+                    >
+                      {{ t("admin.attendance.review.badge") }}
+                    </span>
+                    <p class="mt-0.5 text-xs text-amber-800">{{ flagsLabel(record.reviewFlags) }}</p>
+                  </div>
+                  <div v-if="record.clockEvents.length" class="mt-1 flex flex-wrap gap-x-2 text-xs">
+                    <a
+                      v-for="event in record.clockEvents.filter((e) => e.latitude !== null && e.latitude !== undefined)"
+                      :key="event.id"
+                      :href="mapUrl(event)"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-secondary-700 underline"
+                    >
+                      {{ t(`admin.attendance.review.event.${event.type}`) }}{{ event.distance_m ? ` (${event.distance_m} m)` : "" }}
+                    </a>
+                  </div>
+                </td>
                 <td class="px-4 py-3">{{ record.shift }}</td>
                 <td class="px-4 py-3">{{ formatTime(record.checkIn) }}</td>
                 <td class="px-4 py-3">{{ formatTime(record.checkOut) }}</td>
@@ -92,6 +122,19 @@
                 <td class="px-4 py-3">{{ formatMinutes(record.breakMinutes) }}</td>
                 <td class="px-4 py-3 text-right">
                   <div class="inline-flex items-center gap-1">
+                    <button
+                      v-if="record.needsReview"
+                      type="button"
+                      class="rounded-md p-1.5 text-emerald-700 transition-colors hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-50"
+                      :title="t('admin.attendance.review.mark')"
+                      :aria-label="t('admin.attendance.review.mark')"
+                      :disabled="reviewing === record.id"
+                      @click="markReviewed(record)"
+                    >
+                      <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </button>
                     <button
                       type="button"
                       class="rounded-md p-1.5 text-secondary-600 transition-colors hover:bg-secondary-50 focus:outline-none focus:ring-2 focus:ring-secondary-500"
@@ -244,7 +287,32 @@ const {
   statusFilter, search, page, pageSize, modalOpen, editingId, form, deleteOpen, deleteTarget,
   filtered, totalPages, start, end, paginated, loadData, loadReferenceData,
   openCreate, openEdit, submit, requestDelete, confirmDelete,
+  reviewFilter, reviewing, markReviewed,
 } = useAttendanceRecords();
+
+/** Libellés des anomalies relevées au pointage. */
+function flagsLabel(flags = []) {
+  return flags.map((flag) => t(`admin.attendance.review.flag.${flag}`)).join(" · ");
+}
+
+function eventsSummary(record) {
+  return record.clockEvents
+    .map((e) => {
+      const when = e.occurred_at ? new Date(e.occurred_at).toLocaleString(bcp47.value) : "—";
+      const sent = e.offline && e.received_at
+        ? ` — ${t("admin.attendance.review.sentAt", { date: new Date(e.received_at).toLocaleString(bcp47.value) })}`
+        : "";
+      const accuracy = e.accuracy_m ? ` — ± ${e.accuracy_m} m` : "";
+      return `${t(`admin.attendance.review.event.${e.type}`)} : ${when}${sent}${accuracy}`;
+    })
+    .join("\n");
+}
+
+function mapUrl(event) {
+  const lat = Number(event.latitude);
+  const lng = Number(event.longitude);
+  return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=17/${lat}/${lng}`;
+}
 
 function formatTime(value) {
   if (!value) return "—";

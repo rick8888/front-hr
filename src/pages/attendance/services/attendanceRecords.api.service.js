@@ -21,6 +21,12 @@ export const attendanceRecordsApiService = {
     return unwrap(data);
   },
 
+  /** Pointage « à vérifier » (hors-ligne, GPS, hors zone) contrôlé par les RH. */
+  async markReviewed(id) {
+    const { data } = await apiClient.patch(`/attendance-records/${id}/review`);
+    return unwrap(data);
+  },
+
   async remove(id) {
     await apiClient.delete(`/attendance-records/${id}`);
   },

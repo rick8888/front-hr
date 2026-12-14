@@ -4,6 +4,9 @@ import { leaveRequestsApiService } from "../../leave/services/leaveRequests.api.
 import { leaveTypesApiService } from "../../leave/services/leaveTypes.api.service.js";
 import { myLeaveBalanceApiService } from "../services/myLeaveBalance.api.service.js";
 import { parseApiError } from "../../../utils/apiErrors.js";
+import { currentUser, isOfflineEligible } from "../../../services/offline/offlineCache.js";
+import { isUnlockedFor } from "../../../services/offline/offlineCrypto.js";
+import { enqueueAction } from "../../../services/offline/offlineQueue.js";
 
 import { getPolicyAvailable } from "../../../data/leavePoliciesDemo.js";
 
@@ -206,12 +209,32 @@ export function useApplyForLeave() {
       await router.push(listPath);
       return true;
     } catch (e) {
+      // Sans réseau, une nouvelle demande est gardée (chiffrée) sur le
+      // téléphone et envoyée automatiquement au retour de la connexion.
+      if (await queueIfOffline(e, formPayload, selectedPolicy)) {
+        await router.push({ path: listPath, query: { queued: "1" } });
+        return true;
+      }
       error.value =
         parseApiError(e) || "Impossible d'enregistrer la demande de congé.";
       return false;
     } finally {
       saving.value = false;
     }
+  }
+
+  async function queueIfOffline(e, formPayload, selectedPolicy) {
+    if (e?.response || (editingId.value && mode.value === "edit")) return false;
+    const user = currentUser();
+    if (!isOfflineEligible(user) || !isUnlockedFor(user.id)) return false;
+    const payload = toCreatePayload(formPayload, selectedPolicy);
+    const id = await enqueueAction(user.id, {
+      kind: "leave",
+      url: "/leave-requests",
+      body: payload,
+      label: `${selectedPolicy.name} : ${payload.start_date} → ${payload.end_date}`,
+    });
+    return Boolean(id);
   }
 
   function cancel() {

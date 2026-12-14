@@ -298,6 +298,33 @@
               :placeholder="t('common.optional')"
             ></textarea>
           </div>
+          <fieldset class="rounded-lg border border-neutral-200 p-3">
+            <legend class="px-1 text-sm font-medium text-neutral-700">{{ t("admin.org.sites.geofence.title") }}</legend>
+            <p class="mb-2 text-xs text-neutral-500">{{ t("admin.org.sites.geofence.hint") }}</p>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+              <label class="text-xs text-neutral-600">
+                {{ t("admin.org.sites.geofence.latitude") }}
+                <input v-model="form.latitude" type="text" inputmode="decimal" class="input-base mt-1 text-sm" placeholder="-4.3217" />
+              </label>
+              <label class="text-xs text-neutral-600">
+                {{ t("admin.org.sites.geofence.longitude") }}
+                <input v-model="form.longitude" type="text" inputmode="decimal" class="input-base mt-1 text-sm" placeholder="15.3125" />
+              </label>
+              <label class="text-xs text-neutral-600">
+                {{ t("admin.org.sites.geofence.radius") }}
+                <input v-model="form.geofenceRadiusM" type="number" min="20" max="50000" class="input-base mt-1 text-sm" placeholder="200" />
+              </label>
+            </div>
+            <button
+              type="button"
+              class="mt-2 text-xs font-semibold text-secondary-700 underline disabled:opacity-50"
+              :disabled="locating"
+              @click="useCurrentPosition"
+            >
+              {{ locating ? t("common.loading") : t("admin.org.sites.geofence.useMine") }}
+            </button>
+            <p v-if="locateError" class="mt-1 text-xs text-red-600">{{ locateError }}</p>
+          </fieldset>
           <label class="inline-flex items-center gap-2 text-sm text-neutral-700">
             <input v-model="form.active" type="checkbox" class="rounded border-neutral-300" />
             {{ t("common.active") }}
@@ -331,10 +358,11 @@
 </template>
 
 <script setup>
-import { onMounted, onUnmounted } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import ConfirmDialog from "../../components/common/ConfirmDialog.vue";
 import { useSites } from "./composables/useSites.js";
 import { useI18n } from "../../i18n/index.js";
+import { capturePosition } from "../../services/offline/geolocation.js";
 
 const { t } = useI18n();
 
@@ -370,6 +398,24 @@ const {
   confirmDelete,
   cancelDelete,
 } = useSites();
+
+const locating = ref(false);
+const locateError = ref("");
+
+/** Remplit les coordonnées avec la position actuelle (sur place, au site). */
+async function useCurrentPosition() {
+  locating.value = true;
+  locateError.value = "";
+  const position = await capturePosition({ timeout: 15000, maximumAge: 0 });
+  locating.value = false;
+  if (position.gps_error) {
+    locateError.value = t("admin.org.sites.geofence.locateError");
+    return;
+  }
+  form.value.latitude = String(position.latitude);
+  form.value.longitude = String(position.longitude);
+  if (!form.value.geofenceRadiusM) form.value.geofenceRadiusM = "200";
+}
 
 onMounted(() => {
   loadData();

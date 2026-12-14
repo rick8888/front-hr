@@ -8,6 +8,10 @@ export const offlineState = reactive({
   online: typeof navigator === "undefined" ? true : navigator.onLine !== false,
   /** Date ISO des plus anciennes données affichées depuis le cache, ou null. */
   staleSince: null,
+  /** Actions faites hors connexion, en attente d'envoi. */
+  queuePending: 0,
+  /** Actions refusées par le serveur lors de l'envoi différé. */
+  queueFailed: 0,
 });
 
 export function markOnline() {

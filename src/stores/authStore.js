@@ -4,6 +4,8 @@ import { authApiService } from "../services/auth.api.service.js";
 import { ensureCsrfCookie } from "../services/api.js";
 import { clearToken, hasSessionHint, setToken } from "../services/authSession.js";
 import { clearOfflineCache } from "../services/offline/offlineCache.js";
+import { lockPin } from "../services/offline/offlineCrypto.js";
+import { clearQueue } from "../services/offline/offlineQueue.js";
 
 function normalizeRole(role) {
   if (role === "employee") return "employe";
@@ -111,7 +113,11 @@ export const useAuthStore = defineStore("auth", () => {
     clearToken();
     localStorage.removeItem("rememberMe");
     localStorage.removeItem("user");
+    // Déconnexion volontaire : rien ne reste sur le téléphone (le PIN, qui ne
+    // protège plus aucune donnée, est conservé pour la prochaine connexion).
     await clearOfflineCache();
+    await clearQueue();
+    lockPin();
   }
 
   async function initAuth() {

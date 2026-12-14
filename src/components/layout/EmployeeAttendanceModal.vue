@@ -68,6 +68,13 @@
             >
               {{ error }}
             </div>
+            <div
+              v-if="notice || pendingSync"
+              role="status"
+              class="mx-6 mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"
+            >
+              {{ notice || t("ss.attendance.offline.pending") }}
+            </div>
 
             <section class="px-6 pb-2 pt-5">
               <h3 class="text-sm font-semibold text-neutral-900">{{ t("ss.attendance.modal.summary") }}</h3>
@@ -327,6 +334,9 @@ const props = defineProps({
   loading: { type: Boolean, default: false },
   acting: { type: Boolean, default: false },
   error: { type: String, default: "" },
+  /** Pointage gardé sur le téléphone, en attente d'envoi. */
+  notice: { type: String, default: "" },
+  pendingSync: { type: Boolean, default: false },
   summary: {
     type: Object,
     default: () => ({

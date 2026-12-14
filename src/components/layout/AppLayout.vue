@@ -19,7 +19,7 @@
       </main>
     </div>
 
-    <EmployeeWorkTimerFab v-if="authStore.isEmployee" class="print:hidden" />
+    <EmployeeWorkTimerFab v-if="authStore.isEmployee || authStore.user?.role === 'team_manager'" class="print:hidden" />
   </div>
 </template>
 

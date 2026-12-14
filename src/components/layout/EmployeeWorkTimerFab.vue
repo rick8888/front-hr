@@ -41,6 +41,8 @@
     :loading="loading"
     :acting="acting"
     :error="error"
+    :notice="notice"
+    :pending-sync="pendingSync"
     :summary="summary"
     @check-in="checkIn"
     @check-out="checkOut"
@@ -63,6 +65,8 @@ const {
   loading,
   acting,
   error,
+  notice,
+  pendingSync,
   summary,
   durationLabel,
   modalTitle,

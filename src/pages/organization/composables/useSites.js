@@ -14,8 +14,17 @@ function normalizeSite(raw) {
     city: raw.city ?? "",
     address: raw.address ?? "",
     description: raw.description ?? "",
+    latitude: raw.latitude ?? null,
+    longitude: raw.longitude ?? null,
+    geofenceRadiusM: raw.geofence_radius_m ?? null,
     active: !!raw.active,
   };
+}
+
+function numberOrNull(value) {
+  if (value === null || value === undefined || String(value).trim() === "") return null;
+  const n = Number(String(value).replace(",", "."));
+  return Number.isFinite(n) ? n : null;
 }
 
 function emptyForm() {
@@ -26,6 +35,9 @@ function emptyForm() {
     countryId: null,
     address: "",
     description: "",
+    latitude: "",
+    longitude: "",
+    geofenceRadiusM: "",
     active: true,
   };
 }
@@ -138,6 +150,9 @@ export function useSites() {
       countryId: site.countryId ?? null,
       address: site.address || "",
       description: site.description || "",
+      latitude: site.latitude ?? "",
+      longitude: site.longitude ?? "",
+      geofenceRadiusM: site.geofenceRadiusM ?? "",
       active: !!site.active,
     };
     openMenuId.value = null;
@@ -161,6 +176,10 @@ export function useSites() {
       city: form.value.city.trim() || null,
       address: form.value.address.trim() || null,
       description: form.value.description.trim() || null,
+      // Zone de pointage autorisée (contrôle GPS des pointages).
+      latitude: numberOrNull(form.value.latitude),
+      longitude: numberOrNull(form.value.longitude),
+      geofence_radius_m: numberOrNull(form.value.geofenceRadiusM),
       active: !!form.value.active,
     };
 

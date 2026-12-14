@@ -34,6 +34,9 @@ export function normalizeAttendanceRecord(raw) {
     breakMinutes: Number(raw.break_minutes ?? raw.breakMinutes ?? 0),
     isOnBreak: Boolean(raw.is_on_break ?? raw.isOnBreak),
     status: raw.status ?? "on_time",
+    needsReview: Boolean(raw.needs_review),
+    reviewFlags: Array.isArray(raw.review_flags) ? raw.review_flags : [],
+    clockEvents: Array.isArray(raw.clock_events) ? raw.clock_events : [],
   };
 }
 
@@ -75,6 +78,9 @@ export function useAttendanceRecords({ initialDate = today(), loadReferences = t
   const dateFilter = ref(initialDate);
   const employeeFilter = ref("");
   const statusFilter = ref("");
+  /** "" (tous) ou "1" (seulement les pointages à vérifier). */
+  const reviewFilter = ref("");
+  const reviewing = ref(null);
   const search = ref("");
   const page = ref(1);
   const pageSize = ref(10);
@@ -114,6 +120,7 @@ export function useAttendanceRecords({ initialDate = today(), loadReferences = t
       if (dateFilter.value) params.date = dateFilter.value;
       if (employeeFilter.value) params.employee_id = employeeFilter.value;
       if (statusFilter.value) params.status = statusFilter.value;
+      if (reviewFilter.value) params.needs_review = reviewFilter.value;
       records.value = (await attendanceRecordsApiService.fetchAll(params))
         .map(normalizeAttendanceRecord);
     } catch (e) {
@@ -211,7 +218,22 @@ export function useAttendanceRecords({ initialDate = today(), loadReferences = t
     }
   }
 
+  async function markReviewed(record) {
+    if (!record?.id || reviewing.value) return;
+    reviewing.value = record.id;
+    error.value = "";
+    try {
+      await attendanceRecordsApiService.markReviewed(record.id);
+      await loadData();
+    } catch (e) {
+      error.value = parseApiError(e) || t("admin.attendance.review.error");
+    } finally {
+      reviewing.value = null;
+    }
+  }
+
   return {
+    reviewFilter, reviewing, markReviewed,
     records, employees, shifts, sites, loading, saving, deleting, error,
     dateFilter, employeeFilter, statusFilter, search, page, pageSize,
     modalOpen, editingId, form, deleteOpen, deleteTarget,

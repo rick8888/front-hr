@@ -1,5 +1,10 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import { attendanceApiService } from "../pages/self-service/services/attendance.api.service.js";
+import { CLOCK_URLS, attendanceApiService } from "../pages/self-service/services/attendance.api.service.js";
+import { applyPendingClockEvents } from "../utils/attendanceOfflineOverlay.js";
+import { capturePosition } from "../services/offline/geolocation.js";
+import { currentUser, isOfflineEligible } from "../services/offline/offlineCache.js";
+import { isUnlockedFor } from "../services/offline/offlineCrypto.js";
+import { enqueueAction, listActions, newEventId } from "../services/offline/offlineQueue.js";
 import { parseApiError } from "../utils/apiErrors.js";
 import { minutesSinceCheckIn } from "../utils/attendanceDuration.js";
 import { formatHoursLabel } from "../data/dashboardEmployeeDemo.js";
@@ -41,7 +46,18 @@ const EMPTY = {
   breakStartedAt: null,
   isOnBreak: false,
   serverNow: null,
+  pendingSync: false,
 };
+
+/** Pointages faits hors connexion, pas encore envoyés. */
+async function pendingClockEvents() {
+  const user = currentUser();
+  if (!isOfflineEligible(user) || !isUnlockedFor(user.id)) return [];
+  const actions = await listActions(user.id, { kind: "attendance" });
+  return actions
+    .filter((a) => a.status === "pending")
+    .map((a) => ({ type: a.body?.type, capturedAt: a.body?.captured_at }));
+}
 
 function mapPayload(payload) {
   const today = payload?.today || {};
@@ -85,6 +101,8 @@ export function useEmployeeWorkTimer() {
   const loading = ref(true);
   const acting = ref(false);
   const error = ref("");
+  /** Information non bloquante (pointage gardé sur le téléphone, etc.). */
+  const notice = ref("");
   const state = ref({ ...EMPTY });
   const tick = ref(0);
   const serverTimeAtSync = ref(null);
@@ -155,67 +173,82 @@ export function useEmployeeWorkTimer() {
   async function load() {
     loading.value = true;
     error.value = "";
+    let failed = null;
     try {
       applyPayload(await attendanceApiService.fetchMine());
     } catch (e) {
-      error.value =
-        parseApiError(e) || t("ss.attendance.modal.loadError");
+      failed = e;
       state.value = { ...EMPTY };
+    }
+    const pending = await pendingClockEvents().catch(() => []);
+    if (pending.length) state.value = applyPendingClockEvents(state.value, pending);
+    if (failed && !pending.length) {
+      error.value = parseApiError(failed) || t("ss.attendance.modal.loadError");
+    }
+    loading.value = false;
+  }
+
+  /**
+   * Pointage : heure du clic et position GPS envoyées au serveur. Sans réseau,
+   * le pointage est gardé (chiffré) sur le téléphone et envoyé plus tard.
+   */
+  async function clock(type, errorKey) {
+    acting.value = true;
+    error.value = "";
+    notice.value = "";
+    const capturedAt = new Date().toISOString();
+    const position = await capturePosition();
+    const body = { client_event_id: newEventId(), captured_at: capturedAt, ...position };
+    try {
+      applyPayload(await attendanceApiService.clock(type, { ...body, device_now: new Date().toISOString() }));
+      return true;
+    } catch (e) {
+      const user = currentUser();
+      const canQueue = !e?.response && isOfflineEligible(user) && isUnlockedFor(user.id);
+      if (canQueue) {
+        const id = await enqueueAction(user.id, {
+          id: body.client_event_id,
+          kind: "attendance",
+          url: CLOCK_URLS[type],
+          body: { ...body, type, offline: true },
+          label: t(`ss.attendance.offline.label.${type}`),
+        });
+        if (id) {
+          state.value = applyPendingClockEvents(state.value, [{ type, capturedAt }]);
+          notice.value = t("ss.attendance.offline.queued");
+          return true;
+        }
+      }
+      error.value = parseApiError(e) || t(errorKey);
+      return false;
     } finally {
-      loading.value = false;
+      acting.value = false;
     }
   }
 
   async function checkIn() {
-    acting.value = true;
-    error.value = "";
-    try {
-      applyPayload(await attendanceApiService.checkIn());
-    } catch (e) {
-      error.value = parseApiError(e) || t("ss.attendance.modal.checkInError");
-    } finally {
-      acting.value = false;
-    }
+    await clock("check_in", "ss.attendance.modal.checkInError");
   }
 
   async function checkOut() {
-    acting.value = true;
-    error.value = "";
-    try {
-      applyPayload(await attendanceApiService.checkOut());
-      open.value = false;
-    } catch (e) {
-      error.value = parseApiError(e) || t("ss.attendance.modal.checkOutError");
-    } finally {
-      acting.value = false;
+    if (await clock("check_out", "ss.attendance.modal.checkOutError")) {
+      if (!notice.value) open.value = false;
     }
   }
 
   async function startBreak() {
-    acting.value = true;
-    error.value = "";
-    try {
-      applyPayload(await attendanceApiService.startBreak());
-    } catch (e) {
-      error.value = parseApiError(e) || t("ss.attendance.modal.startBreakError");
-    } finally {
-      acting.value = false;
-    }
+    await clock("break_start", "ss.attendance.modal.startBreakError");
   }
 
   async function endBreak() {
-    acting.value = true;
-    error.value = "";
-    try {
-      applyPayload(await attendanceApiService.endBreak());
-    } catch (e) {
-      error.value = parseApiError(e) || t("ss.attendance.modal.endBreakError");
-    } finally {
-      acting.value = false;
-    }
+    await clock("break_end", "ss.attendance.modal.endBreakError");
   }
 
+  // Pointages hors-ligne envoyés : on recharge l'état réel du serveur.
+  const onSynced = () => load();
+
   onMounted(() => {
+    window.addEventListener("bravo:offline-synced", onSynced);
     load();
     tickTimer = window.setInterval(() => {
       tick.value += 1;
@@ -224,6 +257,7 @@ export function useEmployeeWorkTimer() {
 
   onUnmounted(() => {
     if (tickTimer) window.clearInterval(tickTimer);
+    window.removeEventListener("bravo:offline-synced", onSynced);
   });
 
   return {
@@ -231,6 +265,8 @@ export function useEmployeeWorkTimer() {
     loading,
     acting,
     error,
+    notice,
+    pendingSync: computed(() => Boolean(state.value.pendingSync)),
     summary,
     durationLabel,
     modalTitle,

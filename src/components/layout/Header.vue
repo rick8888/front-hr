@@ -201,6 +201,7 @@ import { computed, ref, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "../../stores/authStore";
 import { useI18n } from "../../i18n/index.js";
+import { offlineState } from "../../services/offline/offlineState.js";
 import { useAppShell } from "../../composables/useAppShell.js";
 import CircularNotification from "../common/CircularNotification.vue";
 import EmployeeAvatar from "../common/EmployeeAvatar.vue";
@@ -286,6 +287,13 @@ const goToProfile = () => {
 };
 
 const handleLogout = async () => {
+  // Actions faites hors connexion pas encore envoyées : elles seraient perdues.
+  if (
+    offlineState.queuePending > 0 &&
+    !window.confirm(t("offline.pin.pendingLost", { n: offlineState.queuePending }))
+  ) {
+    return;
+  }
   await authStore.logout();
   router.push("/login");
 };
