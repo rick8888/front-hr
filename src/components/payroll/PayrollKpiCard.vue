@@ -1,18 +1,17 @@
 <template>
-  <div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm flex items-center gap-4">
-    <div
-      class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0"
-      :class="iconClass"
-    >
-      <slot name="icon" />
+  <div class="panel min-w-0 px-4 py-3">
+    <div class="flex items-center justify-between gap-2">
+      <p class="truncate text-xs font-medium text-neutral-500">{{ label }}</p>
+      <span
+        v-if="$slots.icon"
+        class="shrink-0 text-neutral-400 [&_svg]:h-4 [&_svg]:w-4"
+        aria-hidden="true"
+      >
+        <slot name="icon" />
+      </span>
     </div>
-    <div class="min-w-0 flex-1">
-      <p class="text-sm font-medium text-neutral-500">{{ label }}</p>
-      <p class="text-2xl font-bold tabular-nums leading-tight mt-0.5" :class="valueClass">
-        {{ value }}
-      </p>
-      <p v-if="sublabel" class="text-xs text-neutral-500 mt-1">{{ sublabel }}</p>
-    </div>
+    <p class="mt-0.5 truncate text-xl font-semibold tabular-nums" :class="valueClass">{{ value }}</p>
+    <p v-if="sublabel" class="truncate text-2xs text-neutral-500" :title="sublabel">{{ sublabel }}</p>
   </div>
 </template>
 
@@ -22,6 +21,7 @@ defineProps({
   value: { type: String, required: true },
   sublabel: { type: String, default: "" },
   valueClass: { type: String, default: "text-neutral-900" },
+  /** Conservé pour compatibilité : l'icône est désormais neutre. */
   iconClass: { type: String, default: "" },
 });
 </script>

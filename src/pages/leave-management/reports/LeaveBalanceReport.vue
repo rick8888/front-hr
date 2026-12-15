@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 sm:px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
-      <h1 class="text-2xl font-bold text-neutral-800">{{ t("admin.leave.reports.balance.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-800 tracking-tight">{{ t("admin.leave.reports.balance.title") }}</h1>
       <nav class="text-sm text-neutral-500 flex items-center gap-1.5" aria-label="Breadcrumb">
         <RouterLink to="/leave-requests" class="hover:text-secondary-600">
           {{ t("admin.leave.management") }}
@@ -13,7 +13,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -66,7 +66,7 @@
           </p>
         </div>
         <span
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-sky-50 text-sky-600"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -96,7 +96,7 @@
           </p>
         </div>
         <span
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-warning-50 text-warning-600"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -126,7 +126,7 @@
           </p>
         </div>
         <span
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-green-600"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-success-50 text-success-600"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -317,7 +317,7 @@
                 </td>
                 <td class="px-4 py-3 md:px-5">
                   <span
-                    class="inline-flex min-w-[2.5rem] justify-center rounded-md bg-green-50 px-2 py-1 text-xs font-semibold text-green-700 ring-1 ring-inset ring-green-600/15"
+                    class="inline-flex min-w-[2.5rem] justify-center rounded-md bg-success-50 px-2 py-1 text-xs font-semibold text-success-700 ring-1 ring-inset ring-success-600/15"
                   >
                     {{ formatDays(row.available) }}
                   </span>

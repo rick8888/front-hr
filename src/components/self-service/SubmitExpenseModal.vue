@@ -9,7 +9,7 @@
     <form class="space-y-4" @submit.prevent="onSubmit">
       <div>
         <label for="expense-type" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.expense.type") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.expense.type") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <select id="expense-type" v-model="form.type" required :class="inputClass">
           <option value="" disabled>{{ t("ss.form.expense.selectType") }}</option>
@@ -21,14 +21,14 @@
 
       <div>
         <label for="expense-date" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.expense.date") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.expense.date") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <input id="expense-date" v-model="form.expenseDate" type="date" required :max="today" :class="inputClass" />
       </div>
 
       <div>
         <label for="expense-amount" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("common.amount") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("common.amount") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <div class="relative">
           <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm text-neutral-400">$</span>

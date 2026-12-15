@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto">
     <div class="flex items-start justify-between mb-8 gap-4 flex-wrap">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900 mb-2">Gestion des formations</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Gestion des formations</h1>
         <p class="text-sm text-neutral-600">Planifiez, publiez et suivez le catalogue de formation</p>
       </div>
       <button
@@ -19,7 +19,7 @@
 
     <div
       v-if="error"
-      class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-6 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -110,7 +110,7 @@
                 :class="[
                   'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium',
                   training.status === 'published'
-                    ? 'bg-green-100 text-green-800'
+                    ? 'bg-success-100 text-success-800'
                     : 'bg-neutral-100 text-neutral-700',
                 ]"
               >
@@ -157,7 +157,7 @@
 
     <div
       v-if="isModalOpen"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-neutral-950/60 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-3 sm:items-center sm:p-6"
       @click.self="closeModal"
     >
       <div
@@ -167,13 +167,13 @@
         class="my-auto flex max-h-[calc(100vh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/60 bg-white shadow-2xl sm:max-h-[calc(100vh-3rem)]"
         @click.stop
       >
-        <div class="flex shrink-0 items-center justify-between border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-violet-50/60 px-5 py-4 sm:px-7">
-          <h2 id="training-modal-title" class="text-xl font-bold tracking-tight text-slate-900">
+        <div class="flex shrink-0 items-center justify-between border-b border-neutral-100 bg-neutral-50 px-5 py-4 sm:px-7">
+          <h2 id="training-modal-title" class="text-xl font-bold tracking-tight text-neutral-900">
             {{ editingTraining ? "Modifier la formation" : "Nouvelle formation" }}
           </h2>
           <button
             type="button"
-            class="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-400"
+            class="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-white hover:text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-400"
             aria-label="Fermer"
             :disabled="saving"
             @click="closeModal"
@@ -185,21 +185,21 @@
         </div>
         <div class="min-h-0 space-y-5 overflow-y-auto px-5 py-6 sm:px-7">
           <div>
-            <label class="mb-1.5 block text-sm font-semibold text-slate-700">
+            <label class="mb-1.5 block text-sm font-semibold text-neutral-700">
               Nom <span class="text-error-600">*</span>
             </label>
             <input
               v-model="form.name"
               type="text"
-              class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100"
+              class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
             />
           </div>
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Catégorie</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Catégorie</label>
               <select
                 v-model="form.category"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100"
+                class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               >
                 <option
                   v-for="opt in categoryOptions"
@@ -211,27 +211,27 @@
               </select>
             </div>
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Durée</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Durée</label>
               <input
                 v-model="form.duration"
                 type="text"
                 placeholder="6 semaines"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100"
+                class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               />
             </div>
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Date de début</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Date de début</label>
               <input
                 v-model="form.startDate"
                 type="date"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100"
+                class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               />
             </div>
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-slate-700">Statut</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Statut</label>
               <select
                 v-model="form.status"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100"
+                class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               >
                 <option value="published">Active (publiée)</option>
                 <option value="draft">Draft</option>
@@ -239,19 +239,19 @@
             </div>
           </div>
           <div>
-            <label class="mb-1.5 block text-sm font-semibold text-slate-700">Description</label>
+            <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Description</label>
             <textarea
               v-model="form.description"
               rows="4"
-              class="w-full resize-y rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 shadow-sm transition placeholder:text-slate-400 focus:border-violet-400 focus:outline-none focus:ring-2 focus:ring-violet-100"
+              class="w-full resize-y rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               placeholder="Objectifs et contenu de la formation..."
             />
           </div>
         </div>
-        <div class="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-5 py-4 sm:flex-row sm:justify-end sm:gap-3 sm:px-7">
+        <div class="flex shrink-0 flex-col-reverse gap-2 border-t border-neutral-100 bg-neutral-50 px-5 py-4 sm:flex-row sm:justify-end sm:gap-3 sm:px-7">
           <button
             type="button"
-            class="w-full rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-400 disabled:opacity-50 sm:w-auto"
+            class="w-full rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-400 disabled:opacity-50 sm:w-auto"
             :disabled="saving"
             @click="closeModal"
           >
@@ -259,7 +259,7 @@
           </button>
           <button
             type="button"
-            class="w-full rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet-200 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            class="w-full rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-200 transition hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             :disabled="saving"
             @click="saveTraining"
           >

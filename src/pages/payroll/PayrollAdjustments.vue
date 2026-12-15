@@ -19,7 +19,7 @@
   <div v-else-if="detail" class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto space-y-6">
     <header class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">
           {{ t("admin.payroll.adjustments.title") }}
         </h1>
         <p class="mt-1 text-sm text-neutral-600">
@@ -50,11 +50,11 @@
       </nav>
     </header>
 
-    <section class="rounded-xl border border-amber-200 bg-amber-50 p-5" role="status">
-      <h2 class="font-semibold text-amber-950">
+    <section class="rounded-xl border border-warning-200 bg-warning-50 p-5" role="status">
+      <h2 class="font-semibold text-warning-800">
         {{ t("admin.payroll.adjustments.unavailableTitle") }}
       </h2>
-      <p class="mt-2 text-sm text-amber-900">
+      <p class="mt-2 text-sm text-warning-800">
         {{ t("admin.payroll.adjustments.unavailableDescription") }}
       </p>
     </section>

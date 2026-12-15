@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto space-y-6">
       <div
         v-if="error"
-        class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       >
         {{ error }}
       </div>

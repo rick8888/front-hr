@@ -51,11 +51,11 @@ const { t } = useI18n();
 function variantClass(variant) {
   switch (variant) {
     case "amber":
-      return "bg-amber-500 hover:bg-amber-600 active:bg-amber-700";
+      return "bg-warning-500 hover:bg-warning-600 active:bg-warning-700";
     case "sky":
-      return "bg-sky-400 hover:bg-sky-500 active:bg-sky-600";
+      return "bg-primary-400 hover:bg-primary-500 active:bg-primary-600";
     case "emerald":
-      return "bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800";
+      return "bg-success-600 hover:bg-success-700 active:bg-success-800";
     case "secondary":
       return "bg-secondary-500 hover:bg-secondary-600 active:bg-secondary-700";
     case "primary":

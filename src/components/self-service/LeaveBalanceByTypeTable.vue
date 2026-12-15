@@ -55,7 +55,7 @@
               <td class="px-5 py-3.5 md:px-6">
                 <span
                   v-if="Number(row.pending) > 0"
-                  class="inline-flex rounded-md bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-700"
+                  class="inline-flex rounded-md bg-warning-50 px-2 py-0.5 text-xs font-semibold text-warning-700"
                 >
                   {{ formatNum(row.pending) }}
                 </span>
@@ -63,7 +63,7 @@
               </td>
               <td class="px-5 py-3.5 md:px-6">
                 <span
-                  class="inline-flex rounded-md bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700"
+                  class="inline-flex rounded-md bg-success-50 px-2 py-0.5 text-xs font-semibold text-success-700"
                 >
                   {{ formatNum(row.available) }}
                 </span>
@@ -114,8 +114,8 @@ function usagePct(row) {
 
 function usageBarClass(row) {
   const p = usagePct(row);
-  if (p < 45) return "bg-emerald-500";
-  if (p < 80) return "bg-amber-500";
-  return "bg-rose-500";
+  if (p < 45) return "bg-success-500";
+  if (p < 80) return "bg-warning-500";
+  return "bg-error-500";
 }
 </script>

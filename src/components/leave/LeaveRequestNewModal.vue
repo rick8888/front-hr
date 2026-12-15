@@ -2,7 +2,7 @@
   <Teleport to="body">
     <div
       v-if="open"
-      class="leave-modal-scroll fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-neutral-950/60 p-4 backdrop-blur-sm"
+      class="leave-modal-scroll fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4"
       @click.self="close"
     >
       <div
@@ -30,7 +30,7 @@
         </header>
 
         <div class="leave-modal-scroll min-h-0 flex-1 overflow-y-auto px-6 py-6">
-          <div v-if="error" class="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+          <div v-if="error" class="mb-4 rounded-lg border border-error-200 bg-error-50 p-3 text-sm text-error-800">
             {{ error }}
           </div>
 
@@ -38,7 +38,7 @@
             <!-- Employee -->
             <div>
               <label for="leave-employee" class="mb-1.5 block text-sm font-medium text-neutral-800">
-                {{ t("admin.leave.col.employee") }}<span class="text-red-500" aria-hidden="true">*</span>
+                {{ t("admin.leave.col.employee") }}<span class="text-error-500" aria-hidden="true">*</span>
               </label>
               <select
                 id="leave-employee"
@@ -56,7 +56,7 @@
             <!-- Leave type -->
             <div>
               <label for="leave-type" class="mb-1.5 block text-sm font-medium text-neutral-800">
-                {{ t("admin.leave.col.leaveType") }}<span class="text-red-500" aria-hidden="true">*</span>
+                {{ t("admin.leave.col.leaveType") }}<span class="text-error-500" aria-hidden="true">*</span>
               </label>
               <select
                 id="leave-type"
@@ -133,7 +133,7 @@
             <div v-if="form.durationKind === 'full'" class="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label for="leave-from" class="mb-1.5 block text-sm font-medium text-neutral-800">
-                  {{ t("admin.leave.modal.fromDate") }}<span class="text-red-500" aria-hidden="true">*</span>
+                  {{ t("admin.leave.modal.fromDate") }}<span class="text-error-500" aria-hidden="true">*</span>
                 </label>
                 <input
                   id="leave-from"
@@ -148,7 +148,7 @@
               </div>
               <div>
                 <label for="leave-to" class="mb-1.5 block text-sm font-medium text-neutral-800">
-                  {{ t("admin.leave.modal.toDate") }}<span class="text-red-500" aria-hidden="true">*</span>
+                  {{ t("admin.leave.modal.toDate") }}<span class="text-error-500" aria-hidden="true">*</span>
                 </label>
                 <input
                   id="leave-to"
@@ -164,7 +164,7 @@
             </div>
             <div v-else>
               <label for="leave-just-date" class="mb-1.5 block text-sm font-medium text-neutral-800">
-                {{ t("admin.leave.modal.justDate") }}<span class="text-red-500" aria-hidden="true">*</span>
+                {{ t("admin.leave.modal.justDate") }}<span class="text-error-500" aria-hidden="true">*</span>
               </label>
               <input
                 id="leave-just-date"
@@ -203,7 +203,7 @@
             <!-- Reason -->
             <div>
               <label for="leave-reason" class="mb-1.5 block text-sm font-medium text-neutral-800">
-                {{ t("common.reason") }}<span class="text-red-500" aria-hidden="true">*</span>
+                {{ t("common.reason") }}<span class="text-error-500" aria-hidden="true">*</span>
               </label>
               <textarea
                 id="leave-reason"
@@ -259,7 +259,7 @@
         >
           <button
             type="button"
-            class="w-full rounded-lg border border-orange-100 bg-orange-50 px-5 py-2.5 text-sm font-medium text-orange-800 shadow-xs hover:bg-orange-100/90 sm:w-auto"
+            class="w-full rounded-lg border border-warning-100 bg-warning-50 px-5 py-2.5 text-sm font-medium text-warning-800 shadow-xs hover:bg-warning-100/90 sm:w-auto"
             @click="close"
           >
             {{ t("common.cancel") }}

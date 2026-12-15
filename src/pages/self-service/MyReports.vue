@@ -2,7 +2,7 @@
   <div class="min-h-full bg-[#f5f6fb] px-4 py-4 sm:px-6 sm:py-6">
     <div class="max-w-7xl mx-auto">
     <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
-      <h1 class="text-xl font-semibold text-neutral-700">{{ t("ss.reports.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-700 tracking-tight">{{ t("ss.reports.title") }}</h1>
       <nav class="text-xs text-neutral-500" aria-label="Breadcrumb">
         {{ t("nav.attendance") }} <span class="mx-2">/</span>
         <span class="text-neutral-700">{{ t("ss.reports.breadcrumb") }}</span>
@@ -11,7 +11,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -23,7 +23,7 @@
           {{ t("ss.reports.period") }}
           <select
             v-model.number="selectedPeriod"
-            class="mt-2 w-full rounded border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-700 outline-none focus:border-violet-500 focus:ring-2 focus:ring-violet-100"
+            class="mt-2 w-full rounded border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-700 outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-100"
           >
             <option :value="1">{{ t("ss.reports.thisMonth") }}</option>
             <option :value="3">{{ t("ss.reports.last3Months") }}</option>
@@ -33,7 +33,7 @@
         </label>
         <button
           type="button"
-          class="inline-flex h-[42px] items-center gap-2 rounded bg-violet-500 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-violet-600 disabled:opacity-50"
+          class="inline-flex h-[42px] items-center gap-2 rounded bg-primary-500 px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-primary-600 disabled:opacity-50"
           :disabled="loading"
           @click="applyFilter"
         >
@@ -86,9 +86,9 @@
           </svg>
         </div>
         <div class="mb-3 flex gap-4 text-[10px] text-neutral-500">
-          <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-lime-400" />{{ t("ss.attendance.status.Present") }}</span>
+          <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-success-500" />{{ t("ss.attendance.status.Present") }}</span>
           <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-[#ef765f]" />{{ t("ss.attendance.status.Absent") }}</span>
-          <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-amber-400" />{{ t("ss.attendance.status.Late") }}</span>
+          <span class="inline-flex items-center gap-1"><i class="h-2 w-2 rounded-full bg-warning-500" />{{ t("ss.attendance.status.Late") }}</span>
         </div>
         <div v-if="loading" class="h-56 animate-pulse rounded bg-neutral-50" />
         <div v-else class="relative h-56 overflow-hidden">
@@ -159,10 +159,10 @@
             <tr v-for="row in monthlyRows" v-else :key="row.key">
               <td class="px-3 py-4 font-semibold">{{ row.label }}</td>
               <td class="px-3 py-4 text-center">{{ row.workingDays }}</td>
-              <td class="px-3 py-4 text-center"><span class="count-badge bg-lime-100 text-lime-600">{{ row.present }}</span></td>
-              <td class="px-3 py-4 text-center"><span class="count-badge bg-red-100 text-[#ef765f]">{{ row.absent }}</span></td>
-              <td class="px-3 py-4 text-center"><span class="count-badge bg-amber-100 text-amber-600">{{ row.late }}</span></td>
-              <td class="px-3 py-4 text-center"><span class="count-badge bg-sky-100 text-sky-500">{{ row.halfDay }}</span></td>
+              <td class="px-3 py-4 text-center"><span class="count-badge bg-success-100 text-success-600">{{ row.present }}</span></td>
+              <td class="px-3 py-4 text-center"><span class="count-badge bg-error-100 text-[#ef765f]">{{ row.absent }}</span></td>
+              <td class="px-3 py-4 text-center"><span class="count-badge bg-warning-100 text-warning-600">{{ row.late }}</span></td>
+              <td class="px-3 py-4 text-center"><span class="count-badge bg-primary-100 text-primary-500">{{ row.halfDay }}</span></td>
               <td class="px-3 py-4 text-center">{{ formatHours(row.minutes) }}</td>
               <td class="px-3 py-4">
                 <div class="flex items-center gap-2">
@@ -174,7 +174,7 @@
               </td>
             </tr>
           </tbody>
-          <tfoot v-if="!loading" class="bg-violet-50 text-neutral-600">
+          <tfoot v-if="!loading" class="bg-primary-50 text-neutral-600">
             <tr>
               <td class="px-3 py-4 text-[10px] font-semibold uppercase">{{ t("ss.reports.total") }}</td>
               <td class="px-3 py-4 text-center">--</td>
@@ -312,10 +312,10 @@ const metricCards = computed(() => {
     label: t("ss.reports.kpi.attendanceRate"),
     value: `${rate}%`,
     note: rate >= 75 ? t("ss.reports.note.good") : t("ss.reports.note.needsImprovement"),
-    noteColor: rate >= 75 ? "text-lime-500" : "text-amber-500",
+    noteColor: rate >= 75 ? "text-success-500" : "text-warning-500",
     icon: ShieldIcon,
-    iconBg: "bg-lime-100",
-    iconColor: "text-lime-500",
+    iconBg: "bg-success-100",
+    iconColor: "text-success-500",
   },
   {
     label: t("ss.reports.kpi.totalPresent"),
@@ -324,18 +324,18 @@ const metricCards = computed(() => {
     note: t("ss.reports.note.outOfDays", { n: totals.value.workingDays }),
     noteColor: "text-neutral-400",
     icon: CalendarIcon,
-    iconBg: "bg-violet-100",
-    iconColor: "text-violet-500",
+    iconBg: "bg-primary-100",
+    iconColor: "text-primary-500",
   },
   {
     label: t("ss.reports.kpi.lateArrivals"),
     value: late,
     unit: late === 1 ? t("ss.reports.timeUnit") : t("ss.reports.timesUnit"),
     note: late ? t("ss.reports.note.needsImprovement") : t("ss.reports.note.noLate"),
-    noteColor: "text-amber-500",
+    noteColor: "text-warning-500",
     icon: ClockIcon,
-    iconBg: "bg-amber-100",
-    iconColor: "text-amber-500",
+    iconBg: "bg-warning-100",
+    iconColor: "text-warning-500",
   },
   {
     label: t("ss.reports.kpi.avgWorkHours"),
@@ -344,8 +344,8 @@ const metricCards = computed(() => {
     note: t("ss.reports.totalHrs", { n: Math.round(totals.value.minutes / 60) }),
     noteColor: "text-neutral-400",
     icon: ClockIcon,
-    iconBg: "bg-sky-100",
-    iconColor: "text-sky-500",
+    iconBg: "bg-primary-100",
+    iconColor: "text-primary-500",
   },
 ];
 });

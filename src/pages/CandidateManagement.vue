@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto">
     <div class="flex items-start justify-between gap-4 mb-8 flex-wrap">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900 mb-2">Candidatures</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Candidatures</h1>
         <p class="text-sm text-neutral-600">Pipeline RH en mode Kanban avec synchronisation API</p>
       </div>
       <button
@@ -20,7 +20,7 @@
     <div
       v-if="loadError || actionError || jobsError"
       role="alert"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       <p>{{ loadError || actionError || jobsError }}</p>
       <button
@@ -205,7 +205,7 @@
 
     <div
       v-if="isModalOpen"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-neutral-950/60 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-3 sm:items-center sm:p-6"
       @click.self="closeCandidateModal"
     >
       <div
@@ -234,10 +234,10 @@
         </div>
 
         <div class="max-h-[calc(100vh-12rem)] overflow-y-auto px-6 py-6 sm:px-7">
-          <p v-if="actionError" role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p v-if="actionError" role="alert" class="mb-4 rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-700">
             {{ actionError }}
           </p>
-          <p v-if="jobsError" role="alert" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700">
+          <p v-if="jobsError" role="alert" class="mb-4 rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-sm text-error-700">
             {{ jobsError }}
           </p>
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">

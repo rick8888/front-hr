@@ -38,7 +38,7 @@
         <form class="space-y-5 px-6 py-6" @submit.prevent="submit">
           <div
             v-if="error"
-            class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800"
+            class="rounded-lg border border-error-200 bg-error-50 p-3 text-sm text-error-800"
           >
             {{ error }}
           </div>

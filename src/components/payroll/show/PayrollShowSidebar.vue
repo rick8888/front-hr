@@ -68,7 +68,7 @@
         </div>
         <div class="flex justify-between gap-2">
           <span class="text-neutral-600">Total Deductions</span>
-          <span class="font-semibold text-red-600 tabular-nums">{{ formatMoney(summary.totalDeductions) }}</span>
+          <span class="font-semibold text-error-600 tabular-nums">{{ formatMoney(summary.totalDeductions) }}</span>
         </div>
         <div class="pt-3 border-t border-neutral-100 flex justify-between items-baseline gap-2">
           <span class="font-medium text-neutral-800">Net Salary</span>
@@ -87,7 +87,7 @@
       </div>
       <div class="p-5 space-y-3">
         <div
-          class="rounded-lg bg-green-50 border border-green-200 px-3 py-2 text-sm font-semibold text-green-800 text-center"
+          class="rounded-lg bg-success-50 border border-success-200 px-3 py-2 text-sm font-semibold text-success-800 text-center"
         >
           Approved
         </div>

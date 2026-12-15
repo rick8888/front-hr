@@ -84,8 +84,8 @@ const lines = computed(() => {
       key: `e-${e.code || e.name}-${i}`,
       label,
       amount: formatMoney(e.amount),
-      rowClass: isBase ? "text-neutral-800 font-medium" : "text-green-700",
-      amountClass: isBase ? "text-neutral-900" : "text-green-700",
+      rowClass: isBase ? "text-neutral-800 font-medium" : "text-success-700",
+      amountClass: isBase ? "text-neutral-900" : "text-success-700",
     });
   });
   out.push({
@@ -100,8 +100,8 @@ const lines = computed(() => {
       key: `d-${d.name}`,
       label: `− ${d.name}`,
       amount: `−${formatMoney(d.amount)}`,
-      rowClass: "text-red-600",
-      amountClass: "text-red-600",
+      rowClass: "text-error-600",
+      amountClass: "text-error-600",
     });
   });
   return out;

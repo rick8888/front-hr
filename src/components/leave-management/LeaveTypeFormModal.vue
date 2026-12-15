@@ -2,7 +2,7 @@
   <Teleport to="body">
     <div
       v-if="open"
-      class="leave-type-modal-scroll fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-neutral-950/60 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      class="leave-type-modal-scroll fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-3 sm:items-center sm:p-6"
       @click.self="close"
     >
       <div
@@ -13,14 +13,14 @@
         @click.stop
       >
         <header
-          class="flex shrink-0 items-center justify-between border-b border-slate-100 bg-gradient-to-r from-slate-50 via-white to-violet-50/60 px-5 py-4 sm:px-7"
+          class="flex shrink-0 items-center justify-between border-b border-neutral-100 bg-neutral-50 px-5 py-4 sm:px-7"
         >
-          <h2 :id="titleId" class="text-xl font-bold tracking-tight text-slate-900">
+          <h2 :id="titleId" class="text-xl font-bold tracking-tight text-neutral-900">
             {{ resolvedHeaderTitle }}
           </h2>
           <button
             type="button"
-            class="rounded-lg p-2 text-slate-400 transition-colors hover:bg-white hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-violet-400 disabled:opacity-50"
+            class="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-white hover:text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-400 disabled:opacity-50"
             :aria-label="t('common.close')"
             :disabled="saving"
             @click="close"
@@ -34,14 +34,14 @@
         <div class="leave-type-modal-scroll min-h-0 flex-1 space-y-7 overflow-y-auto px-5 py-6 sm:px-7">
           <div
             v-if="error"
-            class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+            class="rounded-xl border border-error-200 bg-error-50 p-4 text-sm text-error-800"
           >
             {{ error }}
           </div>
 
           <FormSection
             :title="t('admin.leave.types.section.basic')"
-            body-class="space-y-5 rounded-xl border border-slate-200 bg-white p-4 sm:p-5"
+            body-class="space-y-5 rounded-xl border border-neutral-200 bg-white p-4 sm:p-5"
           >
             <TextField
               id="leave-type-name"
@@ -74,7 +74,7 @@
 
           <FormSection
             :title="t('admin.leave.types.section.accrual')"
-            body-class="space-y-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5"
+            body-class="space-y-5 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 sm:p-5"
           >
             <SwitchField
               v-model="form.enableAutomaticAccrual"
@@ -123,7 +123,7 @@
 
           <FormSection
             :title="t('admin.leave.types.section.carryForward')"
-            body-class="space-y-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5"
+            body-class="space-y-5 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 sm:p-5"
           >
             <SwitchField v-model="form.allowCarryForward" :label="t('admin.leave.types.allowCarryForward')" />
             <div v-if="form.allowCarryForward" class="space-y-4">
@@ -152,7 +152,7 @@
 
           <FormSection
             :title="t('admin.leave.types.section.encashment')"
-            body-class="space-y-5 rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5"
+            body-class="space-y-5 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 sm:p-5"
           >
             <SwitchField v-model="form.allowEncashment" :label="t('admin.leave.types.allowEncashment')" />
             <div v-if="form.allowEncashment">
@@ -171,12 +171,12 @@
         </div>
 
         <footer
-          class="flex shrink-0 flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50 px-5 py-4 sm:flex-row sm:justify-end sm:gap-3 sm:px-7"
+          class="flex shrink-0 flex-col-reverse gap-2 border-t border-neutral-100 bg-neutral-50 px-5 py-4 sm:flex-row sm:justify-end sm:gap-3 sm:px-7"
         >
           <button
             type="button"
             :disabled="saving"
-            class="w-full rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-400 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            class="w-full rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-400 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             @click="close"
           >
             {{ t("common.cancel") }}
@@ -184,7 +184,7 @@
           <button
             type="button"
             :disabled="saving"
-            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-violet-200 transition hover:from-violet-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary-200 transition hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
             @click="submit"
           >
             <span

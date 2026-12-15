@@ -22,7 +22,7 @@
           </svg>
           {{ t("common.back") }}
         </button>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ department?.name }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ department?.name }}</h1>
         <p class="text-sm text-neutral-600">
           {{ t("admin.org.departments.members", { count: department?.memberCount ?? 0 }) }}
         </p>

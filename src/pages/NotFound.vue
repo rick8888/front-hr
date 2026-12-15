@@ -1,10 +1,10 @@
 <template>
   <div
-    class="min-h-screen bg-gradient-to-br from-neutral-100 to-neutral-200 flex items-center justify-center px-4"
+    class="min-h-screen bg-neutral-100 flex items-center justify-center px-4"
   >
     <div class="text-center">
       <div
-        class="text-9xl font-bold text-transparent bg-gradient-to-r from-primary-500 to-secondary-600 bg-clip-text mb-6"
+        class="text-9xl font-bold text-transparent bg-primary-500 bg-clip-text mb-6"
       >
         404
       </div>
@@ -21,7 +21,7 @@
       </div>
 
       <div class="mt-12 flex justify-center">
-        <div class="w-64 h-48 bg-gradient-to-br from-primary-100 to-secondary-100 rounded-lg flex items-center justify-center">
+        <div class="w-64 h-48 bg-primary-100 rounded-lg flex items-center justify-center">
           <svg
             class="w-32 h-32 text-primary-400"
             fill="none"

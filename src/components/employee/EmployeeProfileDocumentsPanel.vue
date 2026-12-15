@@ -247,9 +247,9 @@ function formatDate(iso) {
 
 function statusClass(row) {
   const s = String(row?.statusValue || "").toLowerCase();
-  if (s === "verified") return "bg-emerald-50 text-emerald-700 ring-emerald-600/20";
-  if (s === "rejected") return "bg-rose-50 text-rose-700 ring-rose-600/20";
-  if (s === "pending") return "bg-amber-50 text-amber-800 ring-amber-600/20";
+  if (s === "verified") return "bg-success-50 text-success-700 ring-success-600/20";
+  if (s === "rejected") return "bg-error-50 text-error-700 ring-error-600/20";
+  if (s === "pending") return "bg-warning-50 text-warning-800 ring-warning-600/20";
   return "bg-neutral-50 text-neutral-700 ring-neutral-500/20";
 }
 

@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-6">
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900">{{ t("statutory.batches.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.batches.title") }}</h1>
       <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.batches.subtitle") }}</p>
     </div>
 
@@ -37,7 +37,7 @@
     <div v-if="error" class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700">
       {{ error }}
     </div>
-    <div v-if="skipped.length" class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+    <div v-if="skipped.length" class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800">
       <p class="mb-1 font-semibold">{{ t("statutory.batches.skipped") }}</p>
       <ul class="list-disc pl-5">
         <li v-for="s in skipped" :key="s.employee_id">{{ s.matricule }} — {{ s.reason }}</li>
@@ -147,7 +147,7 @@ const { t } = useI18n();
 const METHODS = ["bank", "mobile_money", "cash"];
 const STATUS_TONES = {
   draft: "bg-neutral-100 text-neutral-700",
-  exported: "bg-sky-50 text-sky-800",
+  exported: "bg-primary-50 text-primary-800",
   paid: "bg-success-50 text-success-800",
   cancelled: "bg-error-50 text-error-700",
 };

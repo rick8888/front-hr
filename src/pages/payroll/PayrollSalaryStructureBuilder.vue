@@ -3,7 +3,7 @@
     <!-- Header (hors carte) -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.builder.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.builder.title") }}</h1>
         <p class="text-sm text-neutral-600 mt-1">
           {{ t("admin.payroll.builder.subtitle") }}
         </p>
@@ -242,7 +242,7 @@
               <span>{{ t("admin.payroll.structures.col.components") }} {{ selectedEmployee.assignedCount }}</span>
             </div>
             <div class="flex items-center gap-2">
-              <svg class="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 text-success-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
                   stroke-linecap="round"
                   stroke-linejoin="round"
@@ -253,7 +253,7 @@
               <span
                 :class="
                   selectedEmployee.structureStatus === 'complete'
-                    ? 'text-green-700 font-medium'
+                    ? 'text-success-700 font-medium'
                     : 'text-neutral-500'
                 "
               >
@@ -458,8 +458,8 @@
                     class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium uppercase"
                     :class="
                       isGainLine(line)
-                        ? 'bg-green-100 text-green-800'
-                        : 'bg-red-100 text-red-800'
+                        ? 'bg-success-100 text-success-800'
+                        : 'bg-error-100 text-error-800'
                     "
                   >
                     {{ isGainLine(line) ? t("admin.payroll.earning") : t("admin.payroll.deduction") }}
@@ -476,7 +476,7 @@
                   <span
                     class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium"
                     :class="
-                      line.active ? 'bg-green-100 text-green-800' : 'bg-neutral-100 text-neutral-600'
+                      line.active ? 'bg-success-100 text-success-800' : 'bg-neutral-100 text-neutral-600'
                     "
                   >
                     {{ line.active ? t("common.active") : t("common.inactive") }}
@@ -563,7 +563,7 @@
             </li>
           </ul>
         </div>
-        <p v-if="!hasFullCatalogLines" class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+        <p v-if="!hasFullCatalogLines" class="text-sm text-warning-700 bg-warning-50 border border-warning-200 rounded-lg px-3 py-2">
           {{
             t("admin.payroll.builder.incomplete", {
               n: missingCatalogCount,
@@ -571,7 +571,7 @@
             })
           }}
         </p>
-        <p v-else-if="!hasBaseSalaryLine" class="text-sm text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+        <p v-else-if="!hasBaseSalaryLine" class="text-sm text-warning-700 bg-warning-50 border border-warning-200 rounded-lg px-3 py-2">
           {{
             t("admin.payroll.builder.baseWarning", {
               base: t("admin.payroll.builder.baseSalaryName"),

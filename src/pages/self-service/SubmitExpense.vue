@@ -24,7 +24,7 @@
                   for="expense-type"
                   class="mb-1.5 block text-sm font-medium text-neutral-800"
                 >
-                  {{ t("ss.form.expense.type") }}<span class="text-red-500" aria-hidden="true"> *</span>
+                  {{ t("ss.form.expense.type") }}<span class="text-error-500" aria-hidden="true"> *</span>
                 </label>
                 <select
                   id="expense-type"
@@ -48,7 +48,7 @@
                   for="expense-date"
                   class="mb-1.5 block text-sm font-medium text-neutral-800"
                 >
-                  {{ t("ss.form.expense.date") }}<span class="text-red-500" aria-hidden="true"> *</span>
+                  {{ t("ss.form.expense.date") }}<span class="text-error-500" aria-hidden="true"> *</span>
                 </label>
                 <input
                   id="expense-date"
@@ -69,7 +69,7 @@
                 for="expense-amount"
                 class="mb-1.5 block text-sm font-medium text-neutral-800"
               >
-                {{ t("common.amount") }}<span class="text-red-500" aria-hidden="true"> *</span>
+                {{ t("common.amount") }}<span class="text-error-500" aria-hidden="true"> *</span>
               </label>
               <div
                 class="flex items-stretch overflow-hidden rounded-lg border border-neutral-300 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/25"
@@ -148,12 +148,12 @@
               <p class="mt-1.5 text-xs text-neutral-500">
                 {{ t("ss.form.expensePage.receiptHint") }}
               </p>
-              <p v-if="fileError" class="mt-1 text-xs text-red-500">
+              <p v-if="fileError" class="mt-1 text-xs text-error-500">
                 {{ fileError }}
               </p>
             </div>
 
-            <p v-if="formError" class="text-sm text-red-600">{{ formError }}</p>
+            <p v-if="formError" class="text-sm text-error-600">{{ formError }}</p>
 
             <div class="flex flex-wrap items-center gap-3 pt-1">
               <button

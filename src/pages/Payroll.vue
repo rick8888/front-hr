@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.title") }}</h1>
         <p class="text-sm text-neutral-600 mt-1">{{ t("admin.payroll.subtitle") }}</p>
       </div>
       <div class="flex flex-col items-stretch sm:items-end gap-3">
@@ -39,7 +39,7 @@
     <!-- KPI -->
     <div
       v-if="autoGenerationEnabled"
-      class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800"
+      class="rounded-lg border border-primary-200 bg-primary-50 px-4 py-3 text-sm text-primary-800"
     >
       {{ t("admin.payroll.generate.autoBanner") }}
     </div>
@@ -71,7 +71,7 @@
       <PayrollKpiCard
         :label="t('admin.payroll.kpi.pending')"
         :value="loading ? '…' : String(kpi.pending)"
-        icon-class="bg-amber-100 text-amber-700"
+        icon-class="bg-warning-100 text-warning-700"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -87,7 +87,7 @@
       <PayrollKpiCard
         :label="t('admin.payroll.kpi.approved')"
         :value="loading ? '…' : String(kpi.approved)"
-        icon-class="bg-green-100 text-green-700"
+        icon-class="bg-success-100 text-success-700"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -369,7 +369,7 @@
               <td class="px-3 py-3 font-medium text-primary-600">
                 {{ formatMoney(row.grossSalary, row.currency) }}
               </td>
-              <td class="px-3 py-3 font-medium text-green-700">
+              <td class="px-3 py-3 font-medium text-success-700">
                 {{ formatMoney(row.netSalary, row.currency) }}
               </td>
               <td class="px-3 py-3">
@@ -462,7 +462,7 @@
     >
       <div
         v-if="deleteConfirmOpen"
-        class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50"
         role="dialog"
         aria-modal="true"
         aria-labelledby="payroll-records-delete-title"
@@ -525,7 +525,7 @@
     >
       <div
         v-if="generateOpen"
-        class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50"
         role="dialog"
         aria-modal="true"
         aria-labelledby="payroll-records-generate-title"
@@ -544,7 +544,7 @@
             </p>
             <p
               v-if="autoGenerationEnabled"
-              class="mt-3 rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs text-sky-800"
+              class="mt-3 rounded-lg border border-primary-200 bg-primary-50 px-3 py-2 text-xs text-primary-800"
             >
               {{ t("admin.payroll.generate.autoBanner") }}
             </p>
@@ -580,7 +580,7 @@
             </div>
             <p
               v-if="hasLockedSlip"
-              class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"
+              class="rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs text-warning-800"
             >
               {{ t("admin.payroll.generate.lockedWarning") }}
             </p>
@@ -631,7 +631,7 @@
     >
       <div
         v-if="deleteLoading"
-        class="fixed inset-0 z-[210] flex items-center justify-center p-6 bg-neutral-900/60 backdrop-blur-sm"
+        class="fixed inset-0 z-[210] flex items-center justify-center p-6 bg-black/50"
         role="alertdialog"
         aria-busy="true"
         aria-live="polite"
@@ -665,9 +665,9 @@ const { t, bcp47 } = useI18n();
 
 const pageSizeOptions = [10, 25, 50, 100];
 const quickFilters = computed(() => [
-  { key: "pending", label: t("admin.payroll.status.pending"), classes: "border-amber-300 text-amber-800 hover:bg-amber-50" },
-  { key: "approved", label: t("admin.payroll.status.approved"), classes: "border-green-300 text-green-800 hover:bg-green-50" },
-  { key: "thisMonth", label: t("admin.payroll.filter.thisMonth"), classes: "border-sky-300 text-sky-800 hover:bg-sky-50" },
+  { key: "pending", label: t("admin.payroll.status.pending"), classes: "border-warning-200 text-warning-800 hover:bg-warning-50" },
+  { key: "approved", label: t("admin.payroll.status.approved"), classes: "border-success-200 text-success-800 hover:bg-success-50" },
+  { key: "thisMonth", label: t("admin.payroll.filter.thisMonth"), classes: "border-primary-300 text-primary-800 hover:bg-primary-50" },
   { key: "lastMonth", label: t("admin.payroll.filter.lastMonth"), classes: "border-secondary-300 text-secondary-800 hover:bg-secondary-50" },
 ]);
 

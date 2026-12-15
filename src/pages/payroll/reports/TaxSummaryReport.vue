@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.reports.tax.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.reports.tax.title") }}</h1>
       </div>
       <div class="flex flex-col items-stretch sm:items-end gap-3">
         <nav
@@ -98,8 +98,8 @@
         :label="t('admin.payroll.reports.tax.kpi.avg')"
         :value="loading ? '…' : formatCurrencyGroups(kpi.averageTaxByCurrency)"
         :sublabel="t('admin.payroll.reports.tax.kpi.avgHint')"
-        value-class="text-amber-600"
-        icon-class="bg-amber-100 text-amber-700"
+        value-class="text-warning-600"
+        icon-class="bg-warning-100 text-warning-700"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

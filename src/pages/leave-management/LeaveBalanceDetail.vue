@@ -7,7 +7,7 @@
 
     <div
       v-if="error"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -60,7 +60,7 @@
             </td>
             <td class="px-5 py-4 md:px-6">
               <span
-                class="inline-flex min-w-[2rem] justify-center rounded-md bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700 ring-1 ring-inset ring-green-600/15"
+                class="inline-flex min-w-[2rem] justify-center rounded-md bg-success-50 px-2.5 py-1 text-xs font-semibold text-success-700 ring-1 ring-inset ring-success-600/15"
               >
                 {{ formatNumber(row.available) }}
               </span>

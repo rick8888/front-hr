@@ -1,5 +1,5 @@
 <template>
-  <div class="premium-shell premium-shell--sup-admin flex min-h-screen flex-col overflow-x-hidden bg-neutral-50 lg:flex-row lg:items-start">
+  <div class="premium-shell premium-shell--sup-admin flex min-h-screen flex-col overflow-x-hidden bg-canvas lg:flex-row lg:items-start">
     <header
       class="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-neutral-200 bg-white px-4 lg:hidden"
     >
@@ -23,13 +23,13 @@
 
     <div
       v-if="sidebarOpen"
-      class="fixed inset-0 z-30 bg-neutral-900/40 lg:hidden"
+      class="fixed inset-0 z-30 bg-black/50 lg:hidden"
       @click="closeSidebar"
     />
 
     <aside
       :class="[
-        'mobile-full-height flex w-64 shrink-0 flex-col border-r border-neutral-200 bg-white',
+        'mobile-full-height flex w-64 shrink-0 flex-col border-r border-white/[0.06] bg-navy',
         'fixed inset-y-0 left-0 z-[60] transform transition-transform duration-200 ease-out',
         'lg:static lg:top-auto lg:z-0 lg:h-screen lg:translate-x-0',
         sidebarOpen ? 'translate-x-0' : '-translate-x-full',
@@ -44,7 +44,7 @@
           />
           <div>
             <span class="block leading-tight text-lg font-bold text-white">Bravo RH</span>
-            <span class="text-xs text-neutral-400">Super Admin</span>
+            <span class="text-xs text-slate-400">Super Admin</span>
           </div>
         </div>
       </div>
@@ -56,19 +56,19 @@
       <div class="border-t border-neutral-200 px-3.5 py-4">
         <div class="mb-3 flex min-w-0 items-center gap-3">
           <div
-            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-neutral-200"
+            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-xs font-semibold text-slate-200"
             aria-hidden="true"
           >
             {{ userInitial }}
           </div>
           <div class="min-w-0">
-            <p class="truncate text-sm font-medium text-neutral-100">{{ authStore.user?.name }}</p>
-            <p class="truncate text-xs text-neutral-400">{{ authStore.user?.email }}</p>
+            <p class="truncate text-sm font-medium text-slate-100">{{ authStore.user?.name }}</p>
+            <p class="truncate text-xs text-slate-400">{{ authStore.user?.email }}</p>
           </div>
         </div>
         <button
           type="button"
-          class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-red-300 transition-colors hover:bg-red-500/10 hover:text-red-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
+          class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-error-200 transition-colors hover:bg-error-500/10 hover:text-error-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error-200"
           @click="handleLogout"
         >
           <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

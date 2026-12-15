@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.modifiers.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.modifiers.title") }}</h1>
         <p class="text-sm text-neutral-600 mt-1">
           {{ t("admin.payroll.modifiers.subtitle") }}
         </p>
@@ -265,8 +265,8 @@
                   :class="[
                     'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium',
                     row.type === 'earning'
-                      ? 'bg-green-100 text-green-800'
-                      : 'bg-red-100 text-red-800',
+                      ? 'bg-success-100 text-success-800'
+                      : 'bg-error-100 text-error-800',
                   ]"
                 >
                   {{ row.type === "earning" ? t("admin.payroll.earning") : t("admin.payroll.deduction") }}

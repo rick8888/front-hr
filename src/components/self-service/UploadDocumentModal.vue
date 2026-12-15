@@ -9,14 +9,14 @@
     <form class="space-y-4" @submit.prevent="onSubmit">
       <div>
         <label for="doc-name" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.document.name") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.document.name") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <input id="doc-name" v-model="form.name" type="text" required :placeholder="t('ss.form.document.namePlaceholder')" :class="inputClass" />
       </div>
 
       <div>
         <label for="doc-category" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("common.category") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("common.category") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <select id="doc-category" v-model="form.category" required :class="inputClass">
           <option value="" disabled>{{ t("ss.form.document.selectCategory") }}</option>

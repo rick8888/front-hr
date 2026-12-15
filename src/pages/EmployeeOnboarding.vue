@@ -5,7 +5,7 @@
         <p class="text-sm font-medium text-primary-600">
           {{ t("admin.employees.onboarding.eyebrow") }}
         </p>
-        <h1 class="mt-1 text-2xl font-bold text-neutral-900">
+        <h1 class="mt-1 text-xl font-semibold text-neutral-900 tracking-tight">
           {{ t("admin.employees.onboarding.title") }}
         </h1>
         <p class="mt-2 text-sm text-neutral-600">
@@ -20,7 +20,7 @@
     <div
       v-if="error"
       role="alert"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>

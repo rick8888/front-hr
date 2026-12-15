@@ -4,7 +4,7 @@
       <p class="text-xs font-semibold uppercase tracking-wide text-primary-700">
         {{ t("admin.employees.probation.eyebrow") }}
       </p>
-      <h1 class="mt-1 text-2xl font-bold text-neutral-900">
+      <h1 class="mt-1 text-xl font-semibold text-neutral-900 tracking-tight">
         {{ t("admin.employees.probation.title") }}
       </h1>
       <p class="mt-1 text-sm text-neutral-600">
@@ -14,14 +14,14 @@
 
     <div
       v-if="error"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       role="alert"
     >
       {{ error }}
     </div>
     <div
       v-if="notice"
-      class="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+      class="mb-5 rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-800"
       role="status"
     >
       {{ notice }}
@@ -60,9 +60,9 @@
               <span
                 class="ml-2 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold"
                 :class="daysUntil(employee) < 0
-                  ? 'bg-red-100 text-red-800'
+                  ? 'bg-error-100 text-error-800'
                   : daysUntil(employee) <= 14
-                    ? 'bg-amber-100 text-amber-800'
+                    ? 'bg-warning-100 text-warning-800'
                     : 'bg-neutral-100 text-neutral-700'"
               >
                 {{ deadlineLabel(employee) }}
@@ -179,8 +179,8 @@
             >
           </label>
 
-          <div v-if="form.decision === 'terminated'" class="space-y-4 rounded-lg border border-amber-200 bg-amber-50 p-4">
-            <p class="text-sm text-amber-900">{{ t("admin.employees.probation.terminationInfo") }}</p>
+          <div v-if="form.decision === 'terminated'" class="space-y-4 rounded-lg border border-warning-200 bg-warning-50 p-4">
+            <p class="text-sm text-warning-800">{{ t("admin.employees.probation.terminationInfo") }}</p>
             <label class="block text-sm font-medium text-neutral-700">
               {{ t("admin.employees.probation.terminationType") }}
               <select

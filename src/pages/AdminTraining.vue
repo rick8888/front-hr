@@ -2,7 +2,7 @@
 <template>
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900 mb-2">Gestion des Formations</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Gestion des Formations</h1>
       <p class="text-sm text-neutral-600">
         Gérez les formations proposées, ajoutez/modifiez/supprimez des sessions, inscrivez des employés.
       </p>
@@ -28,8 +28,8 @@
               <td>{{ formation.date }}</td>
               <td>{{ formation.participants.length }}</td>
               <td>
-                <button class="text-blue-600 mr-2" @click="editFormation(formation)">Modifier</button>
-                <button class="text-red-600" @click="deleteFormation(formation.id)">Supprimer</button>
+                <button class="text-primary-600 mr-2" @click="editFormation(formation)">Modifier</button>
+                <button class="text-error-600" @click="deleteFormation(formation.id)">Supprimer</button>
               </td>
             </tr>
           </tbody>

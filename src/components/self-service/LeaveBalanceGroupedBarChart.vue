@@ -10,10 +10,10 @@
           <span class="h-2.5 w-2.5 rounded-sm bg-primary-500" /> Entitled
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-rose-500" /> Used
+          <span class="h-2.5 w-2.5 rounded-sm bg-error-500" /> Used
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-emerald-500" /> Available
+          <span class="h-2.5 w-2.5 rounded-sm bg-success-500" /> Available
         </span>
       </div>
 
@@ -61,12 +61,12 @@
                   :title="`Entitled: ${row.entitled} days`"
                 />
                 <div
-                  class="w-full max-w-[1.15rem] min-h-[3px] rounded-t bg-rose-500 shadow-sm"
+                  class="w-full max-w-[1.15rem] min-h-[3px] rounded-t bg-error-500 shadow-sm"
                   :style="{ height: barHeight(row.used) }"
                   :title="`Used: ${row.used} days`"
                 />
                 <div
-                  class="w-full max-w-[1.15rem] min-h-[3px] rounded-t bg-emerald-500 shadow-sm"
+                  class="w-full max-w-[1.15rem] min-h-[3px] rounded-t bg-success-500 shadow-sm"
                   :style="{ height: barHeight(row.available) }"
                   :title="`Available: ${row.available} days`"
                 />

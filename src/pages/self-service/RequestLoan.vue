@@ -5,7 +5,7 @@
 
     <div
       v-if="formError"
-      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       role="alert"
     >
       {{ formError }}
@@ -21,7 +21,7 @@
         <div class="grid grid-cols-1 gap-x-6 gap-y-5 md:grid-cols-2">
           <div>
             <label for="loan-type" class="mb-1.5 block text-sm font-medium text-neutral-800">
-              {{ t("ss.form.loan.type") }}<span class="text-red-500" aria-hidden="true"> *</span>
+              {{ t("ss.form.loan.type") }}<span class="text-error-500" aria-hidden="true"> *</span>
             </label>
             <select
               id="loan-type"
@@ -39,7 +39,7 @@
 
           <div>
             <label for="loan-amount" class="mb-1.5 block text-sm font-medium text-neutral-800">
-              {{ t("ss.form.loan.amount") }}<span class="text-red-500" aria-hidden="true"> *</span>
+              {{ t("ss.form.loan.amount") }}<span class="text-error-500" aria-hidden="true"> *</span>
             </label>
             <div class="flex items-stretch overflow-hidden rounded-lg border border-neutral-300 focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/25">
               <span class="flex w-10 items-center justify-center bg-neutral-50 text-sm font-medium text-neutral-500">
@@ -78,7 +78,7 @@
 
           <div>
             <label for="loan-tenure" class="mb-1.5 block text-sm font-medium text-neutral-800">
-              {{ t("ss.form.loan.tenure") }}<span class="text-red-500" aria-hidden="true"> *</span>
+              {{ t("ss.form.loan.tenure") }}<span class="text-error-500" aria-hidden="true"> *</span>
             </label>
             <input
               id="loan-tenure"
@@ -129,7 +129,7 @@
 
         <div>
           <label for="loan-purpose" class="mb-1.5 block text-sm font-medium text-neutral-800">
-            {{ t("ss.form.loan.purpose") }}<span class="text-red-500" aria-hidden="true"> *</span>
+            {{ t("ss.form.loan.purpose") }}<span class="text-error-500" aria-hidden="true"> *</span>
           </label>
           <textarea
             id="loan-purpose"
@@ -190,30 +190,30 @@
         <!-- EMI result (shown after Calculate EMI) -->
         <div
           v-if="emiResult"
-          class="grid grid-cols-1 gap-3 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 sm:grid-cols-3"
+          class="grid grid-cols-1 gap-3 rounded-xl border border-success-100 bg-success-50/60 p-4 sm:grid-cols-3"
         >
           <div>
-            <p class="text-xs font-medium text-emerald-700">{{ t("ss.form.loan.monthlyEmi") }}</p>
-            <p class="mt-0.5 text-lg font-bold text-emerald-700">
+            <p class="text-xs font-medium text-success-700">{{ t("ss.form.loan.monthlyEmi") }}</p>
+            <p class="mt-0.5 text-lg font-bold text-success-700">
               {{ formatAmount(emiResult.emi) }}
             </p>
           </div>
           <div>
-            <p class="text-xs font-medium text-emerald-700">{{ t("ss.form.loan.totalInterest") }}</p>
-            <p class="mt-0.5 text-lg font-bold text-emerald-700">
+            <p class="text-xs font-medium text-success-700">{{ t("ss.form.loan.totalInterest") }}</p>
+            <p class="mt-0.5 text-lg font-bold text-success-700">
               {{ formatAmount(emiResult.totalInterest) }}
             </p>
           </div>
           <div>
-            <p class="text-xs font-medium text-emerald-700">{{ t("ss.form.loan.totalPayment") }}</p>
-            <p class="mt-0.5 text-lg font-bold text-emerald-700">
+            <p class="text-xs font-medium text-success-700">{{ t("ss.form.loan.totalPayment") }}</p>
+            <p class="mt-0.5 text-lg font-bold text-success-700">
               {{ formatAmount(emiResult.totalPayment) }}
             </p>
           </div>
         </div>
 
         <!-- Important information -->
-        <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-sm text-amber-700">
+        <div class="rounded-xl border border-warning-200 bg-warning-50/70 p-4 text-sm text-warning-700">
           <p class="mb-2 inline-flex items-center gap-2 text-sm font-semibold">
             <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path
@@ -227,7 +227,7 @@
           </p>
           <ul class="space-y-1.5">
             <li v-for="(tip, idx) in tips" :key="idx" class="flex items-start gap-2">
-              <span class="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-amber-500" aria-hidden="true" />
+              <span class="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-warning-500" aria-hidden="true" />
               <span>{{ tip }}</span>
             </li>
           </ul>
@@ -237,7 +237,7 @@
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <button
             type="button"
-            class="inline-flex items-center gap-2 rounded-lg bg-sky-400 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-sky-500 disabled:pointer-events-none disabled:opacity-60"
+            class="inline-flex items-center gap-2 rounded-lg bg-primary-400 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-primary-500 disabled:pointer-events-none disabled:opacity-60"
             :disabled="!canCalculateEmi"
             @click="onCalculateEmi"
           >

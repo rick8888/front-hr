@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto">
     <div class="flex items-center justify-between mb-6 gap-4 flex-wrap">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.recruitment.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.recruitment.title") }}</h1>
         <p class="text-sm text-neutral-600">
           {{ t("admin.recruitment.subtitle") }}
         </p>
@@ -19,7 +19,7 @@
 
     <div
       v-if="error"
-      class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-6 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -194,7 +194,7 @@
       v-model="isJobModalOpen"
       :title="editingJob ? t('admin.recruitment.modal.editTitle') : t('admin.recruitment.modal.postTitle')"
       size="lg"
-      backdrop-class="bg-neutral-950/60 backdrop-blur-sm"
+      backdrop-class="bg-black/50"
       panel-class="max-h-[calc(100vh-2rem)] overflow-hidden rounded-2xl border border-white/60 shadow-2xl sm:mx-6"
       header-class="px-6 py-5 sm:px-7"
       title-class="text-xl"
@@ -205,7 +205,7 @@
         <div
           v-if="error"
           role="alert"
-          class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
         >
           {{ error }}
         </div>
@@ -357,7 +357,7 @@
       v-model="isHireModalOpen"
       :title="t('admin.recruitment.hireTitle')"
       size="lg"
-      backdrop-class="bg-neutral-950/60 backdrop-blur-sm"
+      backdrop-class="bg-black/50"
       panel-class="max-h-[calc(100vh-2rem)] overflow-hidden rounded-2xl border border-white/60 shadow-2xl sm:mx-6"
       @confirm="hireCandidate"
     >
@@ -368,7 +368,7 @@
         <div
           v-if="error"
           role="alert"
-          class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
         >
           {{ error }}
         </div>

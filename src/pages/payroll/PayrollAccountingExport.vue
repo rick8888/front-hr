@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-6">
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900">{{ t("statutory.accounting.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.accounting.title") }}</h1>
       <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.accounting.subtitle") }}</p>
     </div>
 
@@ -46,7 +46,7 @@
         </span>
       </div>
 
-      <div v-if="exportData.warnings.length" class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div v-if="exportData.warnings.length" class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800">
         <p class="mb-1 font-semibold">{{ t("statutory.settlement.warnings") }}</p>
         <ul class="list-disc pl-5">
           <li v-for="w in exportData.warnings" :key="w">{{ w }}</li>

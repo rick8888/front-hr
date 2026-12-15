@@ -60,10 +60,10 @@ defineProps({
 });
 
 const TONES = {
-  blue: { bg: "bg-blue-100", text: "text-blue-600" },
-  amber: { bg: "bg-amber-100", text: "text-amber-600" },
-  green: { bg: "bg-emerald-100", text: "text-emerald-600" },
-  sky: { bg: "bg-sky-100", text: "text-sky-600" },
+  blue: { bg: "bg-primary-100", text: "text-primary-600" },
+  amber: { bg: "bg-warning-100", text: "text-warning-600" },
+  green: { bg: "bg-success-100", text: "text-success-600" },
+  sky: { bg: "bg-primary-100", text: "text-primary-600" },
 };
 
 const PATHS = {

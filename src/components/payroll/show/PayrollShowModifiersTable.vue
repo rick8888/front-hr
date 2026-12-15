@@ -28,7 +28,7 @@
               <span
                 :class="[
                   'inline-flex px-2 py-0.5 rounded-full text-xs font-medium',
-                  m.type === 'earning' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800',
+                  m.type === 'earning' ? 'bg-success-100 text-success-800' : 'bg-error-100 text-error-800',
                 ]"
               >
                 {{ m.type === "earning" ? "earning" : "deduction" }}
@@ -39,7 +39,7 @@
             </td>
             <td
               class="pr-5 pl-3 py-3 text-right font-semibold tabular-nums"
-              :class="m.type === 'earning' ? 'text-green-700' : 'text-red-600'"
+              :class="m.type === 'earning' ? 'text-success-700' : 'text-error-600'"
             >
               {{ m.type === "earning" ? "+" : "−" }}{{ formatMoney(m.amount) }}
             </td>

@@ -43,7 +43,7 @@
         >
           <span
             class="text-[10px] font-semibold uppercase tracking-wide px-1.5 py-0.5 rounded"
-            :class="s.kind === 'var' ? 'bg-sky-100 text-sky-800' : 'bg-violet-100 text-violet-800'"
+            :class="s.kind === 'var' ? 'bg-primary-100 text-primary-800' : 'bg-primary-100 text-primary-800'"
           >
             {{ s.kind === "var" ? "VAR" : "FUNC" }}
           </span>
@@ -64,9 +64,9 @@
     >
       <template v-for="(part, i) in previewParts" :key="i">
         <span v-if="part.type === 'op'" class="text-neutral-600">{{ part.text }}</span>
-        <span v-else-if="part.type === 'num'" class="text-amber-800">{{ part.text }}</span>
-        <span v-else-if="part.type === 'var'" class="text-sky-700 font-semibold">{{ part.text }}</span>
-        <span v-else-if="part.type === 'func'" class="text-violet-700 font-semibold">{{ part.text }}</span>
+        <span v-else-if="part.type === 'num'" class="text-warning-800">{{ part.text }}</span>
+        <span v-else-if="part.type === 'var'" class="text-primary-700 font-semibold">{{ part.text }}</span>
+        <span v-else-if="part.type === 'func'" class="text-primary-700 font-semibold">{{ part.text }}</span>
         <span v-else class="text-error-600">{{ part.text }}</span>
       </template>
     </div>

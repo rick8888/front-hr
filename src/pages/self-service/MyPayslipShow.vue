@@ -7,7 +7,7 @@
 
     <div
       v-if="error && !loading"
-      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -81,7 +81,7 @@
 
       <section class="grid grid-cols-1 gap-6 md:grid-cols-2">
         <article class="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-xs">
-          <header class="border-b border-emerald-100 bg-emerald-50/70 px-5 py-4 md:px-6">
+          <header class="border-b border-success-100 bg-success-50/70 px-5 py-4 md:px-6">
             <h3 class="text-base font-semibold text-neutral-900">{{ t("payslips.detail.earnings") }}</h3>
           </header>
           <div class="divide-y divide-neutral-100 px-5 md:px-6">
@@ -111,7 +111,7 @@
             </template>
             <div class="flex items-center justify-between py-4 text-sm">
               <span class="font-semibold text-neutral-900">{{ t("payslips.detail.totalEarnings") }}</span>
-              <span class="font-bold text-emerald-600">{{
+              <span class="font-bold text-success-600">{{
                 formatAmount(payslip.totalEarnings)
               }}</span>
             </div>
@@ -119,13 +119,13 @@
         </article>
 
         <article class="overflow-hidden rounded-xl border border-neutral-200 bg-white shadow-xs">
-          <header class="border-b border-rose-100 bg-rose-50/70 px-5 py-4 md:px-6">
+          <header class="border-b border-error-100 bg-error-50/70 px-5 py-4 md:px-6">
             <h3 class="text-base font-semibold text-neutral-900">{{ t("payslips.detail.deductions") }}</h3>
           </header>
           <div class="divide-y divide-neutral-100 px-5 md:px-6">
             <div class="flex items-center justify-between py-4 text-sm">
               <span class="font-semibold text-neutral-900">{{ t("payslips.detail.totalDeductions") }}</span>
-              <span class="font-bold text-rose-600">{{ formatAmount(payslip.deductions) }}</span>
+              <span class="font-bold text-error-600">{{ formatAmount(payslip.deductions) }}</span>
             </div>
             <div class="py-4 text-sm">
               <p class="text-neutral-500">{{ t("payslips.detail.deductionDetails") }}</p>
@@ -150,7 +150,7 @@
           class="flex flex-col items-start justify-between gap-2 px-5 py-5 md:flex-row md:items-center md:px-6"
         >
           <h2 class="text-lg font-semibold text-neutral-900">{{ t("payslips.detail.net") }}</h2>
-          <p class="text-2xl font-bold text-emerald-500 md:text-3xl">
+          <p class="text-2xl font-bold text-success-500 md:text-3xl">
             {{ formatAmount(payslip.netSalary) }}
           </p>
         </div>

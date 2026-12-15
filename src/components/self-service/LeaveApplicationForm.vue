@@ -10,7 +10,7 @@
       <!-- Leave Type -->
       <div>
         <label for="leave-type" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.leave.type") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.leave.type") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <div class="relative">
           <select
@@ -39,7 +39,7 @@
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label for="leave-from" class="mb-1.5 block text-sm font-medium text-neutral-800">
-            {{ t("ss.form.leave.fromDate") }}<span class="text-red-500" aria-hidden="true"> *</span>
+            {{ t("ss.form.leave.fromDate") }}<span class="text-error-500" aria-hidden="true"> *</span>
           </label>
           <input
             id="leave-from"
@@ -53,7 +53,7 @@
         </div>
         <div>
           <label for="leave-to" class="mb-1.5 block text-sm font-medium text-neutral-800">
-            {{ t("ss.form.leave.toDate") }}<span class="text-red-500" aria-hidden="true"> *</span>
+            {{ t("ss.form.leave.toDate") }}<span class="text-error-500" aria-hidden="true"> *</span>
           </label>
           <input
             id="leave-to"
@@ -92,7 +92,7 @@
       <!-- Reason -->
       <div>
         <label for="leave-reason" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.leave.reason") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.leave.reason") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <textarea
           id="leave-reason"
@@ -176,19 +176,19 @@
       </div>
 
       <!-- Balance summary -->
-      <div class="rounded-lg border border-sky-100 bg-sky-50 px-4 py-3">
-        <p class="text-sm font-medium text-sky-700">{{ t("ss.form.leave.balanceSummary") }}</p>
+      <div class="rounded-lg border border-primary-100 bg-primary-50 px-4 py-3">
+        <p class="text-sm font-medium text-primary-700">{{ t("ss.form.leave.balanceSummary") }}</p>
         <div
           v-if="loading"
           class="mt-2 flex h-8 items-center"
           aria-busy="true"
         >
           <span
-            class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-sky-200 border-t-sky-600"
+            class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-primary-200 border-t-primary-600"
             aria-hidden="true"
           />
         </div>
-        <p v-else-if="!selectedPolicy" class="mt-0.5 text-sm text-sky-600">
+        <p v-else-if="!selectedPolicy" class="mt-0.5 text-sm text-primary-600">
           {{ t("ss.form.leave.selectTypeHint") }}
         </p>
         <dl
@@ -196,20 +196,20 @@
           class="mt-2 grid grid-cols-3 gap-3 text-xs"
         >
           <div>
-            <dt class="text-sky-600">{{ t("ss.leave.col.entitlement") }}</dt>
-            <dd class="text-sm font-semibold text-sky-800">
+            <dt class="text-primary-600">{{ t("ss.leave.col.entitlement") }}</dt>
+            <dd class="text-sm font-semibold text-primary-800">
               {{ totalEntitlement(selectedPolicy) }} {{ t("common.days") }}
             </dd>
           </div>
           <div>
-            <dt class="text-sky-600">{{ t("ss.leave.col.used") }}</dt>
-            <dd class="text-sm font-semibold text-amber-600">
+            <dt class="text-primary-600">{{ t("ss.leave.col.used") }}</dt>
+            <dd class="text-sm font-semibold text-warning-600">
               {{ formatNumber(selectedPolicy.used) }} {{ t("common.days") }}
             </dd>
           </div>
           <div>
-            <dt class="text-sky-600">{{ t("ss.leave.col.available") }}</dt>
-            <dd class="text-sm font-semibold text-emerald-600">
+            <dt class="text-primary-600">{{ t("ss.leave.col.available") }}</dt>
+            <dd class="text-sm font-semibold text-success-600">
               {{ formatNumber(getPolicyAvailable(selectedPolicy)) }} {{ t("common.days") }}
             </dd>
           </div>

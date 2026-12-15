@@ -1,13 +1,9 @@
 <template>
-  <div
-    :class="[
-      'px-3 py-1 rounded-full text-sm font-medium inline-flex items-center gap-1',
-      colorClass,
-    ]"
-  >
-    <span>{{ icon }}</span>
-    <slot></slot>
-  </div>
+  <span :class="variantClass">
+    <span v-if="dot" class="h-1.5 w-1.5 shrink-0 rounded-full bg-current" aria-hidden="true" />
+    <span v-if="icon" aria-hidden="true">{{ icon }}</span>
+    <slot />
+  </span>
 </template>
 
 <script setup>
@@ -16,23 +12,23 @@ import { computed } from "vue";
 const props = defineProps({
   variant: {
     type: String,
-    default: "primary",
-    validator: (v) =>
-      ["primary", "success", "warning", "error", "info"].includes(v),
+    default: "neutral",
+    validator: (v) => ["neutral", "primary", "success", "warning", "error", "info"].includes(v),
   },
+  /** Pastille de couleur devant le libellé (statuts). */
+  dot: Boolean,
   icon: String,
 });
 
-const colorClass = computed(() => {
-  const variants = {
-    primary: "bg-primary-100 text-primary-700",
-    success: "bg-success-50 text-success-700",
-    warning: "bg-warning-50 text-warning-700",
-    error: "bg-error-50 text-error-700",
-    info: "bg-info-50 text-info-700",
-  };
-  return variants[props.variant];
-});
+const variantClass = computed(
+  () =>
+    ({
+      neutral: "badge-neutral",
+      primary: "badge-primary",
+      info: "badge-primary",
+      success: "badge-success",
+      warning: "badge-warning",
+      error: "badge-error",
+    })[props.variant]
+);
 </script>
-
-<style scoped></style>

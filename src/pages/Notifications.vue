@@ -1,61 +1,26 @@
 <template>
-  <div class="px-4 py-4 sm:px-8 sm:py-6">
-    <!-- Page Header -->
-    <div class="flex items-center justify-between mb-6">
-      <div>
-        <h1 class="text-2xl font-bold text-neutral-900 mb-2">Notifications</h1>
-        <p class="text-sm text-neutral-600">
-          Gérez et consultez toutes vos notifications
-        </p>
-      </div>
-      <div class="flex items-center gap-3">
-        <button
-          v-if="unreadCount > 0"
-          @click="markAllAsRead"
-          class="px-4 py-2 text-sm font-medium text-primary-600 bg-primary-50 border border-primary-200 rounded-lg hover:bg-primary-100 transition-colors"
-        >
+  <div class="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-5 sm:px-6">
+    <PageHero title="Notifications" subtitle="Gérez et consultez toutes vos notifications">
+      <template #actions>
+        <button v-if="unreadCount > 0" type="button" class="btn-outline" @click="markAllAsRead">
           Tout marquer comme lu
         </button>
-        <select
-          v-model="filterType"
-          class="input-base min-w-[160px]"
-          @change="applyFilters"
-        >
+        <select v-model="filterType" class="input-base w-auto min-w-[160px]" aria-label="Filtrer" @change="applyFilters">
           <option value="all">Toutes</option>
           <option value="unread">Non lues</option>
           <option value="read">Lues</option>
         </select>
-      </div>
-    </div>
+      </template>
+    </PageHero>
 
-    <!-- Stats -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-      <div class="card text-center">
-        <p class="text-neutral-600 text-sm">Total</p>
-        <p class="text-3xl font-bold text-neutral-900 mt-2">
-          {{ notifications.length }}
-        </p>
-      </div>
-      <div class="card text-center">
-        <p class="text-neutral-600 text-sm">Non lues</p>
-        <p class="text-3xl font-bold text-primary-600 mt-2">
-          {{ unreadCount }}
-        </p>
-      </div>
-      <div class="card text-center">
-        <p class="text-neutral-600 text-sm">Lues</p>
-        <p class="text-3xl font-bold text-success-600 mt-2">
-          {{ readCount }}
-        </p>
-      </div>
-    </div>
+    <SummaryBand :items="summaryItems" />
 
     <!-- Notifications List -->
-    <div class="card">
+    <div class="panel">
       <div v-if="filteredNotifications.length === 0" class="p-12 text-center">
-        <div class="w-16 h-16 mx-auto mb-4 bg-neutral-100 rounded-full flex items-center justify-center">
+        <div class="w-10 h-10 mx-auto mb-3 bg-neutral-100 rounded-full flex items-center justify-center">
           <svg
-            class="w-8 h-8 text-neutral-400"
+            class="w-5 h-5 text-neutral-400"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -68,7 +33,7 @@
             />
           </svg>
         </div>
-        <h3 class="text-lg font-semibold text-neutral-900 mb-2">
+        <h3 class="text-sm font-semibold text-neutral-900 mb-1">
           Aucune notification
         </h3>
         <p class="text-sm text-neutral-600">
@@ -82,20 +47,20 @@
           :key="notification.id"
           @click="handleNotificationClick(notification)"
           :class="[
-            'px-6 py-4 cursor-pointer transition-colors hover:bg-neutral-50',
+            'px-4 py-3 cursor-pointer transition-colors hover:bg-neutral-50',
             !notification.read ? 'bg-primary-50/30' : '',
           ]"
         >
-          <div class="flex items-start gap-4">
+          <div class="flex items-start gap-3">
             <!-- Circular Icon -->
             <div
               :class="[
-                'w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0',
+                'w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0',
                 getNotificationIconClass(notification.type),
               ]"
             >
               <svg
-                class="w-6 h-6"
+                class="w-4 h-4"
                 :class="getNotificationIconColor(notification.type)"
                 fill="none"
                 stroke="currentColor"
@@ -162,10 +127,10 @@
 
             <!-- Content -->
             <div class="flex-1 min-w-0">
-              <div class="flex items-start justify-between gap-2 mb-2">
+              <div class="flex items-start justify-between gap-2 mb-1">
                 <h3
                   :class="[
-                    'text-base font-semibold',
+                    'text-sm font-semibold',
                     !notification.read ? 'text-neutral-900' : 'text-neutral-700',
                   ]"
                 >
@@ -178,7 +143,7 @@
                   ></span>
                   <button
                     @click.stop="toggleReadStatus(notification)"
-                    class="p-1.5 hover:bg-neutral-200 rounded-lg transition-colors"
+                    class="btn-icon h-7 w-7"
                     :title="notification.read ? 'Marquer comme non lu' : 'Marquer comme lu'"
                   >
                     <svg
@@ -249,6 +214,8 @@
 
 <script setup>
 import { ref, computed, onMounted } from "vue";
+import PageHero from "../components/common/PageHero.vue";
+import SummaryBand from "../components/common/SummaryBand.vue";
 import { formatDistanceToNow } from "date-fns";
 import fr from "date-fns/locale/fr";
 
@@ -338,6 +305,12 @@ const readCount = computed(() => {
   return notifications.value.filter((n) => n.read).length;
 });
 
+const summaryItems = computed(() => [
+  { key: "total", label: "Total", value: notifications.value.length },
+  { key: "unread", label: "Non lues", value: unreadCount.value, dot: "bg-primary-600" },
+  { key: "read", label: "Lues", value: readCount.value, dot: "bg-success-600" },
+]);
+
 const filteredNotifications = computed(() => {
   if (filterType.value === "unread") {
     return notifications.value.filter((n) => !n.read);
@@ -360,13 +333,13 @@ const formatTime = (date) => {
 
 const getNotificationIconClass = (type) => {
   const classes = {
-    info: "bg-blue-100",
-    success: "bg-green-100",
-    warning: "bg-yellow-100",
-    error: "bg-red-100",
-    leave: "bg-purple-100",
-    payslip: "bg-indigo-100",
-    attendance: "bg-cyan-100",
+    info: "bg-primary-100",
+    success: "bg-success-100",
+    warning: "bg-warning-100",
+    error: "bg-error-100",
+    leave: "bg-primary-100",
+    payslip: "bg-primary-100",
+    attendance: "bg-primary-100",
     default: "bg-neutral-100",
   };
   return classes[type] || classes.default;
@@ -374,13 +347,13 @@ const getNotificationIconClass = (type) => {
 
 const getNotificationIconColor = (type) => {
   const colors = {
-    info: "text-blue-600",
-    success: "text-green-600",
-    warning: "text-yellow-600",
-    error: "text-red-600",
-    leave: "text-purple-600",
-    payslip: "text-indigo-600",
-    attendance: "text-cyan-600",
+    info: "text-primary-600",
+    success: "text-success-600",
+    warning: "text-warning-600",
+    error: "text-error-600",
+    leave: "text-primary-600",
+    payslip: "text-primary-600",
+    attendance: "text-primary-600",
     default: "text-neutral-600",
   };
   return colors[type] || colors.default;

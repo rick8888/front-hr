@@ -22,13 +22,13 @@ function formatDisplayDate(iso) {
 
 function statusBadgeClass(statusValue) {
   if (statusValue === "approved") {
-    return "bg-green-50 text-green-700 ring-green-600/15";
+    return "bg-success-50 text-success-700 ring-success-600/15";
   }
   if (statusValue === "pending") {
-    return "bg-amber-50 text-amber-700 ring-amber-600/15";
+    return "bg-warning-50 text-warning-700 ring-warning-600/15";
   }
   if (statusValue === "cancelled") {
-    return "bg-red-50 text-red-700 ring-red-600/15";
+    return "bg-error-50 text-error-700 ring-error-600/15";
   }
   return "bg-neutral-100 text-neutral-600 ring-neutral-300/60";
 }

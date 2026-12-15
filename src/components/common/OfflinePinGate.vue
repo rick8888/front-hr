@@ -7,14 +7,14 @@
   >
     <form class="w-full max-w-sm rounded-2xl bg-white p-6 shadow-lg ring-1 ring-neutral-200" @submit.prevent="submit">
       <div class="mb-4 flex justify-center">
-        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+        <span class="flex h-12 w-12 items-center justify-center rounded-full bg-success-50 text-success-700 ring-1 ring-success-200">
           <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </span>
       </div>
 
-      <h1 :id="titleId" class="text-center text-lg font-semibold text-neutral-900">
+      <h1 :id="titleId" class="text-center text-xl font-semibold text-neutral-900 tracking-tight">
         {{ isSetup ? t("offline.pin.setupTitle") : t("offline.pin.unlockTitle") }}
       </h1>
       <p class="mt-1 text-center text-sm text-neutral-600">
@@ -32,7 +32,7 @@
         inputmode="numeric"
         autocomplete="off"
         :maxlength="PIN_MAX_LENGTH"
-        class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-center text-xl tracking-[0.5em] focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+        class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-center text-xl tracking-[0.5em] focus:border-success-500 focus:outline-none focus:ring-2 focus:ring-success-200"
         :disabled="busy"
         @input="pin = pin.replace(/\D/g, '')"
       />
@@ -48,23 +48,23 @@
           inputmode="numeric"
           autocomplete="off"
           :maxlength="PIN_MAX_LENGTH"
-          class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-center text-xl tracking-[0.5em] focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-200"
+          class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-2 text-center text-xl tracking-[0.5em] focus:border-success-500 focus:outline-none focus:ring-2 focus:ring-success-200"
           :disabled="busy"
           @input="confirm = confirm.replace(/\D/g, '')"
         />
       </template>
 
-      <p v-if="error" class="mt-3 text-sm text-red-600" role="alert">{{ error }}</p>
+      <p v-if="error" class="mt-3 text-sm text-error-600" role="alert">{{ error }}</p>
 
       <button
         type="submit"
-        class="mt-5 w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+        class="mt-5 w-full rounded-lg bg-success-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-success-700 disabled:opacity-60"
         :disabled="busy"
       >
         {{ isSetup ? t("offline.pin.create") : t("offline.pin.unlock") }}
       </button>
 
-      <p v-if="pendingWarning" class="mt-4 text-xs text-amber-700">{{ pendingWarning }}</p>
+      <p v-if="pendingWarning" class="mt-4 text-xs text-warning-700">{{ pendingWarning }}</p>
       <button
         type="button"
         class="mt-2 w-full text-center text-sm text-neutral-600 underline hover:text-neutral-900"

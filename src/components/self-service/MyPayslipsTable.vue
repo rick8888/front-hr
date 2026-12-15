@@ -36,7 +36,7 @@
       <td class="px-5 py-4 md:px-6 align-middle text-sm text-neutral-700">
         {{ formatAmount(row.deductions) }}
       </td>
-      <td class="px-5 py-4 md:px-6 align-middle text-sm font-semibold text-emerald-600">
+      <td class="px-5 py-4 md:px-6 align-middle text-sm font-semibold text-success-600">
         {{ formatAmount(row.netSalary) }}
       </td>
       <td class="px-5 py-4 md:px-6 align-middle">
@@ -185,9 +185,9 @@ function formatAmount(value) {
 
 function statusClass(status) {
   if (status === "Approved") return "bg-secondary-50 text-secondary-700";
-  if (status === "Paid") return "bg-emerald-50 text-emerald-700";
-  if (status === "Pending") return "bg-amber-50 text-amber-700";
-  if (status === "Rejected") return "bg-rose-50 text-rose-700";
+  if (status === "Paid") return "bg-success-50 text-success-700";
+  if (status === "Pending") return "bg-warning-50 text-warning-700";
+  if (status === "Rejected") return "bg-error-50 text-error-700";
   return "bg-neutral-100 text-neutral-700";
 }
 

@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-6 sm:py-6">
     <div class="max-w-7xl mx-auto space-y-6">
       <div class="mb-2 flex flex-wrap items-start justify-between gap-4">
-        <h1 class="text-2xl font-semibold tracking-tight text-neutral-800">
+        <h1 class="text-xl font-semibold tracking-tight text-neutral-800">
           {{ t("ss.notes.title") }}
         </h1>
         <div class="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:items-end">
@@ -51,7 +51,7 @@
         @clear="onClearFilters"
       />
 
-      <p v-if="error" role="alert" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+      <p v-if="error" role="alert" class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700">
         {{ error }}
         <button type="button" class="ml-2 font-semibold underline" :disabled="loading" @click="loadNotes">
           {{ t("common.retry") }}

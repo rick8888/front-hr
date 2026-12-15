@@ -33,7 +33,7 @@
           {{ formatDate(row.workedDate) }}
         </td>
         <td class="px-5 py-4 md:px-6 align-middle">
-          <span class="inline-flex items-center rounded-md bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700">
+          <span class="inline-flex items-center rounded-md bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700">
             {{ t("ss.table.hours", { n: formatNumber(row.hoursWorked) }) }}
           </span>
         </td>
@@ -45,7 +45,7 @@
         <td class="px-5 py-4 md:px-6 align-middle">
           <span
             class="text-sm font-medium"
-            :class="isExpired(row) ? 'text-rose-600' : 'text-neutral-700'"
+            :class="isExpired(row) ? 'text-error-600' : 'text-neutral-700'"
           >
             {{ formatDate(row.expiryDate) }}
           </span>
@@ -88,7 +88,7 @@
               v-if="row.status === 'Pending'"
               type="button"
               role="menuitem"
-              class="flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-600 hover:bg-rose-50"
+              class="flex w-full items-center gap-2 px-3 py-2 text-sm text-error-600 hover:bg-error-50"
               @click="onCancel(row)"
             >
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

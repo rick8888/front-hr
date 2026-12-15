@@ -64,8 +64,8 @@
       </dl>
 
       <div v-if="record.rejectReason">
-        <p class="text-xs font-medium text-rose-600">{{ t("admin.leave.documents.rejectReasonLabel") }}</p>
-        <p class="mt-1 text-sm text-rose-800">{{ record.rejectReason }}</p>
+        <p class="text-xs font-medium text-error-600">{{ t("admin.leave.documents.rejectReasonLabel") }}</p>
+        <p class="mt-1 text-sm text-error-800">{{ record.rejectReason }}</p>
       </div>
 
       <div>
@@ -122,13 +122,13 @@ function formatDate(iso) {
 function statusClass(record) {
   const key = String(record?.statusValue || record?.status || "").toLowerCase();
   if (key === "verified" || key.includes("vérif")) {
-    return "bg-emerald-50 text-emerald-700 ring-emerald-600/15";
+    return "bg-success-50 text-success-700 ring-success-600/15";
   }
   if (key === "pending" || key.includes("attente")) {
-    return "bg-amber-50 text-amber-700 ring-amber-600/15";
+    return "bg-warning-50 text-warning-700 ring-warning-600/15";
   }
   if (key === "rejected" || key.includes("rejet")) {
-    return "bg-rose-50 text-rose-700 ring-rose-600/15";
+    return "bg-error-50 text-error-700 ring-error-600/15";
   }
   return "bg-neutral-100 text-neutral-700 ring-neutral-500/15";
 }

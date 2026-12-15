@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <div class="flex items-start justify-between gap-4 mb-8 flex-wrap">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900 mb-2">Candidatures</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Candidatures</h1>
         <p class="text-sm text-neutral-600">Suivi du pipeline de recrutement et gestion des actions</p>
       </div>
       <button
@@ -197,12 +197,12 @@ const conversionRate = computed(() => {
 
 const stageBadgeClass = (stage) => {
   const map = {
-    Applied: "bg-blue-100 text-blue-700",
-    Screening: "bg-indigo-100 text-indigo-700",
-    Interview: "bg-yellow-100 text-yellow-700",
-    Offer: "bg-purple-100 text-purple-700",
-    Hired: "bg-green-100 text-green-700",
-    Rejected: "bg-red-100 text-red-700",
+    Applied: "bg-primary-100 text-primary-700",
+    Screening: "bg-primary-100 text-primary-700",
+    Interview: "bg-warning-100 text-warning-700",
+    Offer: "bg-primary-100 text-primary-700",
+    Hired: "bg-success-100 text-success-700",
+    Rejected: "bg-error-100 text-error-700",
   };
   return map[stage] || "bg-neutral-100 text-neutral-700";
 };

@@ -55,9 +55,9 @@ const { t } = useI18n();
 const TONES = {
   primary: "bg-primary-50 text-primary-600",
   secondary: "bg-secondary-50 text-secondary-600",
-  success: "bg-emerald-50 text-emerald-600",
-  info: "bg-blue-50 text-blue-600",
-  warning: "bg-amber-50 text-amber-600",
+  success: "bg-success-50 text-success-600",
+  info: "bg-primary-50 text-primary-600",
+  warning: "bg-warning-50 text-warning-600",
   neutral: "bg-neutral-100 text-neutral-600",
 };
 

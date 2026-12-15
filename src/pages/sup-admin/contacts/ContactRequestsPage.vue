@@ -146,7 +146,7 @@
     <!-- Détail -->
     <div
       v-if="selected"
-      class="fixed inset-0 z-50 flex items-center justify-center bg-neutral-900/40 p-4"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
       @click.self="selected = null"
     >
       <div class="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl bg-white shadow-xl">

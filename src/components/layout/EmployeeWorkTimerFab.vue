@@ -4,12 +4,14 @@
     :class="[
       'work-timer-fab group fixed right-0 top-1/2 z-[45] flex -translate-y-1/2 flex-col items-center gap-2 rounded-l-2xl px-2.5 py-4 text-white shadow-[0_4px_14px_rgba(5,150,105,0.45)] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2',
       fabClass,
+      docked && 'work-timer-fab--docked',
     ]"
     :aria-label="ariaLabel"
     @click="open = true"
   >
     <span
       class="flex h-9 w-9 items-center justify-center rounded-full bg-white/20 ring-1 ring-white/30"
+      :class="docked && 'max-lg:h-6 max-lg:w-6 max-lg:bg-transparent max-lg:ring-0'"
       aria-hidden="true"
     >
       <svg
@@ -28,6 +30,7 @@
     </span>
     <span
       class="max-w-[4rem] text-center text-[11px] font-bold leading-tight tracking-tight"
+      :class="docked && 'max-lg:text-[10px] max-lg:tabular-nums'"
     >
       {{ durationLabel }}
     </span>
@@ -57,6 +60,11 @@ import { computed } from "vue";
 import EmployeeAttendanceModal from "./EmployeeAttendanceModal.vue";
 import { useEmployeeWorkTimer } from "../../composables/useEmployeeWorkTimer.js";
 import { useI18n } from "../../i18n/index.js";
+
+defineProps({
+  /** Sur mobile, le bouton se place au centre de la barre d'onglets. */
+  docked: { type: Boolean, default: false },
+});
 
 const { t } = useI18n();
 
@@ -88,15 +96,15 @@ const ariaLabel = computed(() => {
 
 const fabClass = computed(() => {
   if (phase.value === "break") {
-    return "bg-amber-500 hover:bg-amber-600 focus-visible:outline-amber-500 shadow-[0_4px_14px_rgba(245,158,11,0.45)]";
+    return "bg-warning-500 hover:bg-warning-600 focus-visible:outline-warning-500 shadow-[0_4px_14px_rgba(245,158,11,0.45)]";
   }
   if (phase.value === "in") {
-    return "bg-emerald-600 hover:bg-emerald-700 focus-visible:outline-emerald-600";
+    return "bg-success-600 hover:bg-success-700 focus-visible:outline-success-600";
   }
   if (phase.value === "done") {
-    return "bg-sky-600 hover:bg-sky-700 focus-visible:outline-sky-600 shadow-[0_4px_14px_rgba(2,132,199,0.45)]";
+    return "bg-primary-600 hover:bg-primary-700 focus-visible:outline-primary-600 shadow-[0_4px_14px_rgba(2,132,199,0.45)]";
   }
-  return "bg-amber-500 hover:bg-amber-600 focus-visible:outline-amber-500 shadow-[0_4px_14px_rgba(245,158,11,0.45)]";
+  return "bg-warning-500 hover:bg-warning-600 focus-visible:outline-warning-500 shadow-[0_4px_14px_rgba(245,158,11,0.45)]";
 });
 
 const fabIconPath = computed(() => {

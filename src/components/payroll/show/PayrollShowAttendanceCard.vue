@@ -51,12 +51,12 @@ const items = computed(() => {
     {
       label: t("admin.payroll.show.attendance.daysWorked"),
       value: days(a.daysWorked),
-      valueClass: "text-green-700",
+      valueClass: "text-success-700",
     },
     {
       label: t("admin.payroll.show.attendance.paidLeave"),
       value: days(a.leaveDays),
-      valueClass: "text-amber-700",
+      valueClass: "text-warning-700",
     },
     {
       label: t("admin.payroll.show.attendance.unpaidLeave"),
@@ -71,7 +71,7 @@ const items = computed(() => {
     {
       label: t("admin.payroll.show.attendance.overtime"),
       value: `${Number(a.overtimeHours ?? 0).toFixed(1)} h`,
-      valueClass: "text-sky-700",
+      valueClass: "text-primary-700",
     },
   ];
 
@@ -82,24 +82,24 @@ const items = computed(() => {
       {
         label: t("admin.payroll.show.attendance.recordedAbsences"),
         value: days(a.recordedAbsentDays),
-        valueClass: "text-red-600",
+        valueClass: "text-error-600",
       },
       {
         label: t("admin.payroll.show.attendance.noShows"),
         value: days(a.noShowDays),
-        valueClass: "text-red-600",
+        valueClass: "text-error-600",
       },
       {
         label: t("admin.payroll.show.attendance.pending"),
         value: days(a.pendingAttendanceDays),
-        valueClass: "text-amber-700",
+        valueClass: "text-warning-700",
       },
     );
   } else {
     result.splice(3, 0, {
       label: t("admin.payroll.show.attendance.totalAbsences"),
       value: days(a.absentDays),
-      valueClass: "text-red-600",
+      valueClass: "text-error-600",
     });
   }
 

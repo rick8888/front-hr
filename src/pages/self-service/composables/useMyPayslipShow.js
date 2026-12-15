@@ -90,10 +90,10 @@ export function useMyPayslipShow() {
   }
 
   function statusClass(status) {
-    if (status === "Approved") return "bg-sky-100 text-sky-700";
-    if (status === "Paid") return "bg-emerald-100 text-emerald-700";
-    if (status === "Pending") return "bg-amber-100 text-amber-700";
-    if (status === "Rejected") return "bg-rose-100 text-rose-700";
+    if (status === "Approved") return "bg-primary-100 text-primary-700";
+    if (status === "Paid") return "bg-success-100 text-success-700";
+    if (status === "Pending") return "bg-warning-100 text-warning-700";
+    if (status === "Rejected") return "bg-error-100 text-error-700";
     return "bg-neutral-100 text-neutral-700";
   }
 

@@ -1,10 +1,10 @@
 <template>
-  <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
+  <div class="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-5 sm:px-6">
     <LeaveRequestsPageHero />
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-md border border-error-200 bg-error-50 px-3 py-2.5 text-sm text-error-700"
     >
       {{ error }}
     </div>

@@ -2,7 +2,7 @@
   <div class="mx-auto max-w-7xl px-4 py-5 sm:px-8 sm:py-7">
     <header class="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.performance.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.performance.title") }}</h1>
         <p class="mt-1 text-sm text-neutral-600">{{ t("admin.performance.description") }}</p>
       </div>
       <button
@@ -17,7 +17,7 @@
 
     <div
       v-if="error"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       role="alert"
     >
       {{ error }}
@@ -42,17 +42,17 @@
       class="mb-6 grid grid-cols-1 gap-3 sm:grid-cols-3"
       :aria-label="t('admin.performance.deadlines.title')"
     >
-      <article class="rounded-xl border border-red-200 bg-red-50 px-4 py-3">
-        <p class="text-sm font-medium text-red-800">{{ t("admin.performance.deadlines.overdue") }}</p>
-        <p class="mt-1 text-2xl font-bold text-red-900">{{ dueObjectiveSummary.overdue }}</p>
+      <article class="rounded-xl border border-error-200 bg-error-50 px-4 py-3">
+        <p class="text-sm font-medium text-error-800">{{ t("admin.performance.deadlines.overdue") }}</p>
+        <p class="mt-1 text-2xl font-bold text-error-800">{{ dueObjectiveSummary.overdue }}</p>
       </article>
-      <article class="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3">
-        <p class="text-sm font-medium text-amber-800">{{ t("admin.performance.deadlines.today") }}</p>
-        <p class="mt-1 text-2xl font-bold text-amber-900">{{ dueObjectiveSummary.today }}</p>
+      <article class="rounded-xl border border-warning-200 bg-warning-50 px-4 py-3">
+        <p class="text-sm font-medium text-warning-800">{{ t("admin.performance.deadlines.today") }}</p>
+        <p class="mt-1 text-2xl font-bold text-warning-800">{{ dueObjectiveSummary.today }}</p>
       </article>
-      <article class="rounded-xl border border-blue-200 bg-blue-50 px-4 py-3">
-        <p class="text-sm font-medium text-blue-800">{{ t("admin.performance.deadlines.soon") }}</p>
-        <p class="mt-1 text-2xl font-bold text-blue-900">{{ dueObjectiveSummary.soon }}</p>
+      <article class="rounded-xl border border-primary-200 bg-primary-50 px-4 py-3">
+        <p class="text-sm font-medium text-primary-800">{{ t("admin.performance.deadlines.soon") }}</p>
+        <p class="mt-1 text-2xl font-bold text-primary-900">{{ dueObjectiveSummary.soon }}</p>
       </article>
     </section>
 
@@ -95,8 +95,8 @@
             :class="[
               'shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold',
               review.status === 'submitted'
-                ? 'bg-green-100 text-green-800'
-                : 'bg-amber-100 text-amber-800',
+                ? 'bg-success-100 text-success-800'
+                : 'bg-warning-100 text-warning-800',
             ]"
           >
             {{ t(`admin.performance.status.${review.status}`) }}
@@ -122,7 +122,7 @@
           </span>
           <span class="font-semibold text-neutral-900">
             {{ review.rating }} / 5
-            <span class="ml-1 text-amber-400" aria-hidden="true">★</span>
+            <span class="ml-1 text-warning-500" aria-hidden="true">★</span>
           </span>
         </div>
 
@@ -309,14 +309,14 @@
     >
       <div
         v-if="error"
-        class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
         role="alert"
       >
         {{ error }}
       </div>
       <div
         v-if="trainingError"
-        class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+        class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
         role="status"
       >
         {{ trainingError }}
@@ -446,7 +446,7 @@
               </label>
               <button
                 type="button"
-                class="text-sm text-red-600 hover:text-red-700"
+                class="text-sm text-error-600 hover:text-error-700"
                 @click="removeObjective(index)"
               >
                 {{ t("admin.performance.removeObjective") }}
@@ -574,9 +574,9 @@ function objectiveDeadlineLabel(objective) {
 function objectiveDeadlineClass(objective) {
   if (objective.status === "completed") return "text-neutral-500";
   const days = daysUntilObjective(objective.due_date);
-  if (days !== null && days < 0) return "font-semibold text-red-700";
-  if (days === 0) return "font-semibold text-amber-700";
-  if (days !== null && days <= 7) return "font-medium text-blue-700";
+  if (days !== null && days < 0) return "font-semibold text-error-700";
+  if (days === 0) return "font-semibold text-warning-700";
+  if (days !== null && days <= 7) return "font-medium text-primary-700";
   return "text-neutral-500";
 }
 

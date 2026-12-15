@@ -3,7 +3,7 @@
     <!-- Header with Actions -->
     <div class="mb-6 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div class="min-w-0">
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.employees.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.employees.title") }}</h1>
         <p class="text-sm text-neutral-600">{{ t("admin.employees.subtitle") }}</p>
       </div>
       <div class="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:items-center sm:gap-3">
@@ -78,13 +78,13 @@
 
     <div
       v-if="displayError"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ displayError }}
     </div>
     <div
       v-else-if="statusSuccess || ioSuccess"
-      class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+      class="mb-4 rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-800"
     >
       {{ statusSuccess || ioSuccess }}
     </div>

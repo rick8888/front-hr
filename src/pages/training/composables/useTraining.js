@@ -19,11 +19,11 @@ import {
 export { TRAINING_CATEGORY_OPTIONS };
 
 const CATEGORY_CLASS = {
-  technical: "bg-blue-100 text-blue-700",
-  management: "bg-purple-100 text-purple-700",
-  soft_skills: "bg-green-100 text-green-700",
-  sales: "bg-orange-100 text-orange-700",
-  compliance: "bg-red-100 text-red-700",
+  technical: "bg-primary-100 text-primary-700",
+  management: "bg-primary-100 text-primary-700",
+  soft_skills: "bg-success-100 text-success-700",
+  sales: "bg-warning-100 text-warning-700",
+  compliance: "bg-error-100 text-error-700",
 };
 
 function resolveFileUrl(url) {

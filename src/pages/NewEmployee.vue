@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto">
     <!-- Header -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-      <h1 class="text-2xl font-semibold text-neutral-900">{{ t("admin.employees.create.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.employees.create.title") }}</h1>
       <nav
         class="text-sm text-neutral-500 flex items-center gap-1.5"
         :aria-label="t('common.breadcrumb')"
@@ -87,7 +87,7 @@
 
           <div
             v-if="submitError"
-            class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+            class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
           >
             {{ submitError }}
           </div>
@@ -196,7 +196,7 @@
         <button
           v-else
           type="button"
-          class="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium rounded-lg bg-green-600 hover:bg-green-700 text-white shadow-sm disabled:opacity-50"
+          class="inline-flex items-center gap-2 px-5 py-2 text-sm font-medium rounded-lg bg-success-600 hover:bg-success-700 text-white shadow-sm disabled:opacity-50"
           :disabled="saving"
           @click="createEmployee"
         >

@@ -87,7 +87,7 @@
               <td class="px-5 py-3.5 md:px-6">
                 <span
                   v-if="row.checkIn"
-                  class="inline-flex items-center rounded-md bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700"
+                  class="inline-flex items-center rounded-md bg-success-50 px-2 py-1 text-xs font-medium text-success-700"
                 >
                   {{ row.checkIn }}
                 </span>
@@ -96,7 +96,7 @@
               <td class="px-5 py-3.5 md:px-6">
                 <span
                   v-if="row.checkOut"
-                  class="inline-flex items-center rounded-md bg-rose-50 px-2 py-1 text-xs font-medium text-rose-700"
+                  class="inline-flex items-center rounded-md bg-error-50 px-2 py-1 text-xs font-medium text-error-700"
                 >
                   {{ row.checkOut }}
                 </span>
@@ -124,7 +124,7 @@
               <td class="px-5 py-3.5 md:px-6">
                 <button
                   type="button"
-                  class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-sky-50 text-sky-600 transition-colors hover:bg-sky-100"
+                  class="inline-flex h-8 w-8 items-center justify-center rounded-md bg-primary-50 text-primary-600 transition-colors hover:bg-primary-100"
                   :aria-label="`View ${row.date}`"
                   @click="$emit('view', row)"
                 >
@@ -261,10 +261,10 @@ function tAttendanceStatus(status) {
 
 const STATUS_CLASSES = {
   "Checked in": "bg-secondary-50 text-secondary-700",
-  Present: "bg-emerald-50 text-emerald-700",
-  Absent: "bg-rose-50 text-rose-700",
-  Late: "bg-amber-50 text-amber-700",
-  "Half Day": "bg-sky-50 text-sky-700",
+  Present: "bg-success-50 text-success-700",
+  Absent: "bg-error-50 text-error-700",
+  Late: "bg-warning-50 text-warning-700",
+  "Half Day": "bg-primary-50 text-primary-700",
 };
 
 function statusClass(status) {

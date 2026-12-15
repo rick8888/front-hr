@@ -70,7 +70,7 @@
             <form class="px-6 py-5 space-y-4" @submit.prevent="onSubmit">
               <div
                 v-if="saveError"
-                class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
               >
                 {{ saveError }}
               </div>

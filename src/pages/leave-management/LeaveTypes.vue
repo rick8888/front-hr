@@ -7,7 +7,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -30,54 +30,54 @@
       @update:search-query="searchQuery = $event"
     >
       <thead>
-        <tr class="border-b border-neutral-200 bg-neutral-50/80">
+        <tr>
           <th
             scope="col"
-            class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-left"
           >
             {{ t("admin.leave.types.col.id") }}
           </th>
           <th
             scope="col"
-            class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-left"
           >
             {{ t("common.name") }}
           </th>
           <th
             scope="col"
-            class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-left"
           >
             {{ t("common.code") }}
           </th>
           <th
             scope="col"
-            class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-left"
           >
             {{ t("common.description") }}
           </th>
           <th
             scope="col"
-            class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-left"
           >
             {{ t("admin.leave.types.col.proof") }}
           </th>
           <th
             scope="col"
-            class="px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-left"
           >
             {{ t("common.status") }}
           </th>
           <th
             scope="col"
-            class="px-5 py-3 text-right text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="text-right"
           >
             {{ t("common.actions") }}
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-neutral-100">
+      <tbody>
         <tr v-if="loading">
-          <td colspan="7" class="px-6 py-16 text-center">
+          <td colspan="7" class="!py-12 text-center">
             <div class="inline-flex items-center justify-center gap-2 text-sm text-neutral-500">
               <span
                 class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-300 border-t-secondary-600"
@@ -88,52 +88,51 @@
           </td>
         </tr>
         <tr v-else-if="paginatedRows.length === 0">
-          <td colspan="7" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td colspan="7" class="!py-12 text-center text-neutral-600">
             {{ t("admin.leave.types.empty") }}
           </td>
         </tr>
         <tr
           v-for="row in loading ? [] : paginatedRows"
           :key="row.id"
-          class="hover:bg-neutral-50/60 transition-colors"
         >
-          <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-800 md:px-6">
+          <td class="whitespace-nowrap text-neutral-800">
             {{ row.id }}
           </td>
-          <td class="px-5 py-4 text-sm font-medium text-neutral-900 md:px-6">
+          <td class="font-medium text-neutral-900">
             {{ row.name }}
           </td>
-          <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-700 md:px-6">
+          <td class="whitespace-nowrap text-neutral-700">
             {{ row.code }}
           </td>
-          <td class="max-w-xs px-5 py-4 text-sm text-neutral-700 md:px-6">
+          <td class="max-w-xs text-neutral-700">
             {{ row.description }}
           </td>
-          <td class="px-5 py-4 md:px-6">
+          <td>
             <span
               class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
               :class="
                 row.proofRequired
-                  ? 'bg-green-50 text-green-800 ring-green-600/15'
+                  ? 'bg-success-50 text-success-800 ring-success-600/15'
                   : 'bg-neutral-100 text-neutral-600 ring-neutral-400/25'
               "
             >
               {{ row.proofRequired ? t("admin.leave.types.proofRequired") : t("admin.leave.types.proofNotRequired") }}
             </span>
           </td>
-          <td class="px-5 py-4 md:px-6">
+          <td>
             <span
               class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
               :class="
                 row.status === 'Active'
-                  ? 'bg-green-50 text-green-800 ring-green-600/15'
+                  ? 'bg-success-50 text-success-800 ring-success-600/15'
                   : 'bg-neutral-100 text-neutral-600 ring-neutral-400/25'
               "
             >
               {{ statusLabel(row.status) }}
             </span>
           </td>
-          <td class="whitespace-nowrap px-5 py-4 text-right md:px-6">
+          <td class="whitespace-nowrap text-right">
             <TableRowMenu
               :open="actionMenuOpen === row.id"
               :aria-label="t('admin.leave.types.actionsFor', { id: row.id })"
@@ -243,7 +242,7 @@
                   class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
                   :class="
                     viewRow.status === 'Active'
-                      ? 'bg-green-50 text-green-800 ring-green-600/15'
+                      ? 'bg-success-50 text-success-800 ring-success-600/15'
                       : 'bg-neutral-100 text-neutral-600 ring-neutral-400/25'
                   "
                 >
@@ -278,7 +277,7 @@
             </button>
             <button
               type="button"
-              class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+              class="rounded-lg bg-error-600 px-4 py-2 text-sm font-medium text-white hover:bg-error-700 disabled:opacity-50"
               :disabled="deleting"
               @click="confirmDelete"
             >

@@ -1,6 +1,6 @@
 <template>
   <div class="max-w-xl mx-auto p-4">
-    <h1 class="text-2xl font-bold mb-4">Test de validité d'email</h1>
+    <h1 class="text-xl font-semibold mb-4 tracking-tight">Test de validité d'email</h1>
     <form @submit.prevent="checkEmail" class="flex flex-col space-y-4">
       <label class="flex flex-col">
         <span class="mb-1">Adresse email :</span>
@@ -8,12 +8,12 @@
           v-model="email"
           type="email"
           placeholder="exemple@domain.com"
-          class="border rounded p-2 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          class="border rounded p-2 focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
       </label>
       <button
         type="submit"
-        class="bg-indigo-600 text-white rounded py-2 hover:bg-indigo-700 transition"
+        class="bg-primary-600 text-white rounded py-2 hover:bg-primary-700 transition"
       >
         Vérifier
       </button>
@@ -21,7 +21,7 @@
     <div
       v-if="result !== null"
       class="mt-4 p-3 rounded"
-      :class="result ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'"
+      :class="result ? 'bg-success-100 text-success-800' : 'bg-error-100 text-error-800'"
     >
       {{ resultMessage }}
     </div>

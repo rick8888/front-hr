@@ -2,7 +2,7 @@
   <div class="space-y-5">
     <div
       v-if="feedback"
-      class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+      class="rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-800"
     >
       {{ feedback }}
     </div>

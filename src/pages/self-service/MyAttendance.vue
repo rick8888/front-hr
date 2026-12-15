@@ -8,7 +8,7 @@
 
     <div
       v-if="error"
-      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -60,15 +60,15 @@
         <div class="flex flex-wrap items-center gap-4 text-sm text-neutral-700">
           <span>
             {{ t("ss.attendance.checkIn") }}:
-            <strong class="text-emerald-700">{{ today.record.checkIn || "--:--" }}</strong>
+            <strong class="text-success-700">{{ today.record.checkIn || "--:--" }}</strong>
           </span>
           <span>
             {{ t("ss.attendance.checkOut") }}:
-            <strong class="text-rose-700">{{ today.record.checkOut || "--:--" }}</strong>
+            <strong class="text-error-700">{{ today.record.checkOut || "--:--" }}</strong>
           </span>
           <span>
             {{ t("ss.attendance.col.break") }}:
-            <strong class="text-amber-700">{{ formatDuration(today.record.breakMinutes) }}</strong>
+            <strong class="text-warning-700">{{ formatDuration(today.record.breakMinutes) }}</strong>
           </span>
           <span
             class="inline-flex items-center rounded-md bg-secondary-50 px-2 py-1 text-xs font-medium text-secondary-700"

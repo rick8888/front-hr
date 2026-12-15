@@ -14,7 +14,7 @@
 
     <div
       v-if="error"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -37,28 +37,28 @@
       @update:search-query="searchQuery = $event"
     >
       <thead>
-        <tr class="border-b border-neutral-200 bg-neutral-50/80">
+        <tr>
           <th
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap text-left"
           >
             {{ t("common.employee") }}
           </th>
           <th
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap text-left"
           >
             {{ t("common.code") }}
           </th>
           <th
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap text-left"
           >
             {{ t("admin.leave.balances.col.designation") }}
           </th>
           <th
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-left text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap text-left"
           >
             {{ t("admin.leave.balances.col.team") }}
           </th>
@@ -66,23 +66,23 @@
             v-for="code in leaveCodes"
             :key="code"
             scope="col"
-            class="whitespace-nowrap px-3 py-3 text-center text-xs font-semibold uppercase tracking-wider text-neutral-500"
+            class="whitespace-nowrap text-center"
           >
             {{ code }}
           </th>
           <th
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-right text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap text-right"
           >
             {{ t("common.actions") }}
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-neutral-100">
+      <tbody>
         <tr v-if="loading">
           <td
             :colspan="4 + leaveCodes.length + 1"
-            class="px-6 py-16 text-center text-sm text-neutral-600"
+            class="!py-12 text-center text-neutral-600"
           >
             {{ t("admin.leave.balances.loading") }}
           </td>
@@ -90,7 +90,7 @@
         <tr v-else-if="paginatedRows.length === 0">
           <td
             :colspan="4 + leaveCodes.length + 1"
-            class="px-6 py-16 text-center text-sm text-neutral-600"
+            class="!py-12 text-center text-neutral-600"
           >
             {{
               rows.length === 0
@@ -102,24 +102,23 @@
         <tr
           v-for="row in paginatedRows"
           :key="row.id"
-          class="transition-colors hover:bg-neutral-50/60"
         >
-          <td class="px-5 py-4 text-sm font-medium text-neutral-900 md:px-6">
+          <td class="font-medium text-neutral-900">
             {{ row.employee }}
           </td>
-          <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-700 md:px-6">
+          <td class="whitespace-nowrap text-neutral-700">
             {{ row.employeeCode }}
           </td>
-          <td class="px-5 py-4 text-sm text-neutral-700 md:px-6">
+          <td class="text-neutral-700">
             {{ row.designation }}
           </td>
-          <td class="px-5 py-4 text-sm text-neutral-700 md:px-6">
+          <td class="text-neutral-700">
             {{ row.team }}
           </td>
           <td
             v-for="code in leaveCodes"
             :key="code"
-            class="px-3 py-4 text-center"
+            class="text-center"
           >
             <span
               class="inline-flex min-w-[2rem] justify-center rounded-md bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-700 ring-1 ring-inset ring-primary-600/15"
@@ -127,7 +126,7 @@
               {{ formatBalance(row.balances?.[code]?.available) }}
             </span>
           </td>
-          <td class="whitespace-nowrap px-5 py-4 text-right md:px-6">
+          <td class="whitespace-nowrap text-right">
             <RouterLink
               :to="{
                 name: 'LeaveManagementBalanceDetail',

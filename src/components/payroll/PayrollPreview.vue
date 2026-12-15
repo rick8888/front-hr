@@ -4,7 +4,7 @@
   >
     <!-- Bandeau titre -->
     <header
-      class="bg-gradient-to-r from-secondary-600 to-primary-600 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+      class="bg-secondary-600 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
     >
       <div>
         <p class="text-xs uppercase tracking-wider text-white/70">
@@ -32,9 +32,9 @@
             {{ t("admin.payroll.preview.earnings") }}
           </h3>
           <span
-            class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-green-100 text-green-800"
+            class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-success-100 text-success-800"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-green-500"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-success-500"></span>
             {{ t("admin.payroll.preview.lines", { count: gains.length }) }}
           </span>
         </div>
@@ -42,11 +42,11 @@
           <li
             v-for="g in gains"
             :key="g.code"
-            class="flex items-center justify-between px-4 py-3 bg-white hover:bg-green-50/40 transition-colors"
+            class="flex items-center justify-between px-4 py-3 bg-white hover:bg-success-50/40 transition-colors"
           >
             <div class="flex items-center gap-3 min-w-0">
               <span
-                class="w-8 h-8 rounded-lg bg-green-100 text-green-700 flex items-center justify-center text-xs font-bold flex-shrink-0"
+                class="w-8 h-8 rounded-lg bg-success-100 text-success-700 flex items-center justify-center text-xs font-bold flex-shrink-0"
               >
                 +
               </span>
@@ -55,7 +55,7 @@
                 <p class="text-xs text-neutral-500 font-mono">{{ g.code }}</p>
               </div>
             </div>
-            <span class="font-semibold text-green-700 tabular-nums">
+            <span class="font-semibold text-success-700 tabular-nums">
               {{ formatMoney(g.value) }}
             </span>
           </li>
@@ -64,12 +64,12 @@
           </li>
         </ul>
         <div
-          class="mt-3 flex items-center justify-between px-4 py-2 rounded-lg bg-green-50 border border-green-100"
+          class="mt-3 flex items-center justify-between px-4 py-2 rounded-lg bg-success-50 border border-success-100"
         >
-          <span class="text-sm font-semibold text-green-800">
+          <span class="text-sm font-semibold text-success-800">
             {{ t("admin.payroll.preview.gross") }}
           </span>
-          <span class="text-lg font-bold text-green-800 tabular-nums">
+          <span class="text-lg font-bold text-success-800 tabular-nums">
             {{ formatMoney(gross) }}
           </span>
         </div>
@@ -82,9 +82,9 @@
             {{ t("admin.payroll.preview.deductions") }}
           </h3>
           <span
-            class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-red-100 text-red-800"
+            class="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-error-100 text-error-800"
           >
-            <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-error-500"></span>
             {{ t("admin.payroll.preview.lines", { count: deductions.length }) }}
           </span>
         </div>
@@ -92,11 +92,11 @@
           <li
             v-for="d in deductions"
             :key="d.code"
-            class="flex items-center justify-between px-4 py-3 bg-white hover:bg-red-50/40 transition-colors"
+            class="flex items-center justify-between px-4 py-3 bg-white hover:bg-error-50/40 transition-colors"
           >
             <div class="flex items-center gap-3 min-w-0">
               <span
-                class="w-8 h-8 rounded-lg bg-red-100 text-red-700 flex items-center justify-center text-xs font-bold flex-shrink-0"
+                class="w-8 h-8 rounded-lg bg-error-100 text-error-700 flex items-center justify-center text-xs font-bold flex-shrink-0"
               >
                 −
               </span>
@@ -113,7 +113,7 @@
                 <p class="text-xs text-neutral-500 font-mono">{{ d.code }}</p>
               </div>
             </div>
-            <span class="font-semibold text-red-700 tabular-nums">
+            <span class="font-semibold text-error-700 tabular-nums">
               − {{ formatMoney(d.value) }}
             </span>
           </li>
@@ -122,12 +122,12 @@
           </li>
         </ul>
         <div
-          class="mt-3 flex items-center justify-between px-4 py-2 rounded-lg bg-red-50 border border-red-100"
+          class="mt-3 flex items-center justify-between px-4 py-2 rounded-lg bg-error-50 border border-error-100"
         >
-          <span class="text-sm font-semibold text-red-800">
+          <span class="text-sm font-semibold text-error-800">
             {{ t("admin.payroll.preview.totalDeductions") }}
           </span>
-          <span class="text-lg font-bold text-red-800 tabular-nums">
+          <span class="text-lg font-bold text-error-800 tabular-nums">
             − {{ formatMoney(totalDeductions) }}
           </span>
         </div>
@@ -149,7 +149,7 @@
           <p class="text-xs uppercase tracking-wide text-neutral-500">
             {{ t("admin.payroll.preview.totalDeductions") }}
           </p>
-          <p class="font-bold text-red-700 tabular-nums mt-0.5">
+          <p class="font-bold text-error-700 tabular-nums mt-0.5">
             − {{ formatMoney(totalDeductions) }}
           </p>
         </div>
@@ -165,7 +165,7 @@
 
       <!-- Net -->
       <section
-        class="rounded-xl bg-gradient-to-r from-primary-600 to-secondary-600 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
+        class="rounded-xl bg-primary-600 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2"
       >
         <div>
           <p class="text-xs uppercase tracking-wider text-white/80">

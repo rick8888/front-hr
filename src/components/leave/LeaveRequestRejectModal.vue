@@ -56,7 +56,7 @@
           </button>
           <button
             type="button"
-            class="rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+            class="rounded-lg bg-error-600 px-4 py-2 text-sm font-medium text-white hover:bg-error-700"
             @click="confirm"
           >
             {{ t("admin.leave.confirmReject") }}

@@ -92,7 +92,7 @@
           </button>
           <button
             type="button"
-            class="flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-600 hover:bg-rose-50"
+            class="flex w-full items-center gap-2 px-3 py-2 text-sm text-error-600 hover:bg-error-50"
             role="menuitem"
             @click="onDelete(row)"
           >
@@ -193,20 +193,20 @@ onBeforeUnmount(() => {
 });
 
 const TYPE_CLASSES = {
-  missed_punch: "bg-sky-50 text-sky-700",
-  overtime: "bg-amber-50 text-amber-700",
-  correction: "bg-violet-50 text-violet-700",
-  "Missed punch": "bg-sky-50 text-sky-700",
-  "Pointage manqué": "bg-sky-50 text-sky-700",
-  Overtime: "bg-amber-50 text-amber-700",
-  "Heures supplémentaires": "bg-amber-50 text-amber-700",
-  Correction: "bg-violet-50 text-violet-700",
+  missed_punch: "bg-primary-50 text-primary-700",
+  overtime: "bg-warning-50 text-warning-700",
+  correction: "bg-primary-50 text-primary-700",
+  "Missed punch": "bg-primary-50 text-primary-700",
+  "Pointage manqué": "bg-primary-50 text-primary-700",
+  Overtime: "bg-warning-50 text-warning-700",
+  "Heures supplémentaires": "bg-warning-50 text-warning-700",
+  Correction: "bg-primary-50 text-primary-700",
 };
 
 const STATUS_CLASSES = {
-  Approved: "bg-emerald-50 text-emerald-700",
-  Pending: "bg-amber-50 text-amber-700",
-  Rejected: "bg-rose-50 text-rose-700",
+  Approved: "bg-success-50 text-success-700",
+  Pending: "bg-warning-50 text-warning-700",
+  Rejected: "bg-error-50 text-error-700",
 };
 
 function typeClass(row) {

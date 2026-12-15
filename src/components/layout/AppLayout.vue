@@ -1,9 +1,9 @@
 <template>
   <!-- items-start : la colonne droite n’est pas étirée à h-screen → pas de zone vide scrollable dans <main> -->
-  <div class="premium-shell flex min-h-screen items-start overflow-x-hidden bg-neutral-50">
+  <div class="premium-shell flex min-h-screen items-start overflow-x-hidden bg-canvas">
     <div
       v-if="sidebarOpen"
-      class="fixed inset-0 z-30 bg-neutral-900/40 lg:hidden"
+      class="fixed inset-0 z-30 bg-black/50 lg:hidden"
       @click="closeSidebar"
     />
     <Sidebar class="print:hidden" />
@@ -12,14 +12,15 @@
       <Header class="sticky top-0 z-20 shrink-0 print:hidden" />
       <main
         class="w-full min-w-0 overflow-x-hidden pb-8 print:pb-0"
-        :class="{ 'pb-20': authStore.isEmployee }"
+        :class="showTabBar ? 'pb-mobile-tabbar' : { 'pb-20': authStore.isEmployee }"
       >
         <TenantSubscriptionStatusNotice v-if="authStore.isTenant" class="px-4 pt-4 sm:px-6" />
         <slot />
       </main>
     </div>
 
-    <EmployeeWorkTimerFab v-if="authStore.isEmployee || authStore.user?.role === 'team_manager'" class="print:hidden" />
+    <MobileTabBar v-if="showTabBar" :with-center-slot="hasTimer" />
+    <EmployeeWorkTimerFab v-if="hasTimer" :docked="showTabBar" class="print:hidden" />
   </div>
 </template>
 
@@ -31,11 +32,14 @@ import { useAppShell } from "../../composables/useAppShell.js";
 import Sidebar from "./Sidebar.vue";
 import Header from "./Header.vue";
 import EmployeeWorkTimerFab from "./EmployeeWorkTimerFab.vue";
+import MobileTabBar from "./MobileTabBar.vue";
+import { useMobileTabs } from "../../composables/useMobileTabs.js";
 import TenantSubscriptionStatusNotice from "../tenant/TenantSubscriptionStatusNotice.vue";
 
 const authStore = useAuthStore();
 const route = useRoute();
 const { sidebarOpen, closeSidebar } = useAppShell();
+const { showTabBar, hasTimer } = useMobileTabs();
 
 watch(
   () => route.path,

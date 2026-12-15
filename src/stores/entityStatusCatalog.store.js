@@ -4,10 +4,10 @@ import { entityStatusesApiService } from "../services/entityStatuses.api.service
 import { getLocale } from "../i18n/index.js";
 
 export const TONE_PILL_CLASSES = {
-  success: "bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-600/10",
-  warning: "bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-600/10",
-  danger: "bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-600/10",
-  info: "bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-600/10",
+  success: "bg-success-50 text-success-700 ring-1 ring-inset ring-success-600/10",
+  warning: "bg-warning-50 text-warning-800 ring-1 ring-inset ring-warning-600/10",
+  danger: "bg-error-50 text-error-700 ring-1 ring-inset ring-error-600/10",
+  info: "bg-primary-50 text-primary-800 ring-1 ring-inset ring-primary-600/10",
   secondary: "bg-secondary-50 text-secondary-700 ring-1 ring-inset ring-secondary-600/10",
   neutral: "bg-neutral-100 text-neutral-600 ring-1 ring-inset ring-neutral-300/60",
 };

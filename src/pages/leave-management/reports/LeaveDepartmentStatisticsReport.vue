@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 sm:px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
-      <h1 class="text-2xl font-bold text-neutral-800">{{ t("admin.leave.reports.dept.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-800 tracking-tight">{{ t("admin.leave.reports.dept.title") }}</h1>
       <nav class="text-sm text-neutral-500 flex items-center gap-1.5" aria-label="Breadcrumb">
         <RouterLink to="/leave-requests" class="hover:text-secondary-600">
           {{ t("admin.leave.management") }}
@@ -13,7 +13,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>

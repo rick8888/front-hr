@@ -3,17 +3,17 @@
     class="rounded-2xl bg-white border border-neutral-200 shadow-sm overflow-hidden"
   >
     <!-- Banner abstrait -->
-    <div class="relative h-44 sm:h-48 bg-gradient-to-r from-teal-200 via-stone-200 to-rose-200">
-      <span class="absolute inset-y-0 left-0 w-1/2 bg-teal-300/70"
+    <div class="relative h-44 sm:h-48 bg-success-200 ">
+      <span class="absolute inset-y-0 left-0 w-1/2 bg-success-200/70"
         style="clip-path: polygon(0 0, 60% 0, 90% 100%, 0% 100%);"
       />
-      <span class="absolute inset-y-0 left-1/3 w-1/3 bg-stone-200/80"
+      <span class="absolute inset-y-0 left-1/3 w-1/3 bg-neutral-200/80"
         style="clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);"
       />
-      <span class="absolute inset-y-0 right-0 w-2/5 bg-rose-200/80"
+      <span class="absolute inset-y-0 right-0 w-2/5 bg-error-200/80"
         style="clip-path: polygon(20% 0, 100% 0, 100% 100%, 0 100%);"
       />
-      <span class="absolute inset-y-0 right-0 w-1/4 bg-rose-300/60"
+      <span class="absolute inset-y-0 right-0 w-1/4 bg-error-200/60"
         style="clip-path: polygon(40% 0, 100% 0, 100% 100%, 70% 100%);"
       />
     </div>
@@ -57,10 +57,10 @@
           <div class="pt-2 sm:pt-4">
             <h1
               v-if="loading"
-              class="h-7 w-48 animate-pulse rounded bg-neutral-100"
+              class="h-7 w-48 animate-pulse rounded bg-neutral-100 text-xl tracking-tight"
               aria-hidden="true"
             />
-            <h1 v-else class="text-xl sm:text-2xl font-semibold text-neutral-900">
+            <h1 v-else class="text-xl sm:text-xl font-semibold text-neutral-900 tracking-tight">
               {{ identity.name }}
             </h1>
             <div

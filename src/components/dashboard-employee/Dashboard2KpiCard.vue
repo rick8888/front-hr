@@ -68,19 +68,19 @@ const props = defineProps({
 const TONES = {
   primary: {
     iconWrap: "bg-primary-50 text-primary-600",
-    note: "text-emerald-600",
+    note: "text-success-600",
   },
   info: {
-    iconWrap: "bg-sky-50 text-sky-600",
-    note: "text-sky-600",
+    iconWrap: "bg-primary-50 text-primary-600",
+    note: "text-primary-600",
   },
   warning: {
-    iconWrap: "bg-amber-50 text-amber-600",
-    note: "text-amber-600",
+    iconWrap: "bg-warning-50 text-warning-600",
+    note: "text-warning-600",
   },
   success: {
-    iconWrap: "bg-emerald-50 text-emerald-600",
-    note: "text-emerald-600",
+    iconWrap: "bg-success-50 text-success-600",
+    note: "text-success-600",
   },
   secondary: {
     iconWrap: "bg-secondary-50 text-secondary-600",

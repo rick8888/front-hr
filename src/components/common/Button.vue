@@ -1,16 +1,12 @@
 <template>
-  <button
-    :class="[
-      'font-medium transition-all duration-200 rounded-lg',
-      sizeClass,
-      variantClass,
-      'disabled:opacity-50 disabled:cursor-not-allowed',
-      'active:scale-95',
-    ]"
-    :disabled="disabled"
-  >
-    <span v-if="icon" class="mr-2">{{ icon }}</span>
-    <slot></slot>
+  <button :type="type" :class="[variantClass, sizeClass]" :disabled="disabled || loading">
+    <span
+      v-if="loading"
+      class="h-3.5 w-3.5 animate-spin rounded-full border-2 border-current border-t-transparent"
+      aria-hidden="true"
+    />
+    <span v-else-if="icon" aria-hidden="true">{{ icon }}</span>
+    <slot />
   </button>
 </template>
 
@@ -21,35 +17,29 @@ const props = defineProps({
   variant: {
     type: String,
     default: "primary",
-    validator: (v) => ["primary", "secondary", "outline", "ghost"].includes(v),
+    validator: (v) => ["primary", "secondary", "outline", "ghost", "danger"].includes(v),
   },
   size: {
     type: String,
     default: "md",
     validator: (v) => ["sm", "md", "lg"].includes(v),
   },
+  type: { type: String, default: "button" },
   disabled: Boolean,
+  loading: Boolean,
   icon: String,
 });
 
-const sizeClass = computed(() => {
-  const sizes = {
-    sm: "px-3 py-1 text-sm",
-    md: "px-4 py-2 text-base",
-    lg: "px-6 py-3 text-lg",
-  };
-  return sizes[props.size];
-});
+const variantClass = computed(
+  () =>
+    ({
+      primary: "btn-primary",
+      secondary: "btn-secondary",
+      outline: "btn-outline",
+      ghost: "btn-ghost",
+      danger: "btn-danger",
+    })[props.variant]
+);
 
-const variantClass = computed(() => {
-  const variants = {
-    primary: "bg-primary-500 text-white hover:bg-primary-600",
-    secondary: "bg-secondary-500 text-white hover:bg-secondary-600",
-    outline: "border border-neutral-300 text-neutral-700 hover:bg-neutral-50",
-    ghost: "text-neutral-700 hover:bg-neutral-100",
-  };
-  return variants[props.variant];
-});
+const sizeClass = computed(() => ({ sm: "btn-sm", md: "", lg: "h-10 px-4" })[props.size]);
 </script>
-
-<style scoped></style>

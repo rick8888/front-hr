@@ -9,7 +9,7 @@
     <form class="space-y-4" @submit.prevent="onSubmit">
       <div>
         <label for="doc-request-type" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.documentRequests.col.type") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.documentRequests.col.type") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <select id="doc-request-type" v-model="form.type" required :class="inputClass">
           <option value="" disabled>{{ t("ss.form.docRequest.selectType") }}</option>
@@ -21,7 +21,7 @@
 
       <div>
         <label for="doc-request-purpose" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("common.purpose") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("common.purpose") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <textarea
           id="doc-request-purpose"

@@ -24,7 +24,7 @@
             <p class="mt-0.5 text-sm text-neutral-500">{{ item.rangeLabel }}</p>
           </div>
           <span
-            class="inline-flex shrink-0 rounded-md bg-sky-50 px-2.5 py-1 text-xs font-semibold text-sky-700"
+            class="inline-flex shrink-0 rounded-md bg-primary-50 px-2.5 py-1 text-xs font-semibold text-primary-700"
           >
             {{ t("ss.table.daysCount", { n: formatDays(item.days) }) }}
           </span>

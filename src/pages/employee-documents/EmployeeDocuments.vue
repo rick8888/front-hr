@@ -7,7 +7,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -70,21 +70,21 @@
       @update:search-query="searchQuery = $event"
     >
       <thead>
-        <tr class="border-b border-neutral-200 bg-neutral-50/80">
+        <tr>
           <th
             v-for="col in columns"
             :key="col.key"
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap"
             :class="col.thClass || 'text-left'"
           >
             {{ col.label }}
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-neutral-100">
+      <tbody>
         <tr v-if="loading">
-          <td :colspan="columns.length" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td :colspan="columns.length" class="!py-12 text-center text-neutral-600">
             <span class="inline-flex items-center gap-2">
               <span
                 class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-primary-600"
@@ -94,7 +94,7 @@
           </td>
         </tr>
         <tr v-else-if="paginatedRows.length === 0">
-          <td :colspan="columns.length" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td :colspan="columns.length" class="!py-12 text-center text-neutral-600">
             {{ t("admin.leave.documents.empty") }}
           </td>
         </tr>
@@ -102,9 +102,8 @@
           <tr
             v-for="row in paginatedRows"
             :key="row.id"
-            class="transition-colors hover:bg-neutral-50/60"
           >
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <div class="flex items-center gap-3">
                 <EmployeeAvatar
                   :name="row.employee"
@@ -119,20 +118,20 @@
                 </div>
               </div>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <p class="text-sm font-medium text-neutral-900">{{ row.name }}</p>
               <p class="text-xs text-neutral-500">{{ row.reference }}</p>
             </td>
-            <td class="px-5 py-4 text-sm text-neutral-800 md:px-6">
+            <td class="text-neutral-800">
               {{ row.category }}
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-700 md:px-6">
+            <td class="whitespace-nowrap text-neutral-700">
               <p>{{ formatDate(row.issueDate) }}</p>
               <p class="text-xs text-neutral-500">
                 {{ row.expiryDate ? t("admin.leave.documents.expiryShort", { date: formatDate(row.expiryDate) }) : t("admin.leave.documents.noExpiry") }}
               </p>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
                 class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
                 :class="statusClass(row.status)"
@@ -140,7 +139,7 @@
                 {{ row.status }}
               </span>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <a
                 v-if="row.fileUrl"
                 :href="row.fileUrl"
@@ -152,7 +151,7 @@
               </a>
               <span v-else class="text-sm text-neutral-400">—</span>
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-right md:px-6" @click.stop>
+            <td class="whitespace-nowrap text-right" @click.stop>
               <div class="inline-flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
@@ -169,7 +168,7 @@
                 <template v-if="row.statusValue === 'pending'">
                   <button
                     type="button"
-                    class="inline-flex items-center rounded-md bg-emerald-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50"
+                    class="inline-flex items-center rounded-md bg-success-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-success-700 disabled:opacity-50"
                     :disabled="actionBusy"
                     @click="askConfirm(row, 'verify')"
                   >
@@ -177,7 +176,7 @@
                   </button>
                   <button
                     type="button"
-                    class="inline-flex items-center rounded-md bg-rose-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-rose-700 disabled:opacity-50"
+                    class="inline-flex items-center rounded-md bg-error-600 px-2.5 py-1.5 text-xs font-semibold text-white hover:bg-error-700 disabled:opacity-50"
                     :disabled="actionBusy"
                     @click="askConfirm(row, 'reject')"
                   >
@@ -294,9 +293,9 @@ function formatDate(iso) {
 }
 
 function statusClass(status) {
-  if (status === "Verified") return "bg-emerald-50 text-emerald-700 ring-emerald-600/15";
-  if (status === "Pending") return "bg-amber-50 text-amber-700 ring-amber-600/15";
-  if (status === "Rejected") return "bg-rose-50 text-rose-700 ring-rose-600/15";
+  if (status === "Verified") return "bg-success-50 text-success-700 ring-success-600/15";
+  if (status === "Pending") return "bg-warning-50 text-warning-700 ring-warning-600/15";
+  if (status === "Rejected") return "bg-error-50 text-error-700 ring-error-600/15";
   return "bg-neutral-100 text-neutral-700 ring-neutral-500/15";
 }
 

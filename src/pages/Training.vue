@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto">
     <!-- Page Header -->
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900 mb-2">Formation</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Formation</h1>
       <p class="text-sm text-neutral-600">
         Découvrez et inscrivez-vous aux formations disponibles
       </p>
@@ -11,7 +11,7 @@
 
     <div
       v-if="error"
-      class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-6 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>

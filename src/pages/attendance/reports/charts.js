@@ -31,7 +31,7 @@ export const BarChart = {
               item.valueLabel ?? (item.value || "")
             ),
             h("div", {
-              class: "w-full max-w-[42px] rounded-t bg-secondary-400",
+              class: "w-full max-w-[42px] rounded-t bg-primary-400",
               style: { height: `${Math.round((item.value / max) * 160)}px` },
             }),
             h(
@@ -64,8 +64,8 @@ export const LineChart = {
       }));
       const path = coords.map((c, i) => `${i ? "L" : "M"}${c.x},${c.y}`).join(" ");
       return h("svg", { viewBox: `0 0 ${width} ${height}`, class: "w-full h-56" }, [
-        h("path", { d: path, fill: "none", stroke: "#8b5cf6", "stroke-width": "2" }),
-        ...coords.map((c) => h("circle", { cx: c.x, cy: c.y, r: 3, fill: "#8b5cf6" })),
+        h("path", { d: path, fill: "none", class: "stroke-primary-600", "stroke-width": "2" }),
+        ...coords.map((c) => h("circle", { cx: c.x, cy: c.y, r: 3, class: "fill-primary-600" })),
       ]);
     };
   },
@@ -90,7 +90,7 @@ export const HorizontalBarChart = {
             ),
             h("div", { class: "flex-1 bg-neutral-100 rounded h-4 overflow-hidden" }, [
               h("div", {
-                class: "h-full rounded bg-secondary-400",
+                class: "h-full rounded bg-primary-400",
                 style: { width: `${Math.round((item.value / max) * 100)}%` },
               }),
             ]),
@@ -152,10 +152,10 @@ export const DonutChart = {
           h("svg", { width: size, height: size }, arcs),
           h(
             "div",
-            { class: "absolute inset-0 flex flex-col items-center justify-center text-center" },
+            { class: "absolute inset-0 flex flex-col items-center justify-center px-6 text-center" },
             [
-              h("span", { class: "text-sm font-medium text-neutral-700" }, props.centerLabel),
-              h("span", { class: "text-sm text-neutral-500 mt-1" }, props.centerValue),
+              h("span", { class: "text-xs font-medium leading-tight text-neutral-600" }, props.centerLabel),
+              h("span", { class: "mt-1 text-base font-semibold tabular-nums text-neutral-900" }, props.centerValue),
             ]
           ),
         ]),
@@ -199,11 +199,11 @@ export const ComboChart = {
         { class: "flex items-center justify-center gap-5 text-xs text-neutral-600 mb-2" },
         [
           h("span", { class: "inline-flex items-center gap-1.5" }, [
-            h("span", { class: "w-2.5 h-2.5 rounded-full bg-secondary-400" }),
+            h("span", { class: "w-2.5 h-2.5 rounded-full bg-primary-400" }),
             props.barLabel,
           ]),
           h("span", { class: "inline-flex items-center gap-1.5" }, [
-            h("span", { class: "w-2.5 h-2.5 rounded-full bg-success-500" }),
+            h("span", { class: "w-2.5 h-2.5 rounded-full bg-success-600" }),
             props.lineLabel,
           ]),
         ]
@@ -226,7 +226,7 @@ export const ComboChart = {
           width: barWidth,
           height: barHeight,
           rx: 2,
-          fill: "#a78bfa",
+          class: "fill-primary-400",
         });
       });
 
@@ -257,9 +257,9 @@ export const ComboChart = {
         legend,
         h("svg", { viewBox: `0 0 ${width} ${height}`, class: "w-full" }, [
           ...bars,
-          h("path", { d: linePath, fill: "none", stroke: "#22c55e", "stroke-width": "2" }),
+          h("path", { d: linePath, fill: "none", class: "stroke-success-600", "stroke-width": "2" }),
           ...linePoints.map((p) =>
-            h("circle", { cx: p.x, cy: p.y, r: 4, fill: "#22c55e" })
+            h("circle", { cx: p.x, cy: p.y, r: 4, class: "fill-success-600" })
           ),
           ...labels,
         ]),

@@ -9,7 +9,7 @@
       class="mt-6 flex min-h-[220px] flex-col items-center justify-center gap-2 text-sm text-neutral-500"
     >
       <span
-        class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-amber-500"
+        class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-warning-500"
         aria-hidden="true"
       />
       {{ t("common.loading") }}
@@ -17,11 +17,11 @@
 
     <div v-else class="mt-6 flex flex-col items-center text-center">
       <span
-        class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-amber-100"
+        class="inline-flex h-16 w-16 items-center justify-center rounded-full bg-warning-100"
         aria-hidden="true"
       >
         <svg
-          class="h-7 w-7 text-amber-500"
+          class="h-7 w-7 text-warning-500"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
@@ -40,7 +40,7 @@
       </p>
 
       <p class="mt-4 text-sm text-neutral-700">{{ t("ss.dashboard2.attendance.currentlyWorking") }}</p>
-      <p class="mt-1 text-base font-semibold text-amber-500">
+      <p class="mt-1 text-base font-semibold text-warning-500">
         {{ attendance.workingDuration || "-" }}
       </p>
 
@@ -76,9 +76,9 @@ const statusLabel = computed(() => {
 
 const statusClass = computed(() => {
   const key = props.attendance.statusKey || "notCheckedIn";
-  if (key === "inProgress") return "bg-amber-500";
-  if (key === "checkedOut") return "bg-emerald-500";
-  if (key === "onLeave") return "bg-rose-500";
+  if (key === "inProgress") return "bg-warning-500";
+  if (key === "checkedOut") return "bg-success-500";
+  if (key === "onLeave") return "bg-error-500";
   return "bg-neutral-500";
 });
 </script>

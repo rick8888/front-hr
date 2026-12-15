@@ -11,7 +11,7 @@
     <!-- En-t�te -->
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.show.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.show.title") }}</h1>
         <p class="text-sm text-neutral-600 mt-1">{{ detail.employeeName }} � {{ detail.periodLabel }}</p>
       </div>
       <nav
@@ -86,13 +86,13 @@
           <!-- Paie rejet�e -->
           <section
             v-if="payrollRejected"
-            class="rounded-xl border border-red-200 bg-red-50/40 shadow-sm overflow-hidden"
+            class="rounded-xl border border-error-200 bg-error-50/40 shadow-sm overflow-hidden"
           >
-            <div class="px-5 py-4 border-b border-red-100">
-              <h2 class="text-sm font-semibold text-red-900">{{ t("admin.payroll.show.actions") }}</h2>
+            <div class="px-5 py-4 border-b border-error-100">
+              <h2 class="text-sm font-semibold text-error-800">{{ t("admin.payroll.show.actions") }}</h2>
             </div>
             <div class="p-5">
-              <p class="text-sm text-red-800">
+              <p class="text-sm text-error-800">
                 {{ t("admin.payroll.show.rejected") }}
               </p>
             </div>
@@ -116,7 +116,7 @@
               </RouterLink>
               <button
                 type="button"
-                class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-medium bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition-colors"
+                class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-medium bg-warning-50 text-warning-800 border border-warning-200 hover:bg-warning-100 transition-colors"
                 @click="openRecalcConfirm"
               >
                 {{ t("admin.payroll.show.recalculate") }}
@@ -163,7 +163,7 @@
                 </button>
                 <button
                   type="button"
-                  class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold border-2 border-red-500 text-red-600 bg-white hover:bg-red-50 transition-colors"
+                  class="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-lg text-sm font-semibold border-2 border-error-500 text-error-600 bg-white hover:bg-error-50 transition-colors"
                   @click="onCancelPayroll"
                 >
                   {{ t("admin.payroll.show.cancelBtn") }}
@@ -194,7 +194,7 @@
     >
       <div
         v-if="recalcConfirmOpen"
-        class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/50"
         role="dialog"
         aria-modal="true"
         aria-labelledby="payroll-show-recalc-title"
@@ -206,7 +206,7 @@
         >
           <div class="px-6 pt-8 pb-2 flex flex-col items-center text-center">
             <div
-              class="w-16 h-16 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4 ring-4 ring-amber-50"
+              class="w-16 h-16 rounded-full bg-warning-100 text-warning-600 flex items-center justify-center mb-4 ring-4 ring-warning-50"
             >
               <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path
@@ -255,7 +255,7 @@
     >
       <div
         v-if="recalcLoading"
-        class="fixed inset-0 z-[205] flex items-center justify-center p-6 bg-neutral-900/60 backdrop-blur-sm"
+        class="fixed inset-0 z-[205] flex items-center justify-center p-6 bg-black/50"
         role="alertdialog"
         aria-busy="true"
         aria-live="polite"
@@ -264,7 +264,7 @@
           class="bg-white rounded-2xl shadow-2xl border border-neutral-200 px-10 py-9 max-w-sm w-full flex flex-col items-center text-center"
         >
           <div
-            class="w-14 h-14 rounded-full border-4 border-amber-100 border-t-amber-600 animate-spin mb-5"
+            class="w-14 h-14 rounded-full border-4 border-warning-100 border-t-warning-600 animate-spin mb-5"
             aria-hidden="true"
           />
           <p class="text-base font-semibold text-neutral-900">{{ t("admin.payroll.show.recalcLoadingTitle") }}</p>
@@ -285,7 +285,7 @@
     >
       <div
         v-if="approveConfirmOpen"
-        class="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-black/50"
         role="dialog"
         aria-modal="true"
         aria-labelledby="payroll-show-approve-title"
@@ -341,7 +341,7 @@
     >
       <div
         v-if="approveLoading"
-        class="fixed inset-0 z-[212] flex items-center justify-center p-6 bg-neutral-900/60 backdrop-blur-sm"
+        class="fixed inset-0 z-[212] flex items-center justify-center p-6 bg-black/50"
         role="alertdialog"
         aria-busy="true"
         aria-live="polite"
@@ -372,7 +372,7 @@
     >
       <div
         v-if="markPaidConfirmOpen"
-        class="fixed inset-0 z-[215] flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[215] flex items-center justify-center p-4 bg-black/50"
         role="dialog"
         aria-modal="true"
         aria-labelledby="payroll-mark-paid-title"
@@ -433,7 +433,7 @@
     >
       <div
         v-if="markPaidLoading"
-        class="fixed inset-0 z-[220] flex items-center justify-center p-6 bg-neutral-900/60 backdrop-blur-sm"
+        class="fixed inset-0 z-[220] flex items-center justify-center p-6 bg-black/50"
         role="alertdialog"
         aria-busy="true"
         aria-live="polite"
@@ -464,7 +464,7 @@
     >
       <div
         v-if="rejectModalOpen"
-        class="fixed inset-0 z-[225] flex items-center justify-center p-4 bg-neutral-900/50 backdrop-blur-[1px]"
+        class="fixed inset-0 z-[225] flex items-center justify-center p-4 bg-black/50"
         role="dialog"
         aria-modal="true"
         aria-labelledby="reject-reason-title"
@@ -487,7 +487,7 @@
           <div class="px-6 py-4 flex flex-row flex-wrap items-center justify-center gap-3 border-t border-neutral-100 bg-neutral-50/90">
             <button
               type="button"
-              class="min-w-[120px] px-6 py-2.5 rounded-lg text-sm font-semibold text-white bg-orange-600 hover:bg-orange-700 shadow-sm transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
+              class="min-w-[120px] px-6 py-2.5 rounded-lg text-sm font-semibold text-white bg-warning-600 hover:bg-warning-700 shadow-sm transition-colors disabled:opacity-45 disabled:cursor-not-allowed"
               :disabled="!rejectReason.trim()"
               @click="submitRejectFromModal"
             >
@@ -518,7 +518,7 @@
     >
       <div
         v-if="rejectLoading"
-        class="fixed inset-0 z-[230] flex items-center justify-center p-6 bg-neutral-900/60 backdrop-blur-sm"
+        class="fixed inset-0 z-[230] flex items-center justify-center p-6 bg-black/50"
         role="alertdialog"
         aria-busy="true"
         aria-live="polite"
@@ -527,7 +527,7 @@
           class="bg-white rounded-2xl shadow-2xl border border-neutral-200 px-10 py-9 max-w-sm w-full flex flex-col items-center text-center"
         >
           <div
-            class="w-14 h-14 rounded-full border-4 border-orange-100 border-t-orange-600 animate-spin mb-5"
+            class="w-14 h-14 rounded-full border-4 border-warning-100 border-t-warning-600 animate-spin mb-5"
             aria-hidden="true"
           />
           <p class="text-base font-semibold text-neutral-900">{{ t("admin.payroll.show.rejectLoadingTitle") }}</p>

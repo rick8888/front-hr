@@ -1,5 +1,5 @@
 <template>
-  <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto w-full min-w-0">
+  <div class="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-5 sm:px-6">
     <LeaveRequestsPageHero
       :title="t('admin.leave.expenses.title')"
       :breadcrumb-current="t('admin.leave.expenses.breadcrumb')"
@@ -7,41 +7,12 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-md border border-error-200 bg-error-50 px-3 py-2.5 text-sm text-error-700"
     >
       {{ error }}
     </div>
 
-    <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      <KpiCard
-        tone="violet"
-        :title="t('admin.leave.expenses.kpi.total')"
-        :subtitle="t('admin.leave.expenses.kpi.totalSub')"
-        :value="kpis.total"
-        :loading="loading"
-      />
-      <KpiCard
-        tone="red"
-        :title="t('admin.leave.expenses.kpi.pending')"
-        :subtitle="t('admin.leave.expenses.kpi.pendingSub')"
-        :value="kpis.pending"
-        :loading="loading"
-      />
-      <KpiCard
-        tone="green"
-        :title="t('admin.leave.expenses.kpi.approved')"
-        :subtitle="t('admin.leave.expenses.kpi.approvedSub')"
-        :value="kpis.approved"
-        :loading="loading"
-      />
-      <KpiCard
-        tone="blue"
-        :title="t('admin.leave.expenses.kpi.reimbursed')"
-        :subtitle="t('admin.leave.expenses.kpi.reimbursedSub')"
-        :value="kpis.reimbursed"
-        :loading="loading"
-      />
-    </div>
+    <SummaryBand :items="summaryItems" :loading="loading" />
 
     <ExpensesFiltersPanel
       v-model="filtersModel"
@@ -69,21 +40,20 @@
       @update:search-query="searchQuery = $event"
     >
       <thead>
-        <tr class="border-b border-neutral-200 bg-neutral-50/80">
+        <tr>
           <th
             v-for="col in columns"
             :key="col.key"
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
             :class="col.thClass || 'text-left'"
           >
             {{ col.label }}
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-neutral-100">
+      <tbody>
         <tr v-if="loading">
-          <td :colspan="columns.length" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td :colspan="columns.length" class="!py-12 text-center text-neutral-500">
             <span class="inline-flex items-center gap-2">
               <span
                 class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-primary-600"
@@ -93,7 +63,7 @@
           </td>
         </tr>
         <tr v-else-if="paginatedRows.length === 0">
-          <td :colspan="columns.length" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td :colspan="columns.length" class="!py-12 text-center text-neutral-500">
             {{ t("admin.leave.expenses.empty") }}
           </td>
         </tr>
@@ -101,34 +71,33 @@
           <tr
             v-for="row in paginatedRows"
             :key="row.id"
-            class="transition-colors hover:bg-neutral-50/60"
           >
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <div class="flex items-center gap-3">
                 <EmployeeAvatar
                   :name="row.employee"
                   :avatar-url="row.employeeAvatarUrl"
-                  size-class="h-9 w-9 text-xs"
+                  size-class="h-8 w-8 text-xs"
                 />
                 <div class="min-w-0">
-                  <p class="truncate text-sm font-semibold text-neutral-900">
+                  <p class="truncate font-medium text-neutral-900">
                     {{ row.employee }}
                   </p>
                   <p class="text-xs text-neutral-500">{{ row.employeeCode || "—" }}</p>
                 </div>
               </div>
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-700 md:px-6">
+            <td class="whitespace-nowrap text-neutral-700">
               #{{ row.id }}
             </td>
-            <td class="px-5 py-4 text-sm text-neutral-800 md:px-6">{{ row.type }}</td>
-            <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-700 md:px-6">
+            <td class="text-neutral-800">{{ row.type }}</td>
+            <td class="whitespace-nowrap text-neutral-700">
               {{ formatDate(row.expenseDate) }}
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-sm font-medium text-neutral-900 md:px-6">
+            <td class="whitespace-nowrap font-medium text-neutral-900">
               {{ formatAmount(row.amount, row.currency) }}
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
                 class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
                 :class="statusClass(row.status)"
@@ -136,7 +105,7 @@
                 {{ row.status }}
               </span>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <a
                 v-if="row.receiptUrl"
                 :href="row.receiptUrl"
@@ -148,7 +117,7 @@
               </a>
               <span v-else class="text-sm text-neutral-400">—</span>
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-right md:px-6" @click.stop>
+            <td class="whitespace-nowrap text-right" @click.stop>
               <div class="inline-flex flex-wrap items-center justify-end gap-2">
                 <button
                   type="button"
@@ -165,7 +134,7 @@
                 <template v-if="row.statusValue === 'pending'">
                   <button
                     type="button"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white transition-colors hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-success-600 text-white transition-colors hover:bg-success-700 focus:outline-none focus:ring-2 focus:ring-success-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
                     :disabled="actionBusy"
                     :title="t('common.approve')"
                     :aria-label="t('common.approve')"
@@ -177,7 +146,7 @@
                   </button>
                   <button
                     type="button"
-                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-rose-600 text-white transition-colors hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
+                    class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-error-600 text-white transition-colors hover:bg-error-700 focus:outline-none focus:ring-2 focus:ring-error-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
                     :disabled="actionBusy"
                     :title="t('common.reject')"
                     :aria-label="t('common.reject')"
@@ -191,7 +160,7 @@
                 <button
                   v-else-if="row.statusValue === 'approved'"
                   type="button"
-                  class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-sky-600 text-white transition-colors hover:bg-sky-700 focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
+                  class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-primary-600 text-white transition-colors hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50"
                   :disabled="actionBusy"
                   :title="t('admin.leave.expenses.reimburse')"
                   :aria-label="t('admin.leave.expenses.reimburse')"
@@ -234,7 +203,7 @@
 import { computed, ref } from "vue";
 import LeaveRequestsPageHero from "../../components/leave/LeaveRequestsPageHero.vue";
 import ListingTableShell from "../../components/leave-management/ListingTableShell.vue";
-import KpiCard from "../../components/common/KpiCard.vue";
+import SummaryBand from "../../components/common/SummaryBand.vue";
 import ConfirmDialog from "../../components/common/ConfirmDialog.vue";
 import ExpenseDetailsModal from "../../components/expenses/ExpenseDetailsModal.vue";
 import ExpensesFiltersPanel from "../../components/expenses/ExpensesFiltersPanel.vue";
@@ -281,6 +250,36 @@ const {
   reimburseRequest,
 } = useExpenses();
 
+const summaryItems = computed(() => [
+  {
+    key: "total",
+    label: t("admin.leave.expenses.kpi.total"),
+    hint: t("admin.leave.expenses.kpi.totalSub"),
+    value: kpis.value.total,
+  },
+  {
+    key: "pending",
+    label: t("admin.leave.expenses.kpi.pending"),
+    hint: t("admin.leave.expenses.kpi.pendingSub"),
+    value: kpis.value.pending,
+    dot: "bg-warning-600",
+  },
+  {
+    key: "approved",
+    label: t("admin.leave.expenses.kpi.approved"),
+    hint: t("admin.leave.expenses.kpi.approvedSub"),
+    value: kpis.value.approved,
+    dot: "bg-success-600",
+  },
+  {
+    key: "reimbursed",
+    label: t("admin.leave.expenses.kpi.reimbursed"),
+    hint: t("admin.leave.expenses.kpi.reimbursedSub"),
+    value: kpis.value.reimbursed,
+    dot: "bg-primary-600",
+  },
+]);
+
 const filtersModel = computed({
   get: () => ({ ...filters }),
   set: (next) => onFiltersChange(next),
@@ -326,10 +325,10 @@ function formatAmount(amount, currency = "USD") {
 }
 
 function statusClass(status) {
-  if (status === "Approved") return "bg-emerald-50 text-emerald-700 ring-emerald-600/15";
-  if (status === "Pending") return "bg-amber-50 text-amber-700 ring-amber-600/15";
-  if (status === "Rejected") return "bg-rose-50 text-rose-700 ring-rose-600/15";
-  if (status === "Reimbursed") return "bg-sky-50 text-sky-700 ring-sky-600/15";
+  if (status === "Approved") return "bg-success-50 text-success-700 ring-success-600/15";
+  if (status === "Pending") return "bg-warning-50 text-warning-700 ring-warning-600/15";
+  if (status === "Rejected") return "bg-error-50 text-error-700 ring-error-600/15";
+  if (status === "Reimbursed") return "bg-primary-50 text-primary-700 ring-primary-600/15";
   return "bg-neutral-100 text-neutral-700 ring-neutral-500/15";
 }
 

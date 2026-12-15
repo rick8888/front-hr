@@ -1,62 +1,28 @@
 <template>
-  <div class="px-4 sm:px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
-    <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
-      <h1 class="text-2xl font-bold text-neutral-800">{{ t("admin.attendance.reports.monthly.title") }}</h1>
-      <nav class="text-sm text-neutral-500 flex items-center gap-1.5" aria-label="Breadcrumb">
-        <RouterLink to="/" class="inline-flex items-center gap-1 hover:text-secondary-600">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1v-9z" />
-          </svg>
-          {{ t("common.home") }}
-        </RouterLink>
-        <span>/</span><RouterLink to="/attendance" class="hover:text-secondary-600">{{ t("admin.attendance.breadcrumb") }}</RouterLink>
-        <span>/</span><span class="text-neutral-800 font-medium">{{ t("admin.attendance.reports.monthly.crumb") }}</span>
-      </nav>
-    </div>
+  <div class="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-5 sm:px-6">
+    <PageHero :title="t('admin.attendance.reports.monthly.title')" :breadcrumbs="[{ label: t('admin.attendance.breadcrumb'), to: '/attendance' }, { label: t('admin.attendance.reports.monthly.crumb') }]" />
 
-    <div v-if="error" class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ error }}</div>
+    <div v-if="error" class="mb-4 rounded-md border border-error-200 bg-error-50 px-3 py-2.5 text-sm text-error-700">{{ error }}</div>
 
-    <!-- KPI cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
-      <div
-        v-for="kpi in kpiCards"
-        :key="kpi.label"
-        class="flex items-start justify-between p-4 bg-white border border-neutral-200 rounded-xl shadow-sm"
-      >
-        <span :class="['w-9 h-9 rounded-md flex items-center justify-center', kpi.iconBg, kpi.iconText]">
-          <component :is="kpi.icon" />
-        </span>
-        <div class="text-right">
-          <p v-if="loading" class="flex h-8 items-center justify-end">
-            <span
-              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-secondary-500"
-              aria-hidden="true"
-            />
-          </p>
-          <p v-else class="text-2xl font-semibold text-neutral-900 leading-tight">{{ kpi.value }}</p>
-          <p class="text-xs text-neutral-500 mt-0.5">{{ kpi.label }}</p>
-        </div>
-      </div>
-    </div>
+    <SummaryBand :items="summaryItems" :loading="loading" />
 
-    <!-- Filters -->
-    <div class="rounded-xl border border-neutral-200 bg-white shadow-sm p-5 mb-5">
-      <h2 class="text-sm font-semibold text-neutral-900 mb-4">{{ t("common.filters") }}</h2>
+    <CollapsibleFilters class="mb-4">
+    <section class="panel px-4 py-3" :aria-label="t('common.filters')">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
         <label class="text-xs font-medium text-neutral-600">
           {{ t("admin.attendance.reports.month") }}
-          <input v-model="month" type="month" class="input-base text-sm w-full mt-1" />
+          <input v-model="month" type="month" class="input-base mt-1" />
         </label>
         <label class="text-xs font-medium text-neutral-600">
           {{ t("common.department") }}
-          <select v-model="departmentFilter" class="input-base text-sm w-full mt-1">
+          <select v-model="departmentFilter" class="input-base mt-1">
             <option value="">{{ t("admin.attendance.reports.selectDepartment") }}</option>
             <option v-for="dept in departments" :key="dept" :value="dept">{{ dept }}</option>
           </select>
         </label>
         <label class="text-xs font-medium text-neutral-600">
           {{ t("common.employee") }}
-          <select v-model="employeeFilter" class="input-base text-sm w-full mt-1">
+          <select v-model="employeeFilter" class="input-base mt-1">
             <option value="">{{ t("admin.attendance.reports.selectEmployee") }}</option>
             <option v-for="employee in employees" :key="employee.id" :value="employee.id">
               {{ employee.name || employee.full_name }}
@@ -64,72 +30,54 @@
           </select>
         </label>
         <div class="flex items-center gap-2">
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold text-white bg-secondary-500 hover:bg-secondary-600 shadow-sm disabled:opacity-50"
-            :disabled="loading"
-            @click="applyFilters"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h18l-7 8v6l-4 2v-8L3 4z" />
-            </svg>
+          <button type="button" class="btn-outline" :disabled="loading" @click="applyFilters">
+            <ListFilter class="h-4 w-4" aria-hidden="true" />
             {{ t("admin.attendance.reports.monthly.apply") }}
           </button>
-          <button
-            type="button"
-            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-neutral-700 bg-neutral-100 border border-neutral-200 hover:bg-neutral-200 disabled:opacity-50"
-            :disabled="loading"
-            @click="resetFilters"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
+          <button type="button" class="btn-ghost" :disabled="loading" @click="resetFilters">
+            <RotateCcw class="h-4 w-4" aria-hidden="true" />
             {{ t("common.reset") }}
           </button>
         </div>
       </div>
-    </div>
+    </section>
+    </CollapsibleFilters>
 
-    <!-- Table card -->
-    <div class="rounded-xl border border-neutral-200 bg-white shadow-sm overflow-hidden">
-      <div class="px-6 py-5 border-b border-neutral-100">
-        <h2 class="text-base font-semibold text-neutral-900">{{ t("admin.attendance.reports.monthly.tableTitle") }}</h2>
-      </div>
-
-      <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <label class="inline-flex items-center gap-2 text-sm text-neutral-600">
-          {{ t("common.show") }}
-          <select v-model.number="pageSize" class="rounded border border-neutral-300 bg-white px-2 py-1.5 text-sm">
-            <option v-for="size in [10, 25, 50, 100]" :key="size" :value="size">{{ size }}</option>
-          </select>
-          {{ t("common.entries") }}
-        </label>
-        <label class="inline-flex items-center gap-3 text-sm text-neutral-600">
-          {{ t("common.search") }}
-          <input v-model="search" type="search" class="w-40 sm:w-52 rounded border border-neutral-300 px-3 py-1.5" />
-        </label>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table v-responsive-table-cards class="w-full min-w-[1120px] text-sm">
+    <ListingTableShell
+      search-id="report-search"
+      :search-placeholder="t('common.search')"
+      add-button-label=""
+      :title="t('admin.attendance.reports.monthly.tableTitle')"
+      :total="filtered.length"
+      :range-from="filtered.length ? start + 1 : 0"
+      :range-to="end"
+      :current-page="page"
+      :page-count="totalPages"
+      :page-size="pageSize"
+      :search-query="search"
+      :page-size-options="[10, 25, 50, 100]"
+      @update:current-page="page = $event"
+      @update:page-size="pageSize = $event"
+      @update:search-query="search = $event"
+    >
           <thead>
-            <tr class="border-y border-neutral-200 text-left text-[11px] font-semibold uppercase tracking-wide text-neutral-600">
-              <th class="px-6 py-3">{{ t("common.employee") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.present") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.absent") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.late") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.half") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.workingHours") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.lateHours") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.earlyHours") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.overtimeHours") }}</th>
-              <th class="px-4 py-3">{{ t("admin.attendance.reports.monthly.col.pct") }}</th>
-              <th class="px-4 py-3">{{ t("common.actions") }}</th>
+            <tr>
+              <th>{{ t("common.employee") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.present") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.absent") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.late") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.half") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.workingHours") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.lateHours") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.earlyHours") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.overtimeHours") }}</th>
+              <th>{{ t("admin.attendance.reports.monthly.col.pct") }}</th>
+              <th>{{ t("common.actions") }}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-neutral-100">
+          <tbody>
             <tr v-if="loading">
-              <td colspan="11" class="px-6 py-10 text-center text-neutral-500">
+              <td colspan="11" class="!py-12 text-center text-neutral-500">
                 <span class="inline-flex items-center gap-2">
                   <span
                     class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-secondary-500"
@@ -140,11 +88,11 @@
               </td>
             </tr>
             <tr v-else-if="!paginated.length">
-              <td colspan="11" class="px-6 py-10 text-center text-neutral-500">{{ t("admin.attendance.reports.monthly.empty") }}</td>
+              <td colspan="11" class="!py-12 text-center text-neutral-500">{{ t("admin.attendance.reports.monthly.empty") }}</td>
             </tr>
             <template v-else>
-              <tr v-for="row in paginated" :key="row.employeeId" class="hover:bg-neutral-50">
-                <td class="px-6 py-3">
+              <tr v-for="row in paginated" :key="row.employeeId">
+                <td>
                   <div class="flex items-center gap-3 min-w-0">
                     <EmployeeAvatar
                       :name="row.name"
@@ -158,105 +106,59 @@
                     </div>
                   </div>
                 </td>
-                <td class="px-4 py-3">
+                <td>
                   <span class="inline-flex px-2 py-0.5 rounded text-xs font-medium bg-success-100 text-success-700">{{ row.presentDays }}</span>
                 </td>
-                <td class="px-4 py-3">
+                <td>
                   <span class="inline-flex px-2 py-0.5 rounded text-xs font-medium bg-error-100 text-error-700">{{ row.absentDays }}</span>
                 </td>
-                <td class="px-4 py-3 text-neutral-700">{{ row.lateDays }}</td>
-                <td class="px-4 py-3 text-neutral-700">{{ row.halfDays }}</td>
-                <td class="px-4 py-3 text-neutral-700">{{ formatDuration(row.workingMinutes) }}</td>
-                <td class="px-4 py-3 text-neutral-700">{{ formatDuration(row.lateMinutes) }}</td>
-                <td class="px-4 py-3 text-neutral-700">{{ formatDuration(row.earlyOutMinutes) }}</td>
-                <td class="px-4 py-3 text-neutral-700">{{ formatDuration(row.overtimeMinutes) }}</td>
-                <td class="px-4 py-3">
-                  <span
-                    class="inline-flex px-2 py-0.5 rounded text-xs font-medium"
-                    :class="row.attendancePct >= 75 ? 'bg-success-100 text-success-700' : 'bg-error-100 text-error-700'"
-                  >
+                <td class="text-neutral-700">{{ row.lateDays }}</td>
+                <td class="text-neutral-700">{{ row.halfDays }}</td>
+                <td class="text-neutral-700">{{ formatDuration(row.workingMinutes) }}</td>
+                <td class="text-neutral-700">{{ formatDuration(row.lateMinutes) }}</td>
+                <td class="text-neutral-700">{{ formatDuration(row.earlyOutMinutes) }}</td>
+                <td class="text-neutral-700">{{ formatDuration(row.overtimeMinutes) }}</td>
+                <td>
+                  <span class="badge" :class="row.attendancePct >= 75 ? 'badge-success' : 'badge-error'">
                     {{ row.attendancePct }}%
                   </span>
                 </td>
-                <td class="px-4 py-3" @click.stop>
-                  <div class="relative inline-block text-left">
-                    <button
-                      type="button"
-                      class="p-1.5 rounded-md text-neutral-500 hover:bg-neutral-100"
-                      :aria-label="t('common.actions')"
-                      @click="openMenuId = openMenuId === row.employeeId ? null : row.employeeId"
-                    >
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z" />
-                      </svg>
-                    </button>
-                    <div
-                      v-if="openMenuId === row.employeeId"
-                      class="absolute right-0 z-20 mt-1 w-44 rounded-lg border border-neutral-200 bg-white py-1 shadow-lg"
-                    >
-                      <RouterLink
-                        to="/attendance/reports/daily"
-                        class="block w-full px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 text-left"
-                      >
-                        {{ t("admin.attendance.reports.monthly.viewDaily") }}
-                      </RouterLink>
-                      <RouterLink
-                        to="/attendance"
-                        class="block w-full px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 text-left"
-                      >
-                        {{ t("admin.attendance.reports.monthly.viewRecords") }}
-                      </RouterLink>
-                    </div>
-                  </div>
+                <td class="text-right">
+                  <TableRowMenu
+                    :open="openMenuId === row.employeeId"
+                    :aria-label="t('common.actions')"
+                    width-class="w-48"
+                    @toggle="openMenuId = openMenuId === row.employeeId ? null : row.employeeId"
+                    @close="openMenuId = null"
+                  >
+                    <RouterLink to="/attendance/reports/daily" role="menuitem" class="menu-item">
+                      {{ t("admin.attendance.reports.monthly.viewDaily") }}
+                    </RouterLink>
+                    <RouterLink to="/attendance" role="menuitem" class="menu-item">
+                      {{ t("admin.attendance.reports.monthly.viewRecords") }}
+                    </RouterLink>
+                  </TableRowMenu>
                 </td>
               </tr>
             </template>
           </tbody>
-        </table>
-      </div>
-
-      <div class="px-6 py-4 border-t border-neutral-100 flex items-center justify-between text-sm">
-        <span class="text-neutral-500">
-          {{ t("common.showingEntries", { from: filtered.length ? start + 1 : 0, to: end, total: filtered.length }) }}
-        </span>
-        <div class="flex items-center gap-1">
-          <button
-            class="px-3 py-1.5 rounded border border-neutral-200 text-neutral-500 hover:bg-neutral-50 disabled:opacity-40"
-            :disabled="page <= 1"
-            @click="page--"
-          >
-            {{ t("common.previous") }}
-          </button>
-          <button
-            v-for="p in totalPages"
-            :key="p"
-            type="button"
-            class="min-w-[32px] h-8 px-2 rounded text-sm font-medium"
-            :class="p === page ? 'bg-secondary-500 text-white' : 'border border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'"
-            @click="page = p"
-          >
-            {{ p }}
-          </button>
-          <button
-            class="px-3 py-1.5 rounded border border-neutral-200 text-neutral-500 hover:bg-neutral-50 disabled:opacity-40"
-            :disabled="page >= totalPages"
-            @click="page++"
-          >
-            {{ t("common.next") }}
-          </button>
-        </div>
-      </div>
-    </div>
+    </ListingTableShell>
   </div>
 </template>
 
 <script setup>
+import CollapsibleFilters from "../../../components/common/CollapsibleFilters.vue";
 import { computed, h, onMounted, onUnmounted, ref } from "vue";
 import {
   formatDuration,
   useMonthlyAttendanceSummary,
 } from "../composables/useMonthlyAttendanceSummary.js";
 import { useI18n } from "../../../i18n/index.js";
+import { ListFilter, RotateCcw } from "lucide-vue-next";
+import PageHero from "../../../components/common/PageHero.vue";
+import TableRowMenu from "../../../components/common/TableRowMenu.vue";
+import SummaryBand from "../../../components/common/SummaryBand.vue";
+import ListingTableShell from "../../../components/leave-management/ListingTableShell.vue";
 import EmployeeAvatar from "../../../components/common/EmployeeAvatar.vue";
 
 const { t, locale } = useI18n();
@@ -336,4 +238,6 @@ onMounted(() => {
 onUnmounted(() => {
   document.removeEventListener("click", closeMenus);
 });
+
+const summaryItems = computed(() => kpiCards.value.map((kpi) => ({ key: kpi.label, label: kpi.label, value: kpi.value })));
 </script>

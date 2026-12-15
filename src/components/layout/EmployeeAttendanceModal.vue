@@ -64,14 +64,14 @@
 
             <div
               v-if="error"
-              class="mx-6 mt-4 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700"
+              class="mx-6 mt-4 rounded-lg border border-error-200 bg-error-50 px-3 py-2 text-xs text-error-700"
             >
               {{ error }}
             </div>
             <div
               v-if="notice || pendingSync"
               role="status"
-              class="mx-6 mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"
+              class="mx-6 mt-4 rounded-lg border border-warning-200 bg-warning-50 px-3 py-2 text-xs text-warning-800"
             >
               {{ notice || t("ss.attendance.offline.pending") }}
             </div>
@@ -84,7 +84,7 @@
                 class="mt-6 flex min-h-[120px] items-center justify-center gap-2 text-sm text-neutral-500"
               >
                 <span
-                  class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-emerald-500"
+                  class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-success-500"
                   aria-hidden="true"
                 />
                 {{ t("common.loading") }}
@@ -93,7 +93,7 @@
               <ul v-else class="mt-3 space-y-3">
                 <li class="flex items-start gap-3">
                   <span
-                    class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-emerald-50 text-emerald-600"
+                    class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-success-50 text-success-600"
                     aria-hidden="true"
                   >
                     <svg
@@ -119,7 +119,7 @@
                 </li>
                 <li class="flex items-start gap-3">
                   <span
-                    class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-rose-50 text-rose-600"
+                    class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-error-50 text-error-600"
                     aria-hidden="true"
                   >
                     <svg
@@ -179,7 +179,7 @@
                 </li>
                 <li class="flex items-start gap-3">
                   <span
-                    class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-amber-50 text-amber-600"
+                    class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-md bg-warning-50 text-warning-600"
                     aria-hidden="true"
                   >
                     <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -202,7 +202,7 @@
               <button
                 v-if="phase === 'out'"
                 type="button"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700 disabled:opacity-60"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-success-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-success-700 disabled:opacity-60"
                 :disabled="acting || loading"
                 @click="$emit('check-in')"
               >
@@ -217,7 +217,7 @@
               <button
                 v-if="phase === 'in' || phase === 'break'"
                 type="button"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-rose-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-rose-600 disabled:opacity-60"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-error-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-error-600 disabled:opacity-60"
                 :disabled="acting || loading"
                 @click="$emit('check-out')"
               >
@@ -247,7 +247,7 @@
               <button
                 v-if="phase === 'in'"
                 type="button"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-sky-400 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-sky-500 disabled:opacity-60"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-400 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-primary-500 disabled:opacity-60"
                 :disabled="acting || loading"
                 @click="$emit('start-break')"
               >
@@ -270,7 +270,7 @@
               <button
                 v-if="phase === 'break'"
                 type="button"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-amber-600 disabled:opacity-60"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-warning-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-warning-600 disabled:opacity-60"
                 :disabled="acting || loading"
                 @click="$emit('end-break')"
               >
@@ -386,17 +386,17 @@ const todayLabel = computed(() => {
 });
 
 const headerClass = computed(() => {
-  if (props.phase === "in") return "bg-emerald-50";
-  if (props.phase === "break") return "bg-amber-50";
-  if (props.phase === "done") return "bg-sky-50";
-  return "bg-amber-50";
+  if (props.phase === "in") return "bg-success-50";
+  if (props.phase === "break") return "bg-warning-50";
+  if (props.phase === "done") return "bg-primary-50";
+  return "bg-warning-50";
 });
 
 const iconWrapClass = computed(() => {
-  if (props.phase === "in") return "bg-emerald-100 text-emerald-600";
-  if (props.phase === "break") return "bg-amber-100 text-amber-600";
-  if (props.phase === "done") return "bg-sky-100 text-sky-600";
-  return "bg-amber-100 text-amber-600";
+  if (props.phase === "in") return "bg-success-100 text-success-600";
+  if (props.phase === "break") return "bg-warning-100 text-warning-600";
+  if (props.phase === "done") return "bg-primary-100 text-primary-600";
+  return "bg-warning-100 text-warning-600";
 });
 
 const headerIconPath = computed(() => {

@@ -4,13 +4,16 @@
       v-if="modelValue"
       :class="[
         'fixed inset-0 z-50 flex items-center justify-center overflow-y-auto p-4 sm:p-6',
-        backdropClass || 'bg-black bg-opacity-50',
+        backdropClass || 'bg-black/50',
       ]"
       @click.self="close"
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        :aria-labelledby="titleId"
         :class="[
-          'my-auto flex max-h-[calc(100vh-2rem)] w-full min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-xl',
+          'my-auto flex max-h-[calc(100vh-2rem)] w-full min-w-0 flex-col overflow-hidden rounded-lg border border-neutral-200 bg-surface shadow-xl',
           sizeClass,
           panelClass,
         ]"
@@ -18,28 +21,28 @@
         <!-- Header -->
         <div
           :class="[
-            'flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-4 py-4 sm:px-6',
+            'flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-5 py-3.5',
             headerClass,
           ]"
         >
-          <h2 :class="['text-lg font-bold text-neutral-900', titleClass]">{{ title }}</h2>
+          <h2 :id="titleId" :class="['text-base font-semibold text-neutral-900', titleClass]">{{ title }}</h2>
           <button
             type="button"
             @click="close"
             :class="[
-              'text-neutral-500 hover:text-neutral-700 text-2xl leading-none',
+              'btn-icon',
               closeButtonClass,
             ]"
-            :aria-label="closeLabel"
+            :aria-label="closeLabel || t('common.close')"
           >
-            ×
+            <X class="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <!-- Body -->
         <div
           :class="[
-            'min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-6',
+            'min-h-0 flex-1 overflow-y-auto px-5 py-4',
             bodyClass,
           ]"
         >
@@ -50,10 +53,10 @@
         <slot name="footer">
           <div
             v-if="!hideFooter"
-            class="flex shrink-0 flex-wrap justify-end gap-3 border-t border-neutral-200 px-4 py-4 sm:px-6"
+            class="flex shrink-0 flex-wrap justify-end gap-2 border-t border-neutral-200 bg-neutral-50 px-5 py-3 max-sm:[&>*]:flex-1"
           >
-            <button @click="close" class="btn-outline">Cancel</button>
-            <button @click="confirm" class="btn-primary">Confirm</button>
+            <button type="button" class="btn-outline" @click="close">{{ t("common.cancel") }}</button>
+            <button type="button" class="btn-primary" @click="confirm">{{ t("common.confirm") }}</button>
           </div>
         </slot>
       </div>
@@ -62,7 +65,12 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, useId } from "vue";
+import { X } from "lucide-vue-next";
+import { useI18n } from "../../i18n/index.js";
+
+const { t } = useI18n();
+const titleId = useId();
 
 const props = defineProps({
   modelValue: Boolean,
@@ -74,7 +82,7 @@ const props = defineProps({
   headerClass: { type: String, default: "" },
   titleClass: { type: String, default: "" },
   closeButtonClass: { type: String, default: "" },
-  closeLabel: { type: String, default: "Close dialog" },
+  closeLabel: { type: String, default: "" },
   bodyClass: { type: String, default: "" },
   /** Masque le footer par défaut (utile quand on utilise son propre footer
    * custom ou quand la modale n'a pas d'action). */

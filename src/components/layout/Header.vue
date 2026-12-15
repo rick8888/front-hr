@@ -1,58 +1,55 @@
 <template>
   <header
-    class="flex h-16 min-w-0 items-center justify-between gap-2 border-b border-neutral-200 bg-white px-4 sm:px-6 lg:px-8"
+    class="flex h-[calc(3.5rem+env(safe-area-inset-top))] min-w-0 items-center justify-between gap-3 border-b border-neutral-200 bg-surface px-4 pt-[env(safe-area-inset-top)] sm:px-6"
   >
-    <!-- Left - Menu + Greeting -->
+    <!-- Gauche : menu mobile + fil d'Ariane -->
     <div class="flex min-w-0 items-center gap-2">
       <button
+        v-if="showTabBar && isDetailPage"
         type="button"
-        class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100 lg:hidden"
+        class="btn-icon -ml-2 h-9 w-9 lg:hidden"
+        :aria-label="t('common.back')"
+        @click="goBack"
+      >
+        <ChevronLeft class="h-6 w-6" aria-hidden="true" />
+      </button>
+      <button
+        v-if="!showTabBar"
+        type="button"
+        class="btn-icon h-9 w-9 lg:hidden"
         :aria-label="sidebarOpen ? t('header.close') : t('header.menu')"
         :aria-expanded="sidebarOpen"
         @click="toggleSidebar"
       >
-        <svg v-if="!sidebarOpen" class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <svg v-else class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
+        <X v-if="sidebarOpen" class="h-5 w-5" aria-hidden="true" />
+        <Menu v-else class="h-5 w-5" aria-hidden="true" />
       </button>
-      <div class="min-w-0">
-        <h1 class="truncate text-base font-semibold text-neutral-900 sm:text-lg">
-          {{ t("header.hello", { name: firstName }) }}
-          <span class="hidden font-normal text-neutral-600 sm:inline"> 👋 {{ greeting }}</span>
-        </h1>
-      </div>
+      <nav v-if="pageTitle" class="flex min-w-0 items-center gap-1.5 text-sm" :aria-label="t('common.breadcrumb')">
+        <template v-if="moduleLabel">
+          <span class="hidden truncate text-neutral-500 sm:inline">{{ moduleLabel }}</span>
+          <ChevronRight class="hidden h-3.5 w-3.5 shrink-0 text-neutral-400 sm:inline" aria-hidden="true" />
+        </template>
+        <span class="truncate font-medium text-neutral-900 max-sm:text-base max-sm:font-semibold" aria-current="page">{{ pageTitle }}</span>
+      </nav>
+      <p v-else class="truncate text-sm font-medium text-neutral-900">
+        {{ t("header.hello", { name: firstName }) }}
+      </p>
     </div>
 
-    <!-- Center - Search -->
-    <div class="hidden min-w-0 flex-1 justify-center px-4 lg:flex lg:px-8">
-      <div class="relative w-full max-w-md">
+    <!-- Centre : recherche -->
+    <div class="hidden min-w-0 flex-1 justify-center px-4 lg:flex">
+      <div class="relative w-full max-w-sm">
+        <Search class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400" aria-hidden="true" />
         <input
-          type="text"
+          type="search"
           :placeholder="t('header.searchPlaceholder')"
-          class="w-full pl-10 pr-4 py-2 rounded-lg border border-neutral-300 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500 text-sm"
+          class="input-base h-8 bg-neutral-50 pl-8"
         />
-        <svg
-          class="absolute left-3 top-2.5 w-4 h-4 text-neutral-400"
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-        >
-          <path
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-            d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-          ></path>
-        </svg>
       </div>
     </div>
 
-    <!-- Right - Notifications & Profile -->
-    <div class="flex shrink-0 items-center gap-2 sm:gap-4">
-      <!-- Notifications -->
+    <!-- Droite : notifications + profil -->
+    <div class="flex shrink-0 items-center gap-1 sm:gap-2">
       <CircularNotification
         :notifications="notifications"
         @mark-read="handleMarkAsRead"
@@ -60,137 +57,67 @@
         @view-all="handleViewAll"
       />
 
-      <!-- Profile Dropdown -->
-      <div class="relative" ref="profileDropdownRef">
+      <div ref="profileDropdownRef" class="relative">
         <button
+          type="button"
+          class="flex items-center gap-2 rounded-md px-1.5 py-1 transition-colors hover:bg-neutral-100"
+          :aria-expanded="isProfileDropdownOpen"
+          aria-haspopup="menu"
           @click="toggleProfileDropdown"
-          class="flex items-center gap-3 cursor-pointer hover:bg-neutral-50 px-1 py-1 rounded-lg transition-colors sm:px-2"
         >
           <EmployeeAvatar
             :name="authStore.user?.name || 'User'"
             :avatar-url="authStore.user?.avatar_url || authStore.user?.avatarUrl"
-            size-class="h-10 w-10 text-sm font-semibold"
+            size-class="h-7 w-7 text-xs font-semibold"
             fallback-class="text-white"
             :style="{ backgroundColor: getUserInitialsColor() }"
           />
-          <div class="hidden md:block">
-            <p class="text-sm font-medium text-neutral-900">{{ authStore.user?.name || 'User' }}</p>
-            <p class="text-xs text-neutral-500">{{ authStore.user?.company || authStore.user?.designation || authStore.user?.role || 'User' }}</p>
+          <div class="hidden text-left md:block">
+            <p class="text-[13px] font-medium leading-4 text-neutral-900">{{ authStore.user?.name || 'User' }}</p>
+            <p class="text-2xs text-neutral-500">
+              {{ authStore.user?.company || authStore.user?.designation || authStore.user?.role || 'User' }}
+            </p>
           </div>
-          <svg
-            :class="[
-              'hidden w-4 h-4 text-neutral-400 transition-transform duration-200 sm:block',
-              isProfileDropdownOpen ? 'rotate-180' : '',
-            ]"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M19 9l-7 7-7-7"
-            ></path>
-          </svg>
-      </button>
+          <ChevronDown class="hidden h-3.5 w-3.5 text-neutral-400 sm:block" aria-hidden="true" />
+        </button>
 
-        <!-- Dropdown Menu -->
-        <Transition
-          enter-active-class="transition duration-100 ease-out"
-          enter-from-class="transform scale-95 opacity-0"
-          enter-to-class="transform scale-100 opacity-100"
-          leave-active-class="transition duration-75 ease-in"
-          leave-from-class="transform scale-100 opacity-100"
-          leave-to-class="transform scale-95 opacity-0"
+        <div
+          v-if="isProfileDropdownOpen"
+          class="absolute right-0 z-50 mt-1 w-56 rounded-md border border-neutral-200 bg-surface py-1 shadow-md"
+          role="menu"
         >
-          <div
-            v-if="isProfileDropdownOpen"
-            class="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-neutral-200 py-2 z-50"
-          >
-            <!-- User Info -->
-            <div class="px-4 py-3 border-b border-neutral-200">
-              <p class="text-sm font-medium text-neutral-900">{{ authStore.user?.name || 'User' }}</p>
-              <p class="text-xs text-neutral-500 mt-0.5">{{ authStore.user?.email || '' }}</p>
-            </div>
-
-            <!-- Menu Items -->
-            <div class="py-1">
-              <button
-                @click="goToProfile"
-                class="flex items-center gap-3 w-full px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors text-left"
-              >
-                <svg
-                  class="w-4 h-4 text-neutral-500"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                  />
-                </svg>
-                {{ t("header.profile") }}
-              </button>
-              <router-link
-                v-if="authStore.isAdmin"
-                to="/settings"
-                @click="closeDropdown"
-                class="flex items-center gap-3 px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50 transition-colors"
-              >
-                <svg
-                  class="w-4 h-4 text-neutral-500"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"
-                  />
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                  />
-                </svg>
-                {{ t("header.settings") }}
-              </router-link>
-            </div>
-
-            <!-- Divider -->
-            <div class="border-t border-neutral-200 my-1"></div>
-
-      <!-- Logout -->
-            <div class="py-1">
-      <button
-                @click="handleLogout"
-                class="flex items-center gap-3 w-full px-4 py-2 text-sm text-error-600 hover:bg-error-50 transition-colors"
-              >
-                <svg
-                  class="w-4 h-4"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    stroke-width="2"
-                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
-                  />
-                </svg>
-                {{ t("header.logout") }}
-      </button>
-            </div>
+          <div class="border-b border-neutral-200 px-3 py-2.5">
+            <p class="truncate text-sm font-medium text-neutral-900">{{ authStore.user?.name || 'User' }}</p>
+            <p class="truncate text-xs text-neutral-500">{{ authStore.user?.email || '' }}</p>
           </div>
-        </Transition>
+          <div class="py-1">
+            <button type="button" role="menuitem" class="menu-item" @click="goToProfile">
+              <User class="h-4 w-4 text-neutral-500" aria-hidden="true" />
+              {{ t("header.profile") }}
+            </button>
+            <router-link
+              v-if="authStore.isAdmin"
+              to="/settings"
+              role="menuitem"
+              class="menu-item"
+              @click="closeDropdown"
+            >
+              <Settings class="h-4 w-4 text-neutral-500" aria-hidden="true" />
+              {{ t("header.settings") }}
+            </router-link>
+          </div>
+          <div class="border-t border-neutral-200 py-1">
+            <button
+              type="button"
+              role="menuitem"
+              class="menu-item text-error-600 hover:bg-error-50 hover:text-error-700"
+              @click="handleLogout"
+            >
+              <LogOut class="h-4 w-4" aria-hidden="true" />
+              {{ t("header.logout") }}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -198,8 +125,10 @@
 
 <script setup>
 import { computed, ref, onMounted, onUnmounted } from "vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
+import { ChevronDown, ChevronLeft, ChevronRight, LogOut, Menu, Search, Settings, User, X } from "lucide-vue-next";
 import { useAuthStore } from "../../stores/authStore";
+import { useMobileTabs } from "../../composables/useMobileTabs.js";
 import { useI18n } from "../../i18n/index.js";
 import { offlineState } from "../../services/offline/offlineState.js";
 import { useAppShell } from "../../composables/useAppShell.js";
@@ -207,6 +136,14 @@ import CircularNotification from "../common/CircularNotification.vue";
 import EmployeeAvatar from "../common/EmployeeAvatar.vue";
 
 const router = useRouter();
+const route = useRoute();
+const { showTabBar, isDetailPage, homePath } = useMobileTabs();
+
+/** Retour façon application : historique si possible, sinon accueil de l'onglet. */
+function goBack() {
+  if (window.history.state?.back) router.back();
+  else router.push(homePath.value);
+}
 const authStore = useAuthStore();
 const { t } = useI18n();
 const { sidebarOpen, toggleSidebar } = useAppShell();
@@ -329,21 +266,39 @@ const getUserInitials = () => {
 // Get color for user initials based on name
 const getUserInitialsColor = () => {
   // Use a simple hash to get consistent colors
-  if (!authStore.user?.name) return "#6699FF";
+  if (!authStore.user?.name) return "#475569";
   const name = authStore.user.name;
   const colors = [
-    "#6699FF", "#FF6699", "#66FF99", "#FF9966",
-    "#9966FF", "#FFCC66", "#66CCFF", "#FF6666"
+    "#2563EB", "#0F766E", "#475569", "#B45309",
+    "#1D4ED8", "#15803D", "#9F1239", "#334155"
   ];
   const hash = name.split("").reduce((acc, char) => acc + char.charCodeAt(0), 0);
   return colors[hash % colors.length];
 };
 
-const greeting = computed(() => {
-  const hour = new Date().getHours();
-  if (hour < 12) return t("header.greeting.morning");
-  if (hour < 18) return t("header.greeting.afternoon");
-  return t("header.greeting.evening");
+/** Titre de la page courante (meta.titleKey des routes). */
+const pageTitle = computed(() => (route.meta?.titleKey ? t(route.meta.titleKey) : ""));
+
+/** Module de rattachement, déduit du premier segment d'URL. */
+const MODULE_BY_SEGMENT = {
+  employees: "nav.employees",
+  "performance-reviews": "nav.employees",
+  organization: "nav.organization",
+  attendance: "nav.attendance",
+  holidays: "nav.attendance",
+  "leave-management": "nav.leave",
+  "leave-requests": "nav.leave",
+  payroll: "nav.payroll",
+  compliance: "nav.group.payroll",
+  "self-service": "nav.selfService",
+};
+
+const moduleLabel = computed(() => {
+  const segment = route.path.split("/")[1] || "";
+  const key = MODULE_BY_SEGMENT[segment];
+  if (!key) return "";
+  const label = t(key);
+  return label === pageTitle.value ? "" : label;
 });
 
 const firstName = computed(

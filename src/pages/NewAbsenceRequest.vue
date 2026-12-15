@@ -25,7 +25,7 @@
 
     <!-- Page Title -->
     <div class="mb-6">
-      <h1 class="text-3xl font-bold text-neutral-900">{{ t("admin.leave.newRequest.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.leave.newRequest.title") }}</h1>
       <p class="text-neutral-600 text-sm mt-1">
         {{ t("admin.leave.newRequest.subtitle") }}
       </p>
@@ -126,7 +126,7 @@
             <!-- Duration Summary -->
             <div
               v-if="durationDays > 0"
-              class="mt-6 bg-gradient-to-r from-primary-50 to-secondary-50 border border-primary-200 rounded-lg p-4"
+              class="mt-6 bg-primary-50 border border-primary-200 rounded-lg p-4"
             >
               <div class="grid grid-cols-3 gap-4">
                 <div>

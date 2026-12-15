@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <!-- Page Header -->
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900 mb-2">Rémunération</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Rémunération</h1>
       <p class="text-sm text-neutral-600">
         Consultez les détails de votre rémunération et de vos éléments de paie
       </p>
@@ -46,7 +46,7 @@
           </div>
           <div class="bg-neutral-50 rounded-lg p-6 border border-neutral-200">
             <h3 class="text-sm font-medium text-neutral-600 mb-2">Total des déductions</h3>
-            <p class="text-2xl font-bold text-red-600">-€{{ formatNumber(salaryData.totalDeductions) }}</p>
+            <p class="text-2xl font-bold text-error-600">-€{{ formatNumber(salaryData.totalDeductions) }}</p>
           </div>
         </div>
         <div class="mt-6 bg-neutral-50 rounded-lg p-6 border border-neutral-200">
@@ -90,7 +90,7 @@
               <p class="text-sm text-neutral-600">{{ deduction.description }}</p>
             </div>
             <div class="text-right">
-              <p class="font-semibold text-red-600">-€{{ formatNumber(deduction.amount) }}</p>
+              <p class="font-semibold text-error-600">-€{{ formatNumber(deduction.amount) }}</p>
               <p class="text-xs text-neutral-500">{{ deduction.period }}</p>
             </div>
           </div>

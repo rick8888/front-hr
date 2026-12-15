@@ -17,7 +17,7 @@
     </div>
     <div
       v-else-if="resourcesError"
-      class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+      class="rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
     >
       {{ resourcesError }}
       <button

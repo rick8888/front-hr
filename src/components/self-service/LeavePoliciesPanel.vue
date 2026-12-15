@@ -44,12 +44,12 @@
             </div>
             <div class="flex items-center justify-between">
               <dt class="text-neutral-600">{{ t("ss.leave.col.used") }}:</dt>
-              <dd class="font-semibold text-amber-600">{{ formatDays(policy.used, decimalsForUsed(policy.used)) }}</dd>
+              <dd class="font-semibold text-warning-600">{{ formatDays(policy.used, decimalsForUsed(policy.used)) }}</dd>
             </div>
           </dl>
           <div class="mt-3 flex items-center justify-between border-t border-neutral-100 pt-3">
             <span class="text-sm font-medium text-neutral-700">{{ t("ss.leave.col.available") }}:</span>
-            <span class="text-sm font-semibold text-emerald-600">
+            <span class="text-sm font-semibold text-success-600">
               {{ formatDays(getPolicyAvailable(policy), decimalsForUsed(policy.used)) }}
             </span>
           </div>

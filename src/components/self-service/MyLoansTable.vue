@@ -85,7 +85,7 @@
               v-if="row.status === 'Pending'"
               type="button"
               role="menuitem"
-              class="flex w-full items-center gap-2 px-3 py-2 text-sm text-rose-600 hover:bg-rose-50"
+              class="flex w-full items-center gap-2 px-3 py-2 text-sm text-error-600 hover:bg-error-50"
               @click="onCancel(row)"
             >
               <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

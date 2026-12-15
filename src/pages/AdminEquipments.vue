@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto">
     <div class="flex items-start justify-between mb-8 gap-4 flex-wrap">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900 mb-2">Gestion des matériels</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Gestion des matériels</h1>
         <p class="text-sm text-neutral-600">
           Gérez le catalogue d'équipements disponibles pour les employés
         </p>
@@ -21,7 +21,7 @@
 
     <div
       v-if="error"
-      class="mb-6 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-6 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -117,7 +117,7 @@
                 :class="[
                   'inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium',
                   item.isActive
-                    ? 'bg-green-100 text-green-800'
+                    ? 'bg-success-100 text-success-800'
                     : 'bg-neutral-100 text-neutral-700',
                 ]"
               >

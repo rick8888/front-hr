@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-6">
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900">{{ t("statutory.annual.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.annual.title") }}</h1>
       <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.annual.subtitle") }}</p>
     </div>
 
@@ -20,7 +20,7 @@
     <p v-if="busy" class="text-sm text-neutral-500">{{ t("statutory.common.loading") }}</p>
 
     <template v-if="book && !busy">
-      <div v-if="book.warnings.length" class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div v-if="book.warnings.length" class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800">
         <ul class="list-disc pl-5">
           <li v-for="w in book.warnings" :key="w">{{ w }}</li>
         </ul>

@@ -2,7 +2,7 @@
   <div class="flex min-h-[60vh] items-center justify-center px-4 py-10 sm:px-8 sm:py-16">
     <div class="max-w-lg text-center">
       <div
-        class="mb-6 text-8xl font-bold text-transparent bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text"
+        class="mb-6 text-8xl font-bold text-transparent bg-error-500 bg-clip-text"
       >
         403
       </div>

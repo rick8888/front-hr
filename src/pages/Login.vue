@@ -83,7 +83,7 @@
         <!-- Error Message -->
         <div
           v-if="errorMessage"
-          class="p-3 bg-red-50 border border-red-200 rounded-lg text-sm text-red-700"
+          class="p-3 bg-error-50 border border-error-200 rounded-lg text-sm text-error-700"
         >
           {{ errorMessage }}
         </div>

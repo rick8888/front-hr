@@ -3,18 +3,15 @@
     <button
       ref="triggerRef"
       type="button"
-      class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-800"
+      class="btn-icon"
+      :class="{ 'bg-neutral-100 text-neutral-800': open }"
       :aria-expanded="open"
       aria-haspopup="true"
       :aria-label="ariaLabel"
       @click="$emit('toggle')"
     >
       <slot name="icon">
-        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path
-            d="M12 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"
-          />
-        </svg>
+        <MoreHorizontal class="h-4 w-4" aria-hidden="true" />
       </slot>
     </button>
 
@@ -22,7 +19,7 @@
       <div v-if="open" class="fixed inset-0 z-[80]" @click="$emit('close')">
         <div
           ref="menuRef"
-          class="fixed rounded-lg border border-neutral-200 bg-white py-1 shadow-md"
+          class="fixed rounded-md border border-neutral-200 bg-surface py-1 shadow-md"
           :class="widthClass"
           :style="menuStyle"
           role="menu"
@@ -37,6 +34,7 @@
 
 <script setup>
 import { nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { MoreHorizontal } from "lucide-vue-next";
 
 const props = defineProps({
   open: { type: Boolean, default: false },

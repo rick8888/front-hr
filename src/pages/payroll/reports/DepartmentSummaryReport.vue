@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.reports.dept.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.reports.dept.title") }}</h1>
       </div>
       <div class="flex flex-col items-stretch sm:items-end gap-3">
         <nav
@@ -80,7 +80,7 @@
         :label="t('admin.payroll.reports.dept.kpi.employees')"
         :value="loading ? '…' : String(kpi.totalEmployees)"
         :sublabel="t('admin.payroll.reports.dept.kpi.employeesHint')"
-        icon-class="bg-sky-100 text-sky-600"
+        icon-class="bg-primary-100 text-primary-600"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -115,8 +115,8 @@
         :label="t('admin.payroll.reports.dept.kpi.avg')"
         :value="loading ? '…' : formatCurrencyGroups(kpi.averagePerEmployeeByCurrency)"
         :sublabel="t('admin.payroll.reports.dept.kpi.avgHint')"
-        value-class="text-amber-600"
-        icon-class="bg-amber-100 text-amber-700"
+        value-class="text-warning-600"
+        icon-class="bg-warning-100 text-warning-700"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -368,7 +368,7 @@
               <td class="px-3 py-3 font-medium text-success-600 tabular-nums">
                 {{ formatMoney(row.totalNet, row.currency) }}
               </td>
-              <td class="px-3 py-3 font-medium text-amber-600 tabular-nums">
+              <td class="px-3 py-3 font-medium text-warning-600 tabular-nums">
                 {{ formatMoney(row.averageSalary, row.currency) }}
               </td>
               <td class="pr-5 pl-3 py-3 text-right">

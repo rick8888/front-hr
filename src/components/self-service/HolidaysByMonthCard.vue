@@ -49,7 +49,7 @@
             </div>
             <svg
               v-if="isPast(h)"
-              class="mt-0.5 h-4 w-4 flex-shrink-0 text-emerald-500"
+              class="mt-0.5 h-4 w-4 flex-shrink-0 text-success-500"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -64,7 +64,7 @@
             </svg>
             <svg
               v-else
-              class="mt-0.5 h-4 w-4 flex-shrink-0 text-sky-500"
+              class="mt-0.5 h-4 w-4 flex-shrink-0 text-primary-500"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"

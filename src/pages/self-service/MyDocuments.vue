@@ -5,14 +5,14 @@
 
       <div
         v-if="error"
-        class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       >
         {{ error }}
       </div>
 
       <!-- Info banner -->
       <div
-        class="flex items-start gap-3 rounded-xl border border-sky-100 bg-sky-50/70 px-4 py-3 text-sm text-sky-700"
+        class="flex items-start gap-3 rounded-xl border border-primary-100 bg-primary-50/70 px-4 py-3 text-sm text-primary-700"
         role="note"
       >
         <svg class="mt-0.5 h-5 w-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

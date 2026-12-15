@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <!-- Page Header -->
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900 mb-2">Mes Documents</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Mes Documents</h1>
       <p class="text-sm text-neutral-600">
         Consultez et téléchargez vos documents RH
       </p>
@@ -151,7 +151,7 @@
                     </span>
                     <span
                       v-if="request.priority === 'high'"
-                      class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-red-100 text-red-700"
+                      class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-error-100 text-error-700"
                     >
                       Urgent
                     </span>
@@ -763,10 +763,10 @@ const getDocumentCount = (tabId) => {
 // Get document icon class based on type
 const getDocumentIconClass = (type) => {
   const classes = {
-    payslip: "bg-green-50",
-    "work-certificate": "bg-blue-50",
-    contract: "bg-purple-50",
-    other: "bg-orange-50",
+    payslip: "bg-success-50",
+    "work-certificate": "bg-primary-50",
+    contract: "bg-primary-50",
+    other: "bg-warning-50",
   };
   return classes[type] || "bg-neutral-50";
 };
@@ -774,10 +774,10 @@ const getDocumentIconClass = (type) => {
 // Get document icon color based on type
 const getDocumentIconColor = (type) => {
   const colors = {
-    payslip: "text-green-600",
-    "work-certificate": "text-blue-600",
-    contract: "text-purple-600",
-    other: "text-orange-600",
+    payslip: "text-success-600",
+    "work-certificate": "text-primary-600",
+    contract: "text-primary-600",
+    other: "text-warning-600",
   };
   return colors[type] || "text-neutral-600";
 };
@@ -835,10 +835,10 @@ const loadDocuments = async () => {
 // Request functions
 const getRequestStatusClass = (status) => {
   const classes = {
-    pending: "bg-yellow-100",
-    processing: "bg-blue-100",
-    approved: "bg-green-100",
-    rejected: "bg-red-100",
+    pending: "bg-warning-100",
+    processing: "bg-primary-100",
+    approved: "bg-success-100",
+    rejected: "bg-error-100",
     completed: "bg-neutral-100",
   };
   return classes[status] || classes.pending;
@@ -846,10 +846,10 @@ const getRequestStatusClass = (status) => {
 
 const getRequestStatusIconColor = (status) => {
   const colors = {
-    pending: "text-yellow-600",
-    processing: "text-blue-600",
-    approved: "text-green-600",
-    rejected: "text-red-600",
+    pending: "text-warning-600",
+    processing: "text-primary-600",
+    approved: "text-success-600",
+    rejected: "text-error-600",
     completed: "text-neutral-600",
   };
   return colors[status] || colors.pending;
@@ -857,10 +857,10 @@ const getRequestStatusIconColor = (status) => {
 
 const getRequestStatusBadgeClass = (status) => {
   const classes = {
-    pending: "bg-yellow-100 text-yellow-700",
-    processing: "bg-blue-100 text-blue-700",
-    approved: "bg-green-100 text-green-700",
-    rejected: "bg-red-100 text-red-700",
+    pending: "bg-warning-100 text-warning-700",
+    processing: "bg-primary-100 text-primary-700",
+    approved: "bg-success-100 text-success-700",
+    rejected: "bg-error-100 text-error-700",
     completed: "bg-neutral-100 text-neutral-700",
   };
   return classes[status] || classes.pending;

@@ -6,7 +6,7 @@
       <div class="px-4 py-4 sm:px-6 sm:py-6">
         <div
           v-if="error"
-          class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
         >
           {{ error }}
         </div>
@@ -470,7 +470,7 @@
     <div class="max-w-7xl mx-auto">
       <!-- Welcome Section -->
       <div class="mb-6">
-        <h1 class="text-3xl font-bold text-neutral-900 mb-2">
+        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">
           Bonjour, {{ authStore.user?.name?.split(' ')[0] || 'Employé' }}! 👋
         </h1>
         <p class="text-neutral-600">Voici un aperçu de votre espace personnel</p>
@@ -479,72 +479,72 @@
       <!-- Main Stats Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
         <!-- Attendance Card -->
-        <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl border border-green-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="bg-success-50 rounded-xl border border-success-200 p-6 shadow-sm hover:shadow-md transition-shadow">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-medium text-green-700">Présence ce mois</h3>
-            <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center shadow-sm">
+            <h3 class="text-sm font-medium text-success-700">Présence ce mois</h3>
+            <div class="w-12 h-12 bg-success-500 rounded-xl flex items-center justify-center shadow-sm">
               <span class="text-2xl">📋</span>
             </div>
           </div>
-          <p class="text-3xl font-bold text-green-700 mb-1">95%</p>
+          <p class="text-3xl font-bold text-success-700 mb-1">95%</p>
           <div class="flex items-center gap-2 mt-2">
-            <div class="flex-1 bg-green-200 rounded-full h-2">
-              <div class="bg-green-500 h-2 rounded-full" style="width: 95%"></div>
+            <div class="flex-1 bg-success-200 rounded-full h-2">
+              <div class="bg-success-500 h-2 rounded-full" style="width: 95%"></div>
             </div>
-            <span class="text-xs font-medium text-green-700">+2%</span>
+            <span class="text-xs font-medium text-success-700">+2%</span>
           </div>
-          <p class="text-xs text-green-600 mt-2">19 jours présents / 20</p>
+          <p class="text-xs text-success-600 mt-2">19 jours présents / 20</p>
         </div>
 
         <!-- Leave Balance Card -->
-        <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl border border-blue-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="bg-primary-50 rounded-xl border border-primary-200 p-6 shadow-sm hover:shadow-md transition-shadow">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-medium text-blue-700">Solde de congés</h3>
-            <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center shadow-sm">
+            <h3 class="text-sm font-medium text-primary-700">Solde de congés</h3>
+            <div class="w-12 h-12 bg-primary-500 rounded-xl flex items-center justify-center shadow-sm">
               <span class="text-2xl">🏖️</span>
             </div>
           </div>
-          <p class="text-3xl font-bold text-blue-700 mb-1">12 jours</p>
-          <p class="text-xs text-blue-600 mt-2">Restants sur 25 jours</p>
+          <p class="text-3xl font-bold text-primary-700 mb-1">12 jours</p>
+          <p class="text-xs text-primary-600 mt-2">Restants sur 25 jours</p>
           <router-link
             to="/leave-requests"
-            class="mt-3 inline-block text-xs font-medium text-blue-600 hover:text-blue-700"
+            class="mt-3 inline-block text-xs font-medium text-primary-600 hover:text-primary-700"
           >
             Voir mes demandes →
           </router-link>
         </div>
 
         <!-- Overtime Card -->
-        <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-xl border border-orange-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="bg-warning-50 rounded-xl border border-warning-200 p-6 shadow-sm hover:shadow-md transition-shadow">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-medium text-orange-700">Heures supplémentaires</h3>
-            <div class="w-12 h-12 bg-orange-500 rounded-xl flex items-center justify-center shadow-sm">
+            <h3 class="text-sm font-medium text-warning-700">Heures supplémentaires</h3>
+            <div class="w-12 h-12 bg-warning-500 rounded-xl flex items-center justify-center shadow-sm">
               <span class="text-2xl">⏰</span>
             </div>
           </div>
-          <p class="text-3xl font-bold text-orange-700 mb-1">8h</p>
-          <p class="text-xs text-orange-600 mt-2">Ce mois-ci</p>
+          <p class="text-3xl font-bold text-warning-700 mb-1">8h</p>
+          <p class="text-xs text-warning-600 mt-2">Ce mois-ci</p>
           <router-link
             to="/attendance"
-            class="mt-3 inline-block text-xs font-medium text-orange-600 hover:text-orange-700"
+            class="mt-3 inline-block text-xs font-medium text-warning-600 hover:text-warning-700"
           >
             Convertir ou payer →
           </router-link>
         </div>
 
         <!-- Salary Card -->
-        <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl border border-purple-200 p-6 shadow-sm hover:shadow-md transition-shadow">
+        <div class="bg-primary-50 rounded-xl border border-primary-200 p-6 shadow-sm hover:shadow-md transition-shadow">
           <div class="flex items-center justify-between mb-4">
-            <h3 class="text-sm font-medium text-purple-700">Salaire net</h3>
-            <div class="w-12 h-12 bg-purple-500 rounded-xl flex items-center justify-center shadow-sm">
+            <h3 class="text-sm font-medium text-primary-700">Salaire net</h3>
+            <div class="w-12 h-12 bg-primary-500 rounded-xl flex items-center justify-center shadow-sm">
               <span class="text-2xl">💰</span>
             </div>
           </div>
-          <p class="text-3xl font-bold text-purple-700 mb-1">3 450 €</p>
-          <p class="text-xs text-purple-600 mt-2">Dernière paie</p>
+          <p class="text-3xl font-bold text-primary-700 mb-1">3 450 €</p>
+          <p class="text-xs text-primary-600 mt-2">Dernière paie</p>
           <router-link
             to="/profile"
-            class="mt-3 inline-block text-xs font-medium text-purple-600 hover:text-purple-700"
+            class="mt-3 inline-block text-xs font-medium text-primary-600 hover:text-primary-700"
           >
             Voir détails →
           </router-link>
@@ -574,7 +574,7 @@
               >
                 <div class="w-full flex flex-col-reverse justify-end h-64 relative">
                   <div
-                    class="w-full bg-gradient-to-t from-green-500 to-green-400 rounded-t transition-all duration-300 group-hover:brightness-110"
+                    class="w-full bg-success-500 rounded-t transition-all duration-300 group-hover:brightness-110"
                     :style="{ height: day.present + '%', minHeight: day.present > 0 ? '4px' : '0' }"
                     :title="`${day.day}: ${day.present}% présent`"
                   ></div>
@@ -584,7 +584,7 @@
             </div>
             <div class="flex items-center justify-center gap-6 mt-6 pt-4 border-t border-neutral-200">
               <div class="flex items-center gap-2">
-                <div class="w-3 h-3 bg-green-500 rounded"></div>
+                <div class="w-3 h-3 bg-success-500 rounded"></div>
                 <span class="text-xs text-neutral-600">Présent</span>
               </div>
             </div>
@@ -607,16 +607,16 @@
                 <div
                   v-for="request in pendingRequests"
                   :key="request.id"
-                  class="flex items-center gap-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg"
+                  class="flex items-center gap-3 p-3 bg-warning-50 border border-warning-200 rounded-lg"
                 >
-                  <div class="w-10 h-10 bg-yellow-500 rounded-lg flex items-center justify-center">
+                  <div class="w-10 h-10 bg-warning-500 rounded-lg flex items-center justify-center">
                     <span class="text-lg">⏳</span>
                   </div>
                   <div class="flex-1">
                     <p class="text-sm font-medium text-neutral-900">{{ request.type }}</p>
                     <p class="text-xs text-neutral-600">{{ request.date }}</p>
                   </div>
-                  <span class="text-xs font-medium text-yellow-700 bg-yellow-100 px-2 py-1 rounded">
+                  <span class="text-xs font-medium text-warning-700 bg-warning-100 px-2 py-1 rounded">
                     En attente
                   </span>
                 </div>
@@ -637,9 +637,9 @@
                 <div
                   v-for="event in upcomingEvents"
                   :key="event.id"
-                  class="flex items-center gap-3 p-3 bg-blue-50 border border-blue-200 rounded-lg"
+                  class="flex items-center gap-3 p-3 bg-primary-50 border border-primary-200 rounded-lg"
                 >
-                  <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                  <div class="w-10 h-10 bg-primary-500 rounded-lg flex items-center justify-center">
                     <span class="text-lg">{{ event.icon }}</span>
                   </div>
                   <div class="flex-1">
@@ -663,7 +663,7 @@
                 to="/attendance"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center group-hover:bg-blue-500 transition-colors">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center group-hover:bg-primary-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">📋</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Présence</p>
@@ -673,7 +673,7 @@
                 to="/leave-requests/new"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center group-hover:bg-green-500 transition-colors">
+                <div class="w-12 h-12 bg-success-100 rounded-xl flex items-center justify-center group-hover:bg-success-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">🏖️</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Demander congé</p>
@@ -683,7 +683,7 @@
                 to="/training"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center group-hover:bg-purple-500 transition-colors">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center group-hover:bg-primary-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">🎓</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Formations</p>
@@ -693,7 +693,7 @@
                 to="/equipment"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center group-hover:bg-orange-500 transition-colors">
+                <div class="w-12 h-12 bg-warning-100 rounded-xl flex items-center justify-center group-hover:bg-warning-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">💻</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Équipements</p>
@@ -703,7 +703,7 @@
                 to="/documents"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center group-hover:bg-indigo-500 transition-colors">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center group-hover:bg-primary-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">📁</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Documents</p>
@@ -713,7 +713,7 @@
                 to="/profile"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center group-hover:bg-pink-500 transition-colors">
+                <div class="w-12 h-12 bg-error-100 rounded-xl flex items-center justify-center group-hover:bg-error-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">ℹ️</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Mon profil</p>
@@ -723,7 +723,7 @@
                 to="/attendance"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-teal-100 rounded-xl flex items-center justify-center group-hover:bg-teal-500 transition-colors">
+                <div class="w-12 h-12 bg-success-100 rounded-xl flex items-center justify-center group-hover:bg-success-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">⏰</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Heures sup</p>
@@ -733,7 +733,7 @@
                 to="/documents"
                 class="flex flex-col items-center gap-3 p-4 border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-primary-300 transition-all group"
               >
-                <div class="w-12 h-12 bg-cyan-100 rounded-xl flex items-center justify-center group-hover:bg-cyan-500 transition-colors">
+                <div class="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center group-hover:bg-primary-500 transition-colors">
                   <span class="text-2xl group-hover:scale-110 transition-transform">💼</span>
                 </div>
                 <p class="text-sm font-medium text-neutral-900 text-center">Bulletins</p>
@@ -933,14 +933,14 @@ const recentActivities = ref([
     title: "Pointage effectué",
     time: "Aujourd'hui à 9:00",
     icon: "✓",
-    bgColor: "bg-green-100",
+    bgColor: "bg-success-100",
   },
   {
     id: 2,
     title: "Demande de congé approuvée",
     time: "Il y a 2 jours",
     icon: "📄",
-    bgColor: "bg-blue-100",
+    bgColor: "bg-primary-100",
   },
 ]);
 </script>

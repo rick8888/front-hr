@@ -4,7 +4,7 @@
       <p class="text-xs font-semibold uppercase tracking-wide text-primary-700">
         {{ t("admin.employees.offboarding.eyebrow") }}
       </p>
-      <h1 class="mt-1 text-2xl font-bold text-neutral-900">
+      <h1 class="mt-1 text-xl font-semibold text-neutral-900 tracking-tight">
         {{ t("admin.employees.offboarding.title") }}
       </h1>
       <p class="mt-1 text-sm text-neutral-600">
@@ -14,14 +14,14 @@
 
     <div
       v-if="error"
-      class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-5 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       role="alert"
     >
       {{ error }}
     </div>
     <div
       v-if="notice"
-      class="mb-5 rounded-lg border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800"
+      class="mb-5 rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-800"
       role="status"
     >
       {{ notice }}
@@ -42,31 +42,31 @@
     <div v-else class="space-y-5">
       <section
         v-if="departuresWithoutChecklist.length"
-        class="rounded-xl border border-blue-200 bg-blue-50 p-5"
+        class="rounded-xl border border-primary-200 bg-primary-50 p-5"
       >
-        <h2 class="font-semibold text-blue-950">
+        <h2 class="font-semibold text-primary-900">
           {{ t("admin.employees.offboarding.legacyTitle") }}
         </h2>
-        <p class="mt-1 text-sm text-blue-900">
+        <p class="mt-1 text-sm text-primary-900">
           {{ t("admin.employees.offboarding.legacyDescription") }}
         </p>
-        <ul class="mt-3 divide-y divide-blue-200">
+        <ul class="mt-3 divide-y divide-primary-200">
           <li
             v-for="employee in departuresWithoutChecklist"
             :key="employee.id"
             class="flex flex-wrap items-center justify-between gap-3 py-3"
           >
             <div>
-              <p class="text-sm font-semibold text-blue-950">
+              <p class="text-sm font-semibold text-primary-900">
                 {{ employee.full_name || employee.name }}
               </p>
-              <p class="text-xs text-blue-800">
+              <p class="text-xs text-primary-800">
                 {{ employee.terminated_at || employee.metadata?.retirement?.date || employee.status }}
               </p>
             </div>
             <button
               type="button"
-              class="rounded-lg bg-blue-700 px-3 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50"
+              class="rounded-lg bg-primary-700 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-800 disabled:opacity-50"
               :disabled="busyEmployeeId === employee.id"
               @click="startChecklist(employee)"
             >
@@ -92,7 +92,7 @@
           <span
             :class="[
               'rounded-full px-3 py-1 text-xs font-semibold',
-              group.complete ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800',
+              group.complete ? 'bg-success-100 text-success-800' : 'bg-warning-100 text-warning-800',
             ]"
           >
             {{ group.complete ? t("admin.employees.offboarding.closed") : t("admin.employees.offboarding.inProgress") }}
@@ -120,7 +120,7 @@
                       :class="[
                         'inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs',
                         task.status === 'completed'
-                          ? 'bg-green-100 text-green-700'
+                          ? 'bg-success-100 text-success-700'
                           : 'bg-neutral-100 text-neutral-500',
                       ]"
                       aria-hidden="true"
@@ -162,7 +162,7 @@
                   </div>
                   <p
                     v-else-if="task.task_key === 'return_equipment' && task.status === 'completed'"
-                    class="ml-7 mt-2 text-xs text-green-700"
+                    class="ml-7 mt-2 text-xs text-success-700"
                   >
                     {{ t("admin.employees.offboarding.equipmentReturned") }}
                   </p>

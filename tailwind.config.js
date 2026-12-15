@@ -1,76 +1,44 @@
 /** @type {import('tailwindcss').Config} */
+
+/**
+ * Design system BRAVO RH.
+ * Chaque teinte pointe vers une variable CSS (src/assets/css/main.css) :
+ * les valeurs claires sont dans :root, les valeurs sombres dans .dark.
+ * Les classes utilitaires existantes (bg-neutral-50, text-primary-600…)
+ * suivent donc automatiquement le thème.
+ */
+const SHADES = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
+
+function scale(name, shades = SHADES) {
+  return Object.fromEntries(
+    shades.map((shade) => [shade, `rgb(var(--c-${name}-${shade}) / <alpha-value>)`])
+  );
+}
+
+const STATUS_SHADES = [50, 100, 200, 500, 600, 700, 800];
+
 export default {
+  darkMode: "class",
   content: ["./index.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
   theme: {
     extend: {
       colors: {
-        // Premium blue-violet brand palette
-        primary: {
-          50: "#f1f4ff",
-          100: "#e1e8ff",
-          200: "#c8d4ff",
-          300: "#a5b8ff",
-          400: "#7c94fa",
-          500: "#526fe9",
-          600: "#3d59d4",
-          700: "#3047b2",
-          800: "#293d8f",
-          900: "#243671",
+        navy: {
+          DEFAULT: "#17243A",
+          800: "#1E2D46",
+          900: "#111B2C",
         },
-        // Secondary colors
-        secondary: {
-          50: "#f5f2ff",
-          100: "#eee8ff",
-          200: "#ddd2ff",
-          300: "#c3aeff",
-          400: "#a186fb",
-          500: "#805eea",
-          600: "#6945d3",
-          700: "#5637b2",
-          800: "#462f8e",
-          900: "#39296f",
-        },
-        // Neutral colors
-        neutral: {
-          50: "#f6f8fc",
-          100: "#eef1f7",
-          200: "#e1e6f0",
-          300: "#cbd3e2",
-          400: "#99a5bc",
-          500: "#74819a",
-          600: "#586680",
-          700: "#3d4a65",
-          800: "#27344f",
-          900: "#17213c",
-        },
-        // Success
-        success: {
-          50: "#f0fdf4",
-          500: "#22c55e",
-          600: "#16a34a",
-          700: "#15803d",
-        },
-        // Warning
-        warning: {
-          50: "#fffbeb",
-          500: "#eab308",
-          600: "#ca8a04",
-          700: "#a16207",
-        },
-        // Error
-        error: {
-          50: "#fef2f2",
-          500: "#ef4444",
-          600: "#dc2626",
-          700: "#b91c1c",
-        },
-        // Info
-        info: {
-          50: "#f0f9ff",
-          500: "#0ea5e9",
-          600: "#0284c7",
-          700: "#0369a1",
-        },
+        surface: "rgb(var(--c-surface) / <alpha-value>)",
+        canvas: "rgb(var(--c-canvas) / <alpha-value>)",
+        primary: scale("primary"),
+        // Ancienne échelle violette : alignée sur la couleur primaire (plus de violet).
+        secondary: scale("primary"),
+        neutral: scale("neutral"),
+        success: scale("success", STATUS_SHADES),
+        warning: scale("warning", STATUS_SHADES),
+        error: scale("error", STATUS_SHADES),
+        danger: scale("error", STATUS_SHADES),
+        info: scale("primary"),
       },
       spacing: {
         xs: "0.5rem",
@@ -91,14 +59,18 @@ export default {
         "3xl": "0.375rem",
       },
       boxShadow: {
-        xs: "0 1px 2px rgba(24, 39, 75, 0.04)",
-        sm: "0 2px 8px rgba(24, 39, 75, 0.06)",
-        md: "0 8px 22px rgba(24, 39, 75, 0.08)",
-        lg: "0 14px 34px rgba(24, 39, 75, 0.1)",
-        xl: "0 22px 48px rgba(24, 39, 75, 0.14)",
+        xs: "0 1px 2px rgb(15 23 42 / 0.04)",
+        sm: "0 1px 2px rgb(15 23 42 / 0.05)",
+        md: "0 4px 12px rgb(15 23 42 / 0.08)",
+        lg: "0 8px 24px rgb(15 23 42 / 0.10)",
+        xl: "0 12px 32px rgb(15 23 42 / 0.12)",
+        "2xl": "0 16px 40px rgb(15 23 42 / 0.14)",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],
+      },
+      fontSize: {
+        "2xs": ["0.6875rem", { lineHeight: "1rem" }],
       },
     },
   },

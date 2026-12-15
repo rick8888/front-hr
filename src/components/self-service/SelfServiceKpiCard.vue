@@ -1,38 +1,23 @@
 <template>
-  <article
-    class="rounded-xl border border-neutral-200 bg-white p-5 shadow-xs transition-shadow hover:shadow-sm"
-  >
-    <div class="flex items-start justify-between gap-3">
-      <p class="text-sm text-neutral-500">{{ title }}</p>
-      <span
-        :class="['inline-flex h-7 w-7 items-center justify-center rounded-full', toneStyle.badge]"
-        aria-hidden="true"
-      >
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path
-            v-for="(d, i) in iconPaths"
-            :key="i"
-            :d="d"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="2"
-          />
-        </svg>
-      </span>
+  <article class="panel min-w-0 px-4 py-3">
+    <div class="flex items-center justify-between gap-2">
+      <p class="truncate text-xs font-medium text-neutral-500">{{ title }}</p>
+      <svg class="h-4 w-4 shrink-0" :class="toneStyle.icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          v-for="(d, i) in iconPaths"
+          :key="i"
+          :d="d"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+        />
+      </svg>
     </div>
-    <p class="mt-3 flex flex-wrap items-baseline gap-x-1 gap-y-1">
-      <span
-        v-if="loading"
-        class="inline-block h-6 w-6 animate-spin rounded-full border-2 border-neutral-200 border-t-secondary-600"
-        aria-hidden="true"
-      />
-      <template v-else>
-        <span :class="['text-2xl font-semibold', toneStyle.value]">{{ value }}</span>
-        <span v-if="suffix" class="text-base font-medium text-neutral-600">{{ suffix }}</span>
-        <span v-if="note" :class="['text-xs font-medium', toneStyle.note]">
-          ({{ note }})
-        </span>
-      </template>
+    <div v-if="loading" class="mt-1.5 h-6 w-16 animate-pulse rounded bg-neutral-100" aria-busy="true" />
+    <p v-else class="mt-0.5 flex flex-wrap items-baseline gap-x-1.5">
+      <span :class="['text-xl font-semibold tabular-nums', toneStyle.value]">{{ value }}</span>
+      <span v-if="suffix" class="text-xs text-neutral-500">{{ suffix }}</span>
+      <span v-if="note" :class="['text-xs font-medium', toneStyle.note]">({{ note }})</span>
     </p>
   </article>
 </template>
@@ -64,12 +49,12 @@ const props = defineProps({
 });
 
 const TONES = {
-  success: { badge: "bg-emerald-50 text-emerald-600", note: "text-emerald-600", value: "text-emerald-600" },
-  danger: { badge: "bg-rose-50 text-rose-600", note: "text-rose-600", value: "text-rose-600" },
-  warning: { badge: "bg-amber-50 text-amber-600", note: "text-amber-600", value: "text-amber-600" },
-  info: { badge: "bg-sky-50 text-sky-600", note: "text-sky-600", value: "text-sky-600" },
-  secondary: { badge: "bg-secondary-50 text-secondary-600", note: "text-secondary-600", value: "text-secondary-700" },
-  neutral: { badge: "bg-neutral-100 text-neutral-600", note: "text-neutral-500", value: "text-neutral-900" },
+  success: { icon: "text-success-600", note: "text-success-700", value: "text-success-700" },
+  danger: { icon: "text-error-600", note: "text-error-700", value: "text-error-700" },
+  warning: { icon: "text-warning-600", note: "text-warning-700", value: "text-warning-700" },
+  info: { icon: "text-primary-600", note: "text-primary-700", value: "text-primary-700" },
+  secondary: { icon: "text-primary-600", note: "text-primary-700", value: "text-primary-700" },
+  neutral: { icon: "text-neutral-400", note: "text-neutral-500", value: "text-neutral-900" },
 };
 
 const ICONS = {

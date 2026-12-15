@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto space-y-6 w-full">
     <header class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-      <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.settings.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.settings.title") }}</h1>
       <nav
         class="text-xs text-neutral-500 flex flex-wrap items-center justify-end gap-1"
         :aria-label="t('common.breadcrumb')"

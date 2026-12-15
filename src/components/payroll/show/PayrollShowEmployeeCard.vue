@@ -14,7 +14,7 @@
       </div>
       <span
         v-if="approvalBadge"
-        class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-100 text-green-800 shrink-0"
+        class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-success-100 text-success-800 shrink-0"
       >
         {{ approvalBadgeLabel }}
       </span>
@@ -134,7 +134,7 @@ const props = defineProps({
   detail: { type: Object, required: true },
   statusKey: { type: String, default: "pending" },
   statusLabel: { type: String, default: "Pending" },
-  statusBadgeClass: { type: String, default: "bg-amber-100 text-amber-800" },
+  statusBadgeClass: { type: String, default: "bg-warning-100 text-warning-800" },
 });
 
 const approvalBadge = computed(() => props.detail.approvalBadge || props.detail.approval?.status);

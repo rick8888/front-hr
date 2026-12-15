@@ -141,9 +141,9 @@ const sectionLoading = computed(() => {
 });
 
 const iconWrapperClass = computed(() => {
-  if (activeTab.value === "expenses") return "bg-amber-50 text-amber-600";
-  if (activeTab.value === "tasks") return "bg-emerald-50 text-emerald-600";
-  return "bg-rose-50 text-rose-600";
+  if (activeTab.value === "expenses") return "bg-warning-50 text-warning-600";
+  if (activeTab.value === "tasks") return "bg-success-50 text-success-600";
+  return "bg-error-50 text-error-600";
 });
 
 const iconComponent = computed(() => {
@@ -161,13 +161,13 @@ function tStatus(status) {
 function statusClass(status) {
   const key = String(status || "").toLowerCase().replace(/\s+/g, "_");
   if (key === "approved" || key === "reimbursed" || key === "completed") {
-    return "bg-emerald-50 text-emerald-700";
+    return "bg-success-50 text-success-700";
   }
   if (key === "pending" || key === "in_progress") {
-    return "bg-amber-50 text-amber-700";
+    return "bg-warning-50 text-warning-700";
   }
   if (key === "rejected" || key === "cancelled") {
-    return "bg-rose-50 text-rose-700";
+    return "bg-error-50 text-error-700";
   }
   return "bg-neutral-100 text-neutral-700";
 }

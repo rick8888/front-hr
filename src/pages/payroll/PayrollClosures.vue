@@ -1,7 +1,7 @@
 <template>
   <div class="mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-6">
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900">{{ t("statutory.closure.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.closure.title") }}</h1>
       <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.closure.subtitle") }}</p>
     </div>
 
@@ -54,7 +54,7 @@
           <span v-if="!Object.keys(status.counts).length"> 0</span>
           <span v-for="(n, st) in status.counts" :key="st" class="ml-2 rounded bg-neutral-100 px-2 py-0.5 text-xs">{{ st }} : {{ n }}</span>
         </p>
-        <ul v-if="status.blockers.length && !status.closed" class="mt-3 list-disc pl-5 text-sm text-amber-800">
+        <ul v-if="status.blockers.length && !status.closed" class="mt-3 list-disc pl-5 text-sm text-warning-800">
           <li v-for="b in status.blockers" :key="b">{{ b }}</li>
         </ul>
 
@@ -175,7 +175,7 @@
                 {{ money(Number(a.delta_taxable) + Number(a.delta_non_taxable)) }} {{ a.currency }}
                 <span v-if="a.reason" class="text-neutral-500"> · {{ a.reason }}</span>
               </p>
-              <p v-if="a.details?.target_payroll_to_regenerate" class="text-xs text-amber-700">
+              <p v-if="a.details?.target_payroll_to_regenerate" class="text-xs text-warning-700">
                 {{ t("statutory.retro.regenerate", { period: a.target_period }) }}
               </p>
             </div>

@@ -5,7 +5,7 @@
 
     <div
       v-if="error"
-      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -23,7 +23,7 @@
         <form class="space-y-5" @submit.prevent="onSubmit">
           <div>
             <label for="rd-type" class="mb-1.5 block text-sm font-medium text-neutral-800">
-              {{ t("ss.documentRequests.col.type") }}<span class="text-red-500" aria-hidden="true"> *</span>
+              {{ t("ss.documentRequests.col.type") }}<span class="text-error-500" aria-hidden="true"> *</span>
             </label>
             <select
               id="rd-type"
@@ -96,8 +96,8 @@
       </section>
 
       <!-- Important information card (right, 1/3) -->
-      <aside class="rounded-xl border border-sky-100 bg-sky-50/70 p-5 shadow-xs md:p-6">
-        <h3 class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-sky-700">
+      <aside class="rounded-xl border border-primary-100 bg-primary-50/70 p-5 shadow-xs md:p-6">
+        <h3 class="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
               stroke-linecap="round"
@@ -108,13 +108,13 @@
           </svg>
           {{ t("common.importantInfo") }}
         </h3>
-        <ul class="space-y-2.5 text-sm text-sky-700">
+        <ul class="space-y-2.5 text-sm text-primary-700">
           <li
             v-for="(tip, idx) in tips"
             :key="idx"
             class="flex items-start gap-2"
           >
-            <span class="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-sky-500" aria-hidden="true" />
+            <span class="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-primary-500" aria-hidden="true" />
             <span>{{ tip }}</span>
           </li>
         </ul>

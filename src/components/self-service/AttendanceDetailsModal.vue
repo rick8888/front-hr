@@ -15,17 +15,17 @@
       <div class="grid grid-cols-2 gap-4">
         <div>
           <p class="mb-1.5 text-xs font-medium text-neutral-500">{{ t("ss.attendance.col.checkIn") }}</p>
-          <span v-if="record.checkIn" class="inline-flex items-center rounded-md bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">
+          <span v-if="record.checkIn" class="inline-flex items-center rounded-md bg-success-50 px-2.5 py-1 text-xs font-semibold text-success-700">
             {{ record.checkIn }}
           </span>
           <span v-else class="text-sm text-neutral-400">--:--</span>
         </div>
         <div>
           <p class="mb-1.5 text-xs font-medium text-neutral-500">{{ t("ss.attendance.col.checkOut") }}</p>
-          <span v-if="record.checkOut" class="inline-flex items-center rounded-md bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">
+          <span v-if="record.checkOut" class="inline-flex items-center rounded-md bg-error-50 px-2.5 py-1 text-xs font-semibold text-error-700">
             {{ record.checkOut }}
           </span>
-          <span v-else class="inline-flex items-center rounded-md bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-400">--:--</span>
+          <span v-else class="inline-flex items-center rounded-md bg-error-50 px-2.5 py-1 text-xs font-semibold text-error-500">--:--</span>
         </div>
       </div>
 
@@ -100,18 +100,18 @@ const { t } = useI18n();
 
 const STATUS_CLASSES = {
   "Checked in": "bg-secondary-50 text-secondary-700",
-  "On Break": "bg-amber-50 text-amber-700",
-  Present: "bg-emerald-50 text-emerald-700",
-  Absent: "bg-rose-50 text-rose-700",
-  Late: "bg-amber-50 text-amber-700",
-  "Half Day": "bg-sky-50 text-sky-700",
+  "On Break": "bg-warning-50 text-warning-700",
+  Present: "bg-success-50 text-success-700",
+  Absent: "bg-error-50 text-error-700",
+  Late: "bg-warning-50 text-warning-700",
+  "Half Day": "bg-primary-50 text-primary-700",
 };
 
 const LOG_TYPE_CLASSES = {
-  "Check In": "bg-emerald-50 text-emerald-700",
-  "Check Out": "bg-rose-50 text-rose-700",
-  "Break Start": "bg-amber-50 text-amber-700",
-  "Break End": "bg-sky-50 text-sky-700",
+  "Check In": "bg-success-50 text-success-700",
+  "Check Out": "bg-error-50 text-error-700",
+  "Break Start": "bg-warning-50 text-warning-700",
+  "Break End": "bg-primary-50 text-primary-700",
 };
 
 function tAttendanceStatus(status) {

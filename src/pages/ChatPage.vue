@@ -2,13 +2,13 @@
   <main class="mx-auto flex h-[calc(100vh-7rem)] max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
     <header class="mb-4 flex items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl font-semibold text-neutral-900">{{ t("chat.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("chat.title") }}</h1>
         <p class="mt-1 text-sm text-neutral-500">{{ t("chat.subtitle") }}</p>
       </div>
       <div class="flex items-center gap-2 text-xs text-neutral-500" role="status">
         <span
           class="h-2 w-2 rounded-full"
-          :class="realtimeStatus === 'connected' ? 'bg-green-500' : 'bg-amber-400'"
+          :class="realtimeStatus === 'connected' ? 'bg-success-500' : 'bg-warning-500'"
         />
         {{ t(`chat.connection.${realtimeStatus}`) }}
       </div>
@@ -27,7 +27,7 @@
             {{ t("common.refresh") }}
           </button>
         </div>
-        <p v-if="channelError" class="px-4 py-3 text-sm text-red-600">{{ channelError }}</p>
+        <p v-if="channelError" class="px-4 py-3 text-sm text-error-600">{{ channelError }}</p>
         <p v-else-if="loadingChannels" class="px-4 py-3 text-sm text-neutral-500">{{ t("common.loading") }}</p>
         <p v-else-if="!channels.length" class="px-4 py-3 text-sm text-neutral-500">{{ t("chat.noChannels") }}</p>
         <ul v-else class="max-h-40 overflow-y-auto p-2 md:max-h-full">
@@ -64,7 +64,7 @@
         </div>
 
         <div ref="messageList" class="flex-1 space-y-3 overflow-y-auto px-4 py-5 sm:px-6">
-          <p v-if="messagesError" class="text-sm text-red-600">{{ messagesError }}</p>
+          <p v-if="messagesError" class="text-sm text-error-600">{{ messagesError }}</p>
           <p v-else-if="loadingMessages" class="text-center text-sm text-neutral-500">{{ t("common.loading") }}</p>
           <p v-else-if="selectedChannel && !messages.length" class="pt-8 text-center text-sm text-neutral-500">
             {{ t("chat.noMessages") }}
@@ -163,7 +163,7 @@
             </button>
           </div>
         </form>
-        <p v-if="sendError" class="px-4 pb-3 text-sm text-red-600">{{ sendError }}</p>
+        <p v-if="sendError" class="px-4 pb-3 text-sm text-error-600">{{ sendError }}</p>
       </div>
     </section>
   </main>

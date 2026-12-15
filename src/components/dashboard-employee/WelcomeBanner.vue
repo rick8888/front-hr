@@ -1,9 +1,9 @@
 <template>
   <section
-    class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary-500 via-primary-500 to-secondary-500 px-6 py-7 text-white shadow-md md:px-8 md:py-8"
+    class="relative overflow-hidden rounded-2xl bg-primary-500 px-6 py-7 text-white shadow-md md:px-8 md:py-8"
   >
     <div class="relative z-10 max-w-3xl">
-      <h1 class="text-xl font-bold md:text-2xl">
+      <h1 class="text-xl font-semibold md:text-xl tracking-tight">
         {{ greeting }}, {{ name }}!
         <span aria-hidden="true">{{ "\u{1F44B}" }}</span>
       </h1>

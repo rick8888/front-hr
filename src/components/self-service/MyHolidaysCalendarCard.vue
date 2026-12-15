@@ -265,6 +265,6 @@ function statusLabel(h) {
 function statusClass(h) {
   return isPast(h)
     ? "bg-neutral-100 text-neutral-600"
-    : "bg-sky-100 text-sky-700";
+    : "bg-primary-100 text-primary-700";
 }
 </script>

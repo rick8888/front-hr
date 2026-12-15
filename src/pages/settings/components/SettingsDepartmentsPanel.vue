@@ -103,7 +103,7 @@
                   class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-medium"
                   :class="
                     dept.active
-                      ? 'bg-green-100 text-green-800'
+                      ? 'bg-success-100 text-success-800'
                       : 'bg-neutral-100 text-neutral-600'
                   "
                 >

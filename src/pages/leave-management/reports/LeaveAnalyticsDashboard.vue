@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 py-6 sm:px-8 max-w-7xl mx-auto">
     <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <h1 class="text-2xl font-bold text-neutral-800">{{ t("admin.leave.reports.dashboard.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-800 tracking-tight">{{ t("admin.leave.reports.dashboard.title") }}</h1>
       <nav class="flex items-center gap-1.5 text-sm text-neutral-500" aria-label="Breadcrumb">
         <RouterLink to="/leave-requests" class="hover:text-secondary-600">
           {{ t("admin.leave.management") }}
@@ -13,7 +13,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -88,8 +88,8 @@
         :title="t('admin.leave.reports.dashboard.kpi.taken')"
         :value="kpis.totalLeavesTaken"
         :suffix="t('admin.leave.reports.dashboard.kpi.takenSuffix')"
-        icon-color="text-violet-600"
-        icon-bg="bg-violet-100"
+        icon-color="text-primary-600"
+        icon-bg="bg-primary-100"
         icon="calendar"
         :loading="loading"
       />
@@ -97,8 +97,8 @@
         :title="t('admin.leave.reports.dashboard.kpi.pending')"
         :value="kpis.pendingApprovals"
         :subtitle="t('admin.leave.reports.dashboard.kpi.pendingSub')"
-        icon-color="text-amber-500"
-        icon-bg="bg-amber-100"
+        icon-color="text-warning-500"
+        icon-bg="bg-warning-100"
         icon="clock"
         :loading="loading"
       />
@@ -107,8 +107,8 @@
         :value="kpis.averageBalance"
         :value-suffix="t('admin.leave.reports.dashboard.days')"
         :subtitle="t('admin.leave.reports.dashboard.kpi.avgBalanceSub')"
-        icon-color="text-lime-500"
-        icon-bg="bg-lime-100"
+        icon-color="text-success-500"
+        icon-bg="bg-success-100"
         icon="briefcase"
         :loading="loading"
       />
@@ -116,8 +116,8 @@
         :title="t('admin.leave.reports.dashboard.kpi.onLeave')"
         :value="kpis.onLeaveToday"
         :value-suffix="t('admin.leave.reports.dashboard.employees')"
-        icon-color="text-sky-500"
-        icon-bg="bg-sky-100"
+        icon-color="text-primary-500"
+        icon-bg="bg-primary-100"
         icon="users"
         :loading="loading"
       />
@@ -128,7 +128,7 @@
         class="xl:col-span-2"
         :title="t('admin.leave.reports.dashboard.chart.trend')"
         :subtitle="t('admin.leave.reports.dashboard.chart.trendSub')"
-        accent="text-violet-500"
+        accent="text-primary-500"
         :loading="loading"
       >
         <LineChart :items="monthlyTrend" />
@@ -136,7 +136,7 @@
       <ChartCard
         :title="t('admin.leave.reports.dashboard.chart.types')"
         :subtitle="t('admin.leave.reports.dashboard.chart.typesSub')"
-        accent="text-lime-500"
+        accent="text-success-500"
         :loading="loading"
       >
         <DonutChart :items="leaveTypeDistribution" />
@@ -147,7 +147,7 @@
       <ChartCard
         :title="t('admin.leave.reports.dashboard.chart.dept')"
         :subtitle="t('admin.leave.reports.dashboard.chart.deptSub')"
-        accent="text-amber-500"
+        accent="text-warning-500"
         :loading="loading"
       >
         <BarChart :items="departmentUtilization" />
@@ -155,7 +155,7 @@
       <ChartCard
         :title="t('admin.leave.reports.dashboard.chart.status')"
         :subtitle="t('admin.leave.reports.dashboard.chart.statusSub')"
-        accent="text-sky-500"
+        accent="text-primary-500"
         :loading="loading"
       >
         <DonutChart :items="statusDistribution" :show-empty-legend="true" />
@@ -226,7 +226,7 @@ const KpiCard = {
                     ? h("span", { class: "text-xs font-normal text-neutral-400" }, props.valueSuffix)
                     : null,
                   props.suffix
-                    ? h("span", { class: "text-xs font-normal text-lime-500" }, props.suffix)
+                    ? h("span", { class: "text-xs font-normal text-success-500" }, props.suffix)
                     : null,
                 ]),
             props.subtitle
@@ -325,7 +325,7 @@ const BarChart = {
           h("div", { class: "flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-2" }, [
             h("span", { class: "text-xs text-neutral-500" }, item.value.toFixed(1)),
             h("div", {
-              class: "w-full max-w-[48px] rounded-t bg-amber-400",
+              class: "w-full max-w-[48px] rounded-t bg-warning-500",
               style: { height: `${Math.max(3, (item.value / max) * 190)}px` },
             }),
             h("span", { class: "w-full truncate pb-2 text-center text-[10px] text-neutral-500" }, item.label),

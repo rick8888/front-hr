@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.dashboard.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.dashboard.title") }}</h1>
         <p class="text-sm text-neutral-600 mt-1">{{ t("admin.payroll.dashboard.subtitle") }}</p>
       </div>
       <div class="flex flex-col items-stretch sm:items-end gap-3">
@@ -66,8 +66,8 @@
         :label="t('admin.payroll.dashboard.kpi.pending')"
         :value="loading ? '…' : String(kpi.pending)"
         :sublabel="t('admin.payroll.dashboard.kpi.pendingHint')"
-        value-class="text-amber-600"
-        icon-class="bg-amber-100 text-amber-700"
+        value-class="text-warning-600"
+        icon-class="bg-warning-100 text-warning-700"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -339,10 +339,10 @@ function avatarColor(name) {
 }
 
 const STATUS_BADGE = {
-  pending: "bg-amber-500 text-white",
-  approved: "bg-sky-400 text-white",
+  pending: "bg-warning-500 text-white",
+  approved: "bg-primary-400 text-white",
   paid: "bg-success-600 text-white",
-  cancelled: "bg-red-500 text-white",
+  cancelled: "bg-error-500 text-white",
 };
 
 function statusLabel(key) {

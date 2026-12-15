@@ -10,19 +10,19 @@
 export const PAYROLL_STATUS_UI = {
   pending: {
     label: "Pending",
-    badge: "bg-amber-100 text-amber-800",
+    badge: "bg-warning-100 text-warning-800",
   },
   approved: {
     label: "Approved",
-    badge: "bg-sky-100 text-sky-800",
+    badge: "bg-primary-100 text-primary-800",
   },
   paid: {
     label: "Paid",
-    badge: "bg-green-100 text-green-800",
+    badge: "bg-success-100 text-success-800",
   },
   cancelled: {
     label: "Cancelled",
-    badge: "bg-red-100 text-red-800",
+    badge: "bg-error-100 text-error-800",
   },
 };
 

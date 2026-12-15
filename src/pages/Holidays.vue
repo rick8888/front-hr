@@ -1,114 +1,55 @@
 <template>
-  <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
-    <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-      <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.attendance.holidays.title") }}</h1>
-      <nav
-        class="text-sm text-neutral-500 flex items-center flex-wrap gap-1.5"
-        aria-label="Breadcrumb"
-      >
-        <RouterLink
-          to="/"
-          class="hover:text-secondary-600 inline-flex items-center gap-1"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M3 10.5L12 4l9 6.5M5 10v9a1 1 0 001 1h3m10-10v9a1 1 0 01-1 1h-3m-6 0h6m-6 0v-5a1 1 0 011-1h4a1 1 0 011 1v5"
-            />
-          </svg>
-          {{ t("common.home") }}
-        </RouterLink>
-        <span class="text-neutral-400">/</span>
-        <span class="text-neutral-800 font-medium">{{ t("nav.attendance.holidays") }}</span>
-      </nav>
-    </div>
+  <div class="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-5 sm:px-6">
+    <PageHero
+      :title="t('admin.attendance.holidays.title')"
+      :breadcrumbs="[{ label: t('nav.attendance.holidays') }]"
+    >
+      <template #actions>
+        <button type="button" class="btn-primary" :disabled="loading" @click="openAddHoliday">
+          <Plus class="h-4 w-4" aria-hidden="true" />
+          {{ t("admin.attendance.holidays.add") }}
+        </button>
+      </template>
+    </PageHero>
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-md border border-error-200 bg-error-50 px-3 py-2.5 text-sm text-error-700"
     >
       {{ error }}
     </div>
 
-    <div class="rounded-xl border border-neutral-200 bg-white shadow-sm">
-      <div
-        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-5 border-b border-neutral-100"
-      >
-        <h2 class="text-base font-semibold text-neutral-900">{{ t("admin.attendance.holidays.listTitle") }}</h2>
-        <button
-          type="button"
-          class="inline-flex items-center gap-1.5 px-4 py-2 bg-secondary-500 hover:bg-secondary-600 text-white text-sm font-medium rounded-lg shadow-sm transition-colors disabled:opacity-50"
-          :disabled="loading"
-          @click="openAddHoliday"
-        >
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2.5"
-              d="M12 4v16m8-8H4"
-            />
-          </svg>
-          {{ t("admin.attendance.holidays.add") }}
-        </button>
-      </div>
-
-      <div
-        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-4"
-      >
-        <label class="inline-flex items-center gap-2 text-sm text-neutral-600">
-          <span>{{ t("common.show") }}</span>
-          <select
-            v-model.number="pageSize"
-            class="rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-sm text-neutral-800 focus:outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
-          >
-            <option v-for="n in [10, 25, 50, 100]" :key="n" :value="n">{{ n }}</option>
-          </select>
-          <span>{{ t("common.entries") }}</span>
-        </label>
-        <div class="relative w-full sm:w-72">
-          <input
-            v-model="searchQuery"
-            type="search"
-            :placeholder="t('admin.attendance.holidays.searchPlaceholder')"
-            class="w-full pl-10 pr-3 py-1.5 text-sm border border-neutral-300 rounded-md bg-white placeholder:text-neutral-400 focus:outline-none focus:border-secondary-500 focus:ring-1 focus:ring-secondary-500"
-          />
-          <svg
-            class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-neutral-400 pointer-events-none"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-        </div>
-      </div>
-
-      <div class="overflow-x-auto">
-        <table v-responsive-table-cards class="w-full text-sm">
+    <ListingTableShell
+      search-id="list-search"
+      :search-placeholder="t('admin.attendance.holidays.searchPlaceholder')"
+      add-button-label=""
+      :title="t('admin.attendance.holidays.listTitle')"
+      :total="filteredHolidays.length"
+      :range-from="filteredHolidays.length ? startIndex + 1 : 0"
+      :range-to="endIndex"
+      :current-page="currentPage"
+      :page-count="totalPages"
+      :page-size="pageSize"
+      :search-query="searchQuery"
+      :page-size-options="[10, 25, 50, 100]"
+      @update:current-page="currentPage = $event"
+      @update:page-size="pageSize = $event"
+      @update:search-query="searchQuery = $event"
+    >
           <thead>
-            <tr
-              class="text-left text-xs font-semibold tracking-wider text-neutral-500 uppercase border-t border-b border-neutral-100"
-            >
-              <th class="px-6 py-3">{{ t("common.name") }}</th>
-              <th class="px-6 py-3 min-w-[120px]">{{ t("common.date") }}</th>
-              <th class="px-6 py-3">{{ t("common.type") }}</th>
-              <th class="px-6 py-3">{{ t("admin.attendance.holidays.col.applicableTo") }}</th>
-              <th class="px-6 py-3">{{ t("admin.attendance.holidays.col.properties") }}</th>
-              <th class="px-6 py-3 w-24">{{ t("common.status") }}</th>
-              <th class="px-6 py-3 w-20 text-right pr-8">{{ t("common.actions") }}</th>
+            <tr>
+              <th>{{ t("common.name") }}</th>
+              <th class="min-w-[120px]">{{ t("common.date") }}</th>
+              <th>{{ t("common.type") }}</th>
+              <th>{{ t("admin.attendance.holidays.col.applicableTo") }}</th>
+              <th>{{ t("admin.attendance.holidays.col.properties") }}</th>
+              <th class="w-24">{{ t("common.status") }}</th>
+              <th class="w-20 text-right">{{ t("common.actions") }}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-neutral-100">
+          <tbody>
             <tr v-if="loading">
-              <td colspan="7" class="px-6 py-10 text-center text-sm text-neutral-500">
+              <td colspan="7" class="!py-12 text-center text-neutral-500">
                 {{ t("common.loading") }}
               </td>
             </tr>
@@ -116,12 +57,11 @@
               <tr
                 v-for="row in paginatedHolidays"
                 :key="row.id"
-                class="hover:bg-neutral-50/60 transition-colors"
               >
-                <td class="px-6 py-4">
+                <td>
                   <span class="font-semibold text-neutral-900">{{ row.name }}</span>
                 </td>
-                <td class="px-6 py-4">
+                <td>
                   <div class="font-semibold text-neutral-900 font-mono text-xs sm:text-sm">
                     {{ dateIso(row.date) }}
                   </div>
@@ -129,7 +69,7 @@
                     {{ dayName(row.date) }}
                   </div>
                 </td>
-                <td class="px-6 py-4">
+                <td>
                   <span
                     :class="[
                       'inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium',
@@ -139,7 +79,7 @@
                     {{ typeLabel(row.type) }}
                   </span>
                 </td>
-                <td class="px-6 py-4">
+                <td>
                   <span
                     v-if="row.applicableTo === 'all'"
                     class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-xs font-medium bg-success-50 text-success-700 border border-success-200/50"
@@ -164,7 +104,7 @@
                     }}
                   </span>
                 </td>
-                <td class="px-6 py-4">
+                <td>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     <PropertyIcon
                       v-for="(p, i) in row.properties"
@@ -173,140 +113,67 @@
                     />
                   </div>
                 </td>
-                <td class="px-6 py-4">
+                <td>
                   <span
-                    class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium"
+                    class="badge"
                     :class="
                       row.status === 'active'
-                        ? 'bg-success-100 text-success-700'
+                        ? 'bg-success-50 text-success-700'
                         : 'bg-neutral-100 text-neutral-600'
                     "
                   >
                     {{ row.status === "active" ? t("common.active") : t("common.inactive") }}
                   </span>
                 </td>
-                <td class="px-6 py-4 text-right pr-6" @click.stop>
-                  <div class="relative inline-block text-left">
-                    <button
-                      type="button"
-                      class="p-1.5 rounded-md text-neutral-500 hover:bg-neutral-100"
-                      @click="toggleMenu(row.id)"
-                    >
-                      <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path
-                          d="M10 6a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3zm0 5.5a1.5 1.5 0 110-3 1.5 1.5 0 010 3z"
-                        />
-                      </svg>
-                    </button>
-                    <div
-                      v-if="openMenuId === row.id"
-                      class="absolute right-0 z-20 mt-1 w-36 rounded-lg border border-neutral-200 bg-white py-1 shadow-lg"
-                    >
+                <td class="text-right" @click.stop>
+                  <TableRowMenu
+                  :open="openMenuId === row.id"
+                  :aria-label="t('admin.org.actionsAria')"
+                  @toggle="toggleMenu(row.id)"
+                  @close="closeMenus"
+                >
                       <button
                         type="button"
-                        class="block w-full px-3 py-1.5 text-sm text-neutral-700 hover:bg-neutral-50 text-left"
+                        role="menuitem"
+                        class="menu-item"
                         @click="editHoliday(row)"
                       >
                         {{ t("common.edit") }}
                       </button>
                       <button
                         type="button"
-                        class="block w-full px-3 py-1.5 text-sm text-error-600 hover:bg-error-50 text-left"
+                        role="menuitem"
+                        class="menu-item text-error-700 hover:bg-error-50 hover:text-error-700"
                         @click="requestDelete(row)"
                       >
                         {{ t("common.delete") }}
                       </button>
-                    </div>
-                  </div>
+                    </TableRowMenu>
                 </td>
               </tr>
               <tr v-if="!paginatedHolidays.length">
-                <td colspan="7" class="px-6 py-10 text-center text-sm text-neutral-500">
+                <td colspan="7" class="!py-12 text-center text-neutral-500">
                   {{ t("admin.attendance.holidays.empty") }}
                 </td>
               </tr>
             </template>
           </tbody>
-        </table>
-      </div>
-
-      <div
-        class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 px-6 py-4 border-t border-neutral-100"
-      >
-        <p class="text-sm text-neutral-500">
-          {{
-            t("common.showingEntries", {
-              from: filteredHolidays.length === 0 ? 0 : startIndex + 1,
-              to: endIndex,
-              total: filteredHolidays.length,
-            })
-          }}
-        </p>
-        <div class="flex items-center gap-1">
-          <button
-            type="button"
-            class="p-1.5 rounded-md text-neutral-600 hover:bg-neutral-100 disabled:opacity-40"
-            :disabled="currentPage <= 1"
-            @click="currentPage--"
-            :aria-label="t('common.previousPage')"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M15 19l-7-7 7-7"
-              />
-            </svg>
-          </button>
-          <button
-            v-for="p in totalPages"
-            :key="p"
-            type="button"
-            class="min-w-[32px] h-8 px-2 text-sm font-medium rounded-md transition-colors"
-            :class="
-              p === currentPage
-                ? 'bg-secondary-500 text-white shadow-sm'
-                : 'bg-white text-neutral-700 border border-neutral-200 hover:bg-neutral-50'
-            "
-            @click="currentPage = p"
-          >
-            {{ p }}
-          </button>
-          <button
-            type="button"
-            class="p-1.5 rounded-md text-neutral-600 hover:bg-neutral-100 disabled:opacity-40"
-            :disabled="currentPage >= totalPages"
-            @click="currentPage++"
-            :aria-label="t('common.nextPage')"
-          >
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                stroke-width="2"
-                d="M9 5l7 7-7 7"
-              />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
+    </ListingTableShell>
 
     <div
       v-if="modalOpen"
-      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-neutral-950/50 p-3 backdrop-blur-sm sm:items-center sm:p-6"
+      class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-3 sm:items-center sm:p-6"
       @click.self="closeModal"
     >
       <div
         role="dialog"
         aria-modal="true"
         :aria-labelledby="'holiday-modal-title'"
-        class="my-auto flex max-h-[calc(100vh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 sm:max-h-[calc(100vh-3rem)]"
+        class="my-auto flex max-h-[calc(100vh-1.5rem)] w-full max-w-5xl flex-col overflow-hidden sm:max-h-[calc(100vh-3rem)] rounded-lg border border-neutral-200 bg-surface shadow-xl"
         @click.stop
       >
-        <div class="flex shrink-0 items-center justify-between border-b border-neutral-100 px-5 py-4 sm:px-7">
-          <h2 id="holiday-modal-title" class="text-lg font-bold text-neutral-900">
+        <div class="flex shrink-0 items-center justify-between gap-3 border-b border-neutral-200 px-5 py-3.5">
+          <h2 id="holiday-modal-title" class="text-base font-semibold text-neutral-900">
             {{
               editingId
                 ? t("admin.attendance.holidays.modalEdit")
@@ -315,7 +182,7 @@
           </h2>
           <button
             type="button"
-            class="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-700 focus:outline-none focus:ring-2 focus:ring-secondary-500"
+            class="btn-icon"
             :aria-label="t('common.close')"
             :disabled="saving"
             @click="closeModal"
@@ -326,57 +193,57 @@
           </button>
         </div>
 
-        <div class="grid min-h-0 grid-cols-1 gap-x-8 gap-y-7 overflow-y-auto px-5 py-6 sm:px-7 md:grid-cols-2">
+        <div class="grid min-h-0 grid-cols-1 gap-x-8 gap-y-7 overflow-y-auto px-5 md:grid-cols-2 py-4">
           <section>
-            <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">
+            <h3 class="mb-3 text-2xs font-semibold uppercase tracking-wide text-neutral-500">
               {{ t("admin.attendance.holidays.basicInfo") }}
             </h3>
             <div class="space-y-4">
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label class="mb-1.5 block text-sm font-medium text-neutral-700">
+                  <label class="label-base">
                     {{ t("admin.attendance.holidays.holidayName") }} <span class="text-error-600">*</span>
                   </label>
                   <input
                     v-model="form.name"
                     type="text"
-                    class="input-base py-2 text-sm"
+                    class="input-base"
                     :class="{ 'ring-1 ring-error-500': formErrors.name }"
                     :placeholder="t('admin.attendance.holidays.namePlaceholder')"
                   />
                   <p v-if="formErrors.name" class="text-xs text-error-600 mt-0.5">{{ formErrors.name }}</p>
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-sm font-medium text-neutral-700">
+                  <label class="label-base">
                     {{ t("admin.attendance.holidays.holidayCode") }} <span class="text-error-600">*</span>
                   </label>
                   <input
                     v-model="form.code"
                     type="text"
-                    class="input-base py-2 font-mono text-sm uppercase"
+                    class="input-base font-mono uppercase"
                     :class="{ 'ring-1 ring-error-500': formErrors.code }"
                     :placeholder="t('admin.attendance.holidays.codePlaceholder')"
                   />
-                  <p class="text-[11px] text-neutral-500 mt-0.5">{{ t("admin.attendance.holidays.codeHint") }}</p>
+                  <p class="mt-0.5 text-2xs text-neutral-500">{{ t("admin.attendance.holidays.codeHint") }}</p>
                   <p v-if="formErrors.code" class="text-xs text-error-600 mt-0.5">{{ formErrors.code }}</p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label class="mb-1.5 block text-sm font-medium text-neutral-700">
+                  <label class="label-base">
                     {{ t("common.date") }} <span class="text-error-600">*</span>
                   </label>
                   <input
                     v-model="form.date"
                     type="date"
-                    class="input-base py-2 text-sm"
+                    class="input-base"
                     :class="{ 'ring-1 ring-error-500': formErrors.date }"
                   />
                   <p v-if="formErrors.date" class="text-xs text-error-600 mt-0.5">{{ formErrors.date }}</p>
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-sm font-medium text-neutral-700">{{ t("admin.attendance.holidays.color") }}</label>
+                  <label class="label-base">{{ t("admin.attendance.holidays.color") }}</label>
                   <div class="flex h-10 items-center gap-3">
                     <input
                       v-model="form.color"
@@ -395,12 +262,12 @@
 
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label class="mb-1.5 block text-sm font-medium text-neutral-700">
+                  <label class="label-base">
                     {{ t("common.type") }} <span class="text-error-600">*</span>
                   </label>
                   <select
                     v-model="form.type"
-                    class="input-base py-2 text-sm"
+                    class="input-base"
                     :class="{ 'ring-1 ring-error-500': formErrors.type }"
                   >
                     <option value="">{{ t("admin.attendance.holidays.selectType") }}</option>
@@ -412,8 +279,8 @@
                   <p v-if="formErrors.type" class="text-xs text-error-600 mt-0.5">{{ formErrors.type }}</p>
                 </div>
                 <div>
-                  <label class="mb-1.5 block text-sm font-medium text-neutral-700">{{ t("common.category") }}</label>
-                  <select v-model="form.category" class="input-base py-2 text-sm">
+                  <label class="label-base">{{ t("common.category") }}</label>
+                  <select v-model="form.category" class="input-base">
                     <option value="">{{ t("admin.attendance.holidays.selectCategory") }}</option>
                     <option value="national">{{ t("admin.attendance.holidays.cat.national") }}</option>
                     <option value="regional">{{ t("admin.attendance.holidays.cat.regional") }}</option>
@@ -425,11 +292,11 @@
               </div>
 
               <div>
-                <label class="mb-1.5 block text-sm font-medium text-neutral-700">{{ t("common.description") }}</label>
+                <label class="label-base">{{ t("common.description") }}</label>
                 <textarea
                   v-model="form.description"
                   rows="3"
-                  class="input-base resize-y py-2 text-sm"
+                  class="input-base resize-y"
                   :placeholder="t('admin.attendance.holidays.descriptionPlaceholder')"
                 />
               </div>
@@ -438,14 +305,14 @@
 
           <div class="flex flex-col gap-7 md:border-l md:border-neutral-100 md:pl-8">
             <section>
-              <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">{{ t("admin.attendance.holidays.applicability") }}</h3>
+              <h3 class="mb-3 text-2xs font-semibold uppercase tracking-wide text-neutral-500">{{ t("admin.attendance.holidays.applicability") }}</h3>
               <div>
-                <label class="mb-1.5 block text-sm font-medium text-neutral-700">
+                <label class="label-base">
                   {{ t("admin.attendance.holidays.appliesTo") }} <span class="text-error-600">*</span>
                 </label>
                 <select
                   v-model="form.applicableTo"
-                  class="input-base w-full py-2 text-sm"
+                  class="input-base"
                   :class="{ 'ring-1 ring-error-500': formErrors.applicableTo }"
                 >
                   <option value="all">{{ t("admin.attendance.holidays.applicableAll") }}</option>
@@ -459,9 +326,9 @@
             </section>
 
             <section>
-              <h3 class="mb-4 text-xs font-bold uppercase tracking-wider text-neutral-500">{{ t("admin.attendance.holidays.options") }}</h3>
+              <h3 class="mb-3 text-2xs font-semibold uppercase tracking-wide text-neutral-500">{{ t("admin.attendance.holidays.options") }}</h3>
               <div
-                class="space-y-3 rounded-xl border border-neutral-200 bg-neutral-50 p-4"
+                class="space-y-3 rounded-md border border-neutral-200 bg-neutral-50 p-4"
               >
                 <div
                   class="flex min-h-10 items-center justify-between gap-3 border-b border-neutral-200 pb-3"
@@ -519,11 +386,11 @@
         </div>
 
         <div
-          class="flex shrink-0 flex-col-reverse gap-2 border-t border-neutral-100 bg-neutral-50 px-5 py-4 sm:flex-row sm:justify-end sm:gap-3 sm:px-7"
+          class="flex shrink-0 flex-wrap justify-end gap-2 border-t border-neutral-200 bg-neutral-50 px-5 py-3"
         >
           <button
             type="button"
-            class="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-100 disabled:opacity-50"
+            class="btn-outline"
             :disabled="saving"
             @click="closeModal"
           >
@@ -531,7 +398,7 @@
           </button>
           <button
             type="button"
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-info-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-info-700 disabled:opacity-50"
+            class="btn-primary"
             :disabled="saving"
             @click="submitForm"
           >
@@ -570,6 +437,10 @@ import { computed, h, onMounted, onUnmounted } from "vue";
 import ConfirmDialog from "../components/common/ConfirmDialog.vue";
 import { useHolidays } from "./holidays/composables/useHolidays.js";
 import { useI18n } from "../i18n/index.js";
+import { Plus } from "lucide-vue-next";
+import PageHero from "../components/common/PageHero.vue";
+import TableRowMenu from "../components/common/TableRowMenu.vue";
+import ListingTableShell from "../components/leave-management/ListingTableShell.vue";
 
 const { t, bcp47 } = useI18n();
 
@@ -732,9 +603,9 @@ function typeLabel(type) {
 function typeClass(type) {
   const map = {
     public: "bg-secondary-100 text-secondary-700 border border-secondary-200/60",
-    religious: "bg-sky-100 text-sky-800 border border-sky-200/60",
+    religious: "bg-primary-100 text-primary-800 border border-primary-200/60",
     company: "bg-success-100 text-success-800 border border-success-200/50",
-    regional: "bg-amber-100 text-amber-800 border border-amber-200/60",
+    regional: "bg-warning-100 text-warning-800 border border-warning-200/60",
   };
   return map[type] || "bg-neutral-100 text-neutral-700";
 }

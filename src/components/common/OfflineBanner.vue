@@ -3,7 +3,7 @@
     <div
       v-if="networkVisible"
       role="status"
-      class="flex items-center justify-center gap-2 bg-amber-100 px-4 py-2 text-center text-xs font-medium text-amber-900 sm:text-sm"
+      class="flex items-center justify-center gap-2 bg-warning-100 px-4 py-2 text-center text-xs font-medium text-warning-800 sm:text-sm"
     >
       <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3l18 18M8.5 16.5a5 5 0 017 0M5 13a10 10 0 015.2-2.8M19 13a10 10 0 00-2.4-1.7M12 20h.01" />
@@ -20,7 +20,7 @@
     <div
       v-if="queueVisible"
       role="status"
-      class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-sky-50 px-4 py-2 text-center text-xs text-sky-900 sm:text-sm"
+      class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 bg-primary-50 px-4 py-2 text-center text-xs text-primary-900 sm:text-sm"
     >
       <span v-if="offlineState.queuePending > 0">
         {{ t("offline.queue.pending", { n: offlineState.queuePending }) }}
@@ -37,14 +37,14 @@
       <button
         v-if="offlineState.queueFailed > 0"
         type="button"
-        class="font-semibold text-red-700 underline"
+        class="font-semibold text-error-700 underline"
         @click="toggleFailed"
       >
         {{ t("offline.queue.failed", { n: offlineState.queueFailed }) }}
       </button>
     </div>
 
-    <ul v-if="showFailed && failedItems.length" class="divide-y divide-red-100 bg-red-50 px-4 py-2 text-xs text-red-800 sm:text-sm">
+    <ul v-if="showFailed && failedItems.length" class="divide-y divide-error-100 bg-error-50 px-4 py-2 text-xs text-error-800 sm:text-sm">
       <li v-for="item in failedItems" :key="item.id" class="flex flex-wrap items-center justify-between gap-2 py-1.5">
         <span>
           <strong>{{ item.label || item.kind }}</strong>

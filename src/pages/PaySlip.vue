@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <div class="flex items-center justify-between mb-6">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">Bulletin de salaire</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">Bulletin de salaire</h1>
         <p class="text-sm text-neutral-600">
           Consultez, imprimez ou téléchargez votre fiche de paie
         </p>

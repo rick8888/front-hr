@@ -20,13 +20,13 @@ import {
 export { EQUIPMENT_CATEGORY_OPTIONS };
 
 const CATEGORY_CLASS = {
-  laptop: "bg-blue-100 text-blue-700",
-  desktop: "bg-indigo-100 text-indigo-700",
-  monitor: "bg-purple-100 text-purple-700",
-  phone: "bg-green-100 text-green-700",
-  tablet: "bg-yellow-100 text-yellow-700",
-  accessories: "bg-orange-100 text-orange-700",
-  furniture: "bg-pink-100 text-pink-700",
+  laptop: "bg-primary-100 text-primary-700",
+  desktop: "bg-primary-100 text-primary-700",
+  monitor: "bg-primary-100 text-primary-700",
+  phone: "bg-success-100 text-success-700",
+  tablet: "bg-warning-100 text-warning-700",
+  accessories: "bg-warning-100 text-warning-700",
+  furniture: "bg-error-100 text-error-700",
   other: "bg-neutral-100 text-neutral-700",
 };
 

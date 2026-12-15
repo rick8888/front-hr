@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
     <!-- Header -->
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
-      <h1 class="text-2xl font-semibold text-neutral-900">{{ t("admin.employees.categories.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.employees.categories.title") }}</h1>
       <nav
         class="text-sm text-neutral-500 flex items-center gap-1.5"
         :aria-label="t('common.breadcrumb')"
@@ -107,7 +107,7 @@
                   class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-medium"
                   :class="
                     cat.active
-                      ? 'bg-green-100 text-green-700'
+                      ? 'bg-success-100 text-success-700'
                       : 'bg-neutral-200 text-neutral-600'
                   "
                 >

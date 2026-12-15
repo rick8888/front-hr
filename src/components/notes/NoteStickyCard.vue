@@ -1,8 +1,8 @@
 <template>
   <article
-    class="relative flex flex-col rounded-xl border border-emerald-100/80 bg-emerald-50/95 shadow-sm ring-1 ring-emerald-100/60"
+    class="relative flex flex-col rounded-xl border border-success-100/80 bg-success-50/95 shadow-sm ring-1 ring-success-100/60"
   >
-    <div class="flex border-l-[3px] border-l-amber-400 pl-4 pr-4 pt-4 pb-3">
+    <div class="flex border-l-[3px] border-l-warning-500 pl-4 pr-4 pt-4 pb-3">
       <div class="min-w-0 flex-1">
         <div class="flex items-start justify-between gap-2">
           <h3 class="text-base font-bold text-neutral-900">
@@ -11,7 +11,7 @@
           <button
             type="button"
             :disabled="disabled"
-            class="flex-shrink-0 rounded-md p-0.5 text-amber-500 hover:bg-white/60"
+            class="flex-shrink-0 rounded-md p-0.5 text-warning-500 hover:bg-white/60"
             :aria-label="t('ss.notes.card.pinned')"
             @click="$emit('pin', note)"
           >
@@ -40,12 +40,12 @@
       </div>
     </div>
 
-    <div class="border-t border-emerald-200/70 px-4 py-2">
+    <div class="border-t border-success-200/70 px-4 py-2">
       <div class="flex justify-end gap-1">
         <button
           type="button"
           :disabled="disabled"
-          class="rounded-md p-2 text-sky-600 hover:bg-white/70"
+          class="rounded-md p-2 text-primary-600 hover:bg-white/70"
           :aria-label="t('common.edit')"
           @click="$emit('edit', note)"
         >
@@ -61,7 +61,7 @@
         <button
           type="button"
           :disabled="disabled"
-          class="rounded-md p-2 text-amber-500 hover:bg-white/70"
+          class="rounded-md p-2 text-warning-500 hover:bg-white/70"
           :aria-label="t('ss.notes.card.pin')"
           @click="$emit('pin', note)"
         >
@@ -85,7 +85,7 @@
         </button>
         <button
           type="button"
-          class="rounded-md p-2 text-rose-600 hover:bg-white/70"
+          class="rounded-md p-2 text-error-600 hover:bg-white/70"
           :aria-label="t('common.delete')"
           @click="$emit('delete', note)"
         >

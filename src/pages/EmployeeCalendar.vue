@@ -3,7 +3,7 @@
     <!-- Header -->
     <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900 tracking-tight mb-1">Presences & absences</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight mb-1">Presences & absences</h1>
         <p class="text-sm text-neutral-500">
           Visualisez vos absences et présences, déposez vos demandes d'absence
         </p>
@@ -155,11 +155,11 @@
                 <button
                   v-if="ev.status !== 'Approved'"
                   type="button"
-                  class="calendar-event-btn calendar-event-btn-delete flex-shrink-0 p-0.5 rounded hover:bg-red-100 transition-colors"
+                  class="calendar-event-btn calendar-event-btn-delete flex-shrink-0 p-0.5 rounded hover:bg-error-100 transition-colors"
                   title="Supprimer"
                   @click.stop="openDeleteModal(ev.requestId)"
                 >
-                  <svg class="w-3.5 h-3.5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg class="w-3.5 h-3.5 text-error-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
                 </button>
@@ -227,7 +227,7 @@
               <span class="text-xs text-neutral-500 shrink-0">{{ formatFileSize(file.size) }}</span>
               <button
                 type="button"
-                class="shrink-0 p-1 rounded text-neutral-500 hover:bg-red-100 hover:text-red-600 transition-colors"
+                class="shrink-0 p-1 rounded text-neutral-500 hover:bg-error-100 hover:text-error-600 transition-colors"
                 title="Retirer"
                 @click="removeAttachedFile(index)"
               >
@@ -241,7 +241,7 @@
         <!-- Solde (info) quand un type d'absence est sélectionné -->
         <div
           v-if="requestForm.type && requestBalanceLabel"
-          class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800"
+          class="rounded-lg border border-primary-200 bg-primary-50 px-4 py-3 text-sm text-primary-800"
           role="alert"
         >
           {{ requestBalanceLabel }}
@@ -249,12 +249,12 @@
         <!-- Jours qui seront déduits quand dates début/fin sont définies (pour types avec solde) -->
         <div
           v-if="requestForm.startDate && requestForm.endDate && deductedWorkingDays !== null && hasBalanceForSelectedType"
-          class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+          class="rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
           role="alert"
         >
           <strong>{{ deductedWorkingDays }}</strong> jour(s) ouvrable(s) seront déduits du solde.
         </div>
-        <p v-if="requestError" class="text-sm text-red-600">{{ requestError }}</p>
+        <p v-if="requestError" class="text-sm text-error-600">{{ requestError }}</p>
       </div>
     </Modal>
 

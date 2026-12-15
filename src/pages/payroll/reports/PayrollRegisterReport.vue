@@ -3,7 +3,7 @@
     <!-- En-tête -->
     <div class="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("admin.payroll.reports.register.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("admin.payroll.reports.register.title") }}</h1>
       </div>
       <div class="flex flex-col items-stretch sm:items-end gap-3">
         <nav
@@ -52,7 +52,7 @@
       <PayrollKpiCard
         :label="t('admin.payroll.reports.register.kpi.records')"
         :value="loading ? '…' : String(kpi.totalRecords)"
-        icon-class="bg-sky-100 text-sky-600"
+        icon-class="bg-primary-100 text-primary-600"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -68,7 +68,7 @@
       <PayrollKpiCard
         :label="t('admin.payroll.reports.register.kpi.gross')"
         :value="loading ? '…' : formatCurrencyGroups(kpi.totalGrossByCurrency)"
-        icon-class="bg-cyan-100 text-cyan-700"
+        icon-class="bg-primary-100 text-primary-700"
       >
         <template #icon>
           <span class="text-lg font-bold">¤</span>
@@ -94,8 +94,8 @@
       <PayrollKpiCard
         :label="t('admin.payroll.reports.register.kpi.net')"
         :value="loading ? '…' : formatCurrencyGroups(kpi.totalNetByCurrency)"
-        value-class="text-green-700"
-        icon-class="bg-green-100 text-green-700"
+        value-class="text-success-700"
+        icon-class="bg-success-100 text-success-700"
       >
         <template #icon>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -339,7 +339,7 @@
               <td class="px-3 py-3 font-medium text-error-600 tabular-nums">
                 {{ formatMoney(row.deductions, row.currency) }}
               </td>
-              <td class="px-3 py-3 font-medium text-green-700 tabular-nums">
+              <td class="px-3 py-3 font-medium text-success-700 tabular-nums">
                 {{ formatMoney(row.netPay, row.currency) }}
               </td>
               <td class="px-3 py-3">
@@ -442,17 +442,17 @@ const router = useRouter();
 
 const pageSizeOptions = [10, 25, 50, 100];
 const quickFilters = computed(() => [
-  { key: "pending", label: t("admin.payroll.status.pending"), classes: "border-amber-300 text-amber-800 hover:bg-amber-50" },
+  { key: "pending", label: t("admin.payroll.status.pending"), classes: "border-warning-200 text-warning-800 hover:bg-warning-50" },
   {
     key: "approved",
     label: t("admin.payroll.status.approved"),
-    classes: "border-green-300 text-green-800 hover:bg-green-50",
+    classes: "border-success-200 text-success-800 hover:bg-success-50",
   },
-  { key: "paid", label: t("admin.payroll.status.paid"), classes: "border-cyan-300 text-cyan-800 hover:bg-cyan-50" },
+  { key: "paid", label: t("admin.payroll.status.paid"), classes: "border-primary-300 text-primary-800 hover:bg-primary-50" },
   {
     key: "thisMonth",
     label: t("admin.payroll.filter.thisMonth"),
-    classes: "border-sky-300 text-sky-800 hover:bg-sky-50",
+    classes: "border-primary-300 text-primary-800 hover:bg-primary-50",
   },
   {
     key: "lastMonth",

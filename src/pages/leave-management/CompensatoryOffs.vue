@@ -7,7 +7,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -141,21 +141,21 @@
       @update:search-query="searchQuery = $event"
     >
       <thead>
-        <tr class="border-b border-neutral-200 bg-neutral-50/80">
+        <tr>
           <th
             v-for="col in columns"
             :key="col.key"
             scope="col"
-            class="whitespace-nowrap px-5 py-3 text-xs font-semibold uppercase tracking-wider text-neutral-500 md:px-6"
+            class="whitespace-nowrap"
             :class="col.thClass || 'text-left'"
           >
             {{ col.label }}
           </th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-neutral-100">
+      <tbody>
         <tr v-if="loading">
-          <td :colspan="columns.length" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td :colspan="columns.length" class="!py-12 text-center text-neutral-600">
             <span class="inline-flex items-center gap-2">
               <span
                 class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-primary-600"
@@ -165,7 +165,7 @@
           </td>
         </tr>
         <tr v-else-if="paginatedRows.length === 0">
-          <td :colspan="columns.length" class="px-6 py-16 text-center text-sm text-neutral-600">
+          <td :colspan="columns.length" class="!py-12 text-center text-neutral-600">
             {{ t("admin.leave.compOff.empty") }}
           </td>
         </tr>
@@ -173,9 +173,8 @@
           <tr
             v-for="row in paginatedRows"
             :key="row.id"
-            class="transition-colors hover:bg-neutral-50/60"
           >
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <div class="flex items-center gap-3">
                 <EmployeeAvatar
                   :name="row.employee"
@@ -190,36 +189,36 @@
                 </div>
               </div>
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-sm text-neutral-700 md:px-6">
+            <td class="whitespace-nowrap text-neutral-700">
               {{ formatDay(row.workedDate) }}
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
-                class="inline-flex rounded-md bg-sky-50 px-2.5 py-1 text-xs font-medium text-sky-700 ring-1 ring-inset ring-sky-600/15"
+                class="inline-flex rounded-md bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-600/15"
               >
                 {{ t("admin.leave.compOff.hours", { n: row.hoursWorked.toFixed(2) }) }}
               </span>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
                 class="inline-flex rounded-md bg-primary-50 px-2.5 py-1 text-xs font-medium text-primary-700 ring-1 ring-inset ring-primary-600/15"
               >
                 {{ t("admin.leave.compOff.daysCount", { n: row.compOffDays.toFixed(2) }) }}
               </span>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
                 class="text-sm font-medium"
                 :class="
                   row.expiryDate && row.expiryDate < todayIso
-                    ? 'text-red-600'
+                    ? 'text-error-600'
                     : 'text-neutral-700'
                 "
               >
                 {{ formatDay(row.expiryDate) }}
               </span>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
                 class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
                 :class="statusClass(row.statusValue)"
@@ -227,7 +226,7 @@
                 {{ row.status }}
               </span>
             </td>
-            <td class="px-5 py-4 md:px-6">
+            <td>
               <span
                 class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset"
                 :class="usageClass(row.usageStatusValue)"
@@ -235,7 +234,7 @@
                 {{ row.usageStatus }}
               </span>
             </td>
-            <td class="whitespace-nowrap px-5 py-4 text-right md:px-6">
+            <td class="whitespace-nowrap text-right">
               <TableRowMenu
                 :open="actionMenuOpen === row.id"
                 :aria-label="t('admin.leave.actionsFor', { name: row.employee })"
@@ -282,82 +281,82 @@
       v-model="detailsOpen"
       :title="t('admin.leave.compOff.detailsTitle')"
       size="md"
-      backdrop-class="bg-neutral-950/60 backdrop-blur-sm"
+      backdrop-class="bg-black/50"
       panel-class="overflow-hidden rounded-2xl border border-white/60 shadow-2xl"
-      header-class="border-neutral-100 bg-gradient-to-r from-slate-50 via-white to-violet-50/60 px-6 py-4"
+      header-class="border-neutral-100 bg-neutral-50 px-6 py-4"
       title-class="text-lg tracking-tight"
-      close-button-class="rounded-lg p-2 transition-colors hover:bg-white focus:outline-none focus:ring-2 focus:ring-violet-400"
+      close-button-class="rounded-lg p-2 transition-colors hover:bg-white focus:outline-none focus:ring-2 focus:ring-primary-400"
       :close-label="t('common.close')"
       body-class="px-6 py-5"
       hide-footer
     >
       <div v-if="selectedRow" class="space-y-4">
-        <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+        <div class="flex items-center gap-3 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4">
           <EmployeeAvatar
             :name="selectedRow.employee"
             :avatar-url="selectedRow.employeeAvatarUrl"
             size-class="h-11 w-11 text-sm"
           />
           <div class="min-w-0">
-            <p class="truncate font-semibold text-slate-900">{{ selectedRow.employee }}</p>
-            <p class="text-sm text-slate-500">{{ selectedRow.employeeCode || "—" }}</p>
+            <p class="truncate font-semibold text-neutral-900">{{ selectedRow.employee }}</p>
+            <p class="text-sm text-neutral-500">{{ selectedRow.employeeCode || "—" }}</p>
           </div>
         </div>
 
         <dl class="grid gap-3 sm:grid-cols-2">
-          <div class="rounded-lg border border-slate-100 p-3">
-            <dt class="text-xs font-medium text-slate-500">{{ t("admin.leave.compOff.col.workedDate") }}</dt>
-            <dd class="mt-1 text-sm font-semibold text-slate-800">{{ formatDay(selectedRow.workedDate) || "—" }}</dd>
+          <div class="rounded-lg border border-neutral-100 p-3">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("admin.leave.compOff.col.workedDate") }}</dt>
+            <dd class="mt-1 text-sm font-semibold text-neutral-800">{{ formatDay(selectedRow.workedDate) || "—" }}</dd>
           </div>
-          <div class="rounded-lg border border-slate-100 p-3">
-            <dt class="text-xs font-medium text-slate-500">{{ t("admin.leave.compOff.col.hoursWorked") }}</dt>
-            <dd class="mt-1 text-sm font-semibold text-slate-800">{{ t("admin.leave.compOff.hours", { n: selectedRow.hoursWorked.toFixed(2) }) }}</dd>
+          <div class="rounded-lg border border-neutral-100 p-3">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("admin.leave.compOff.col.hoursWorked") }}</dt>
+            <dd class="mt-1 text-sm font-semibold text-neutral-800">{{ t("admin.leave.compOff.hours", { n: selectedRow.hoursWorked.toFixed(2) }) }}</dd>
           </div>
-          <div class="rounded-lg border border-slate-100 p-3">
-            <dt class="text-xs font-medium text-slate-500">{{ t("admin.leave.compOff.col.days") }}</dt>
-            <dd class="mt-1 text-sm font-semibold text-slate-800">{{ t("admin.leave.compOff.daysCount", { n: selectedRow.compOffDays.toFixed(2) }) }}</dd>
+          <div class="rounded-lg border border-neutral-100 p-3">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("admin.leave.compOff.col.days") }}</dt>
+            <dd class="mt-1 text-sm font-semibold text-neutral-800">{{ t("admin.leave.compOff.daysCount", { n: selectedRow.compOffDays.toFixed(2) }) }}</dd>
           </div>
-          <div class="rounded-lg border border-slate-100 p-3">
-            <dt class="text-xs font-medium text-slate-500">{{ t("admin.leave.compOff.col.expiry") }}</dt>
-            <dd class="mt-1 text-sm font-semibold text-slate-800">{{ formatDay(selectedRow.expiryDate) || "—" }}</dd>
+          <div class="rounded-lg border border-neutral-100 p-3">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("admin.leave.compOff.col.expiry") }}</dt>
+            <dd class="mt-1 text-sm font-semibold text-neutral-800">{{ formatDay(selectedRow.expiryDate) || "—" }}</dd>
           </div>
-          <div class="rounded-lg border border-slate-100 p-3">
-            <dt class="text-xs font-medium text-slate-500">{{ t("common.status") }}</dt>
+          <div class="rounded-lg border border-neutral-100 p-3">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("common.status") }}</dt>
             <dd class="mt-1">
               <span class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset" :class="statusClass(selectedRow.statusValue)">
                 {{ selectedRow.status }}
               </span>
             </dd>
           </div>
-          <div class="rounded-lg border border-slate-100 p-3">
-            <dt class="text-xs font-medium text-slate-500">{{ t("admin.leave.compOff.col.usage") }}</dt>
+          <div class="rounded-lg border border-neutral-100 p-3">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("admin.leave.compOff.col.usage") }}</dt>
             <dd class="mt-1">
               <span class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium ring-1 ring-inset" :class="usageClass(selectedRow.usageStatusValue)">
                 {{ selectedRow.usageStatus }}
               </span>
             </dd>
           </div>
-          <div v-if="selectedRow.managerName" class="rounded-lg border border-slate-100 p-3 sm:col-span-2">
-            <dt class="text-xs font-medium text-slate-500">{{ t("admin.leave.compOff.manager") }}</dt>
-            <dd class="mt-1 text-sm font-semibold text-slate-800">{{ selectedRow.managerName }}</dd>
+          <div v-if="selectedRow.managerName" class="rounded-lg border border-neutral-100 p-3 sm:col-span-2">
+            <dt class="text-xs font-medium text-neutral-500">{{ t("admin.leave.compOff.manager") }}</dt>
+            <dd class="mt-1 text-sm font-semibold text-neutral-800">{{ selectedRow.managerName }}</dd>
           </div>
         </dl>
 
-        <div class="rounded-lg border border-slate-100 p-3">
-          <p class="text-xs font-medium text-slate-500">{{ t("common.reason") }}</p>
-          <p class="mt-1 whitespace-pre-wrap text-sm text-slate-800">{{ selectedRow.reason || "—" }}</p>
+        <div class="rounded-lg border border-neutral-100 p-3">
+          <p class="text-xs font-medium text-neutral-500">{{ t("common.reason") }}</p>
+          <p class="mt-1 whitespace-pre-wrap text-sm text-neutral-800">{{ selectedRow.reason || "—" }}</p>
         </div>
-        <div v-if="selectedRow.rejectReason" class="rounded-lg border border-rose-100 bg-rose-50/60 p-3">
-          <p class="text-xs font-medium text-rose-600">{{ t("admin.leave.compOff.rejectReason") }}</p>
-          <p class="mt-1 whitespace-pre-wrap text-sm text-rose-800">{{ selectedRow.rejectReason }}</p>
+        <div v-if="selectedRow.rejectReason" class="rounded-lg border border-error-100 bg-error-50/60 p-3">
+          <p class="text-xs font-medium text-error-600">{{ t("admin.leave.compOff.rejectReason") }}</p>
+          <p class="mt-1 whitespace-pre-wrap text-sm text-error-800">{{ selectedRow.rejectReason }}</p>
         </div>
       </div>
 
       <template #footer>
-        <div class="flex justify-end border-t border-slate-100 bg-slate-50 px-6 py-4">
+        <div class="flex justify-end border-t border-neutral-100 bg-neutral-50 px-6 py-4">
           <button
             type="button"
-            class="rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-violet-400"
+            class="rounded-lg border border-neutral-200 bg-white px-5 py-2.5 text-sm font-semibold text-neutral-700 transition hover:bg-neutral-100 focus:outline-none focus:ring-2 focus:ring-primary-400"
             @click="detailsOpen = false"
           >
             {{ t("common.close") }}

@@ -5,7 +5,7 @@
       :for="id"
       class="mb-1.5 block text-sm font-medium text-neutral-800"
     >
-      {{ label }}<span v-if="required" class="text-red-500" aria-hidden="true">*</span>
+      {{ label }}<span v-if="required" class="text-error-500" aria-hidden="true">*</span>
     </label>
 
     <component

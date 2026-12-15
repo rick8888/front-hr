@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 sm:px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-5">
-      <h1 class="text-2xl font-bold text-neutral-800">{{ t("admin.leave.reports.history.title") }}</h1>
+      <h1 class="text-xl font-semibold text-neutral-800 tracking-tight">{{ t("admin.leave.reports.history.title") }}</h1>
       <nav class="text-sm text-neutral-500 flex items-center gap-1.5" aria-label="Breadcrumb">
         <RouterLink to="/leave-requests" class="hover:text-secondary-600">
           {{ t("admin.leave.management") }}
@@ -13,7 +13,7 @@
 
     <div
       v-if="error"
-      class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ error }}
     </div>
@@ -56,7 +56,7 @@
           <p class="text-sm text-neutral-500">{{ t("admin.leave.reports.history.kpi.approved") }}</p>
           <p v-if="loading" class="mt-1 flex h-8 items-center">
             <span
-              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-green-600"
+              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-success-600"
               aria-hidden="true"
             />
           </p>
@@ -65,7 +65,7 @@
           </p>
         </div>
         <span
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-green-600"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-success-50 text-success-600"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -85,7 +85,7 @@
           <p class="text-sm text-neutral-500">{{ t("admin.leave.reports.history.kpi.pending") }}</p>
           <p v-if="loading" class="mt-1 flex h-8 items-center">
             <span
-              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-amber-600"
+              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-warning-600"
               aria-hidden="true"
             />
           </p>
@@ -94,7 +94,7 @@
           </p>
         </div>
         <span
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-warning-50 text-warning-600"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path
@@ -114,7 +114,7 @@
           <p class="text-sm text-neutral-500">{{ t("admin.leave.reports.history.kpi.rejected") }}</p>
           <p v-if="loading" class="mt-1 flex h-8 items-center">
             <span
-              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-red-600"
+              class="inline-block h-5 w-5 animate-spin rounded-full border-2 border-neutral-200 border-t-error-600"
               aria-hidden="true"
             />
           </p>
@@ -123,7 +123,7 @@
           </p>
         </div>
         <span
-          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-red-50 text-red-600"
+          class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-error-50 text-error-600"
         >
           <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path

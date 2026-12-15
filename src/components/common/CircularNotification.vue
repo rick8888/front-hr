@@ -2,29 +2,18 @@
   <div class="relative inline-block" ref="containerRef">
     <!-- Notification Button -->
     <button
-      @click.stop="toggleNotifications"
-      class="relative p-2 hover:bg-neutral-100 rounded-lg transition-colors"
-      :class="{ 'bg-neutral-100': isOpen }"
       ref="buttonRef"
+      type="button"
+      class="btn-icon relative h-9 w-9"
+      :class="{ 'bg-neutral-100 text-neutral-800': isOpen }"
+      aria-label="Notifications"
+      :aria-expanded="isOpen"
+      @click.stop="toggleNotifications"
     >
-      <svg
-        class="w-6 h-6 text-neutral-600"
-        fill="none"
-        stroke="currentColor"
-        viewBox="0 0 24 24"
-      >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-        />
-      </svg>
-      
-      <!-- Circular Badge -->
+      <Bell class="h-[18px] w-[18px]" aria-hidden="true" />
       <span
         v-if="unreadCount > 0"
-        class="absolute -top-1 -right-1 w-5 h-5 bg-error-500 text-white rounded-full flex items-center justify-center text-xs font-bold shadow-lg border-2 border-white"
+        class="absolute right-1 top-1 inline-flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-error-600 px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-surface"
       >
         {{ unreadCount > 99 ? '99+' : unreadCount }}
       </span>
@@ -41,7 +30,7 @@
     >
       <div
         v-if="isOpen"
-        class="absolute right-0 mt-2 w-80 bg-white rounded-xl shadow-xl border border-neutral-200 z-50 max-h-96 overflow-hidden flex flex-col"
+        class="absolute right-0 mt-1 w-80 bg-surface rounded-md shadow-md border border-neutral-200 z-50 max-h-96 overflow-hidden flex flex-col"
         ref="dropdownRef"
       >
         <!-- Header -->
@@ -227,6 +216,7 @@
 </template>
 
 <script setup>
+import { Bell } from "lucide-vue-next";
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
 import { formatDistanceToNow } from "date-fns";
@@ -292,13 +282,13 @@ const formatTime = (date) => {
 
 const getNotificationIconClass = (type) => {
   const classes = {
-    info: "bg-blue-100",
-    success: "bg-green-100",
-    warning: "bg-yellow-100",
-    error: "bg-red-100",
-    leave: "bg-purple-100",
-    payslip: "bg-indigo-100",
-    attendance: "bg-cyan-100",
+    info: "bg-primary-100",
+    success: "bg-success-100",
+    warning: "bg-warning-100",
+    error: "bg-error-100",
+    leave: "bg-primary-100",
+    payslip: "bg-primary-100",
+    attendance: "bg-primary-100",
     default: "bg-neutral-100",
   };
   return classes[type] || classes.default;
@@ -306,13 +296,13 @@ const getNotificationIconClass = (type) => {
 
 const getNotificationIconColor = (type) => {
   const colors = {
-    info: "text-blue-600",
-    success: "text-green-600",
-    warning: "text-yellow-600",
-    error: "text-red-600",
-    leave: "text-purple-600",
-    payslip: "text-indigo-600",
-    attendance: "text-cyan-600",
+    info: "text-primary-600",
+    success: "text-success-600",
+    warning: "text-warning-600",
+    error: "text-error-600",
+    leave: "text-primary-600",
+    payslip: "text-primary-600",
+    attendance: "text-primary-600",
     default: "text-neutral-600",
   };
   return colors[type] || colors.default;

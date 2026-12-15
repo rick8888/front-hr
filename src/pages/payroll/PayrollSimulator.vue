@@ -2,7 +2,7 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-7xl mx-auto">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-6">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">
           {{ t("admin.payroll.simulator.title") }}
         </h1>
         <p class="text-sm text-neutral-600 mt-1">
@@ -170,7 +170,7 @@
         <div
           v-if="preview"
           role="alert"
-          class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          class="rounded-xl border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
         >
           {{ t("admin.payroll.simulator.rulesNotValidated") }}
         </div>
@@ -184,7 +184,7 @@
         <div
           v-if="preview?.countryCode === 'CI' || preview?.countryCode === 'SN' || preview?.countryCode === 'CD' || preview?.countryCode === 'CG'"
           role="alert"
-          class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          class="rounded-xl border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
         >
           {{ t("admin.payroll.simulator.provisionalCountryRules") }}
         </div>
@@ -199,7 +199,7 @@
         <div
           v-if="preview?.attendance.pending_attendance_days > 0"
           role="status"
-          class="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+          class="rounded-xl border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
         >
           {{
             t("admin.payroll.simulator.pendingAttendance", {
@@ -300,27 +300,27 @@ const attendanceItems = computed(() => {
     {
       label: t("admin.payroll.attendance.daysWorked"),
       value: days(attendance.days_worked),
-      valueClass: "text-green-700",
+      valueClass: "text-success-700",
     },
     {
       label: t("admin.payroll.attendance.paidLeave"),
       value: days(attendance.leave_days),
-      valueClass: "text-amber-700",
+      valueClass: "text-warning-700",
     },
     {
       label: t("admin.payroll.attendance.recordedAbsences"),
       value: days(attendance.recorded_absent_days),
-      valueClass: "text-red-600",
+      valueClass: "text-error-600",
     },
     {
       label: t("admin.payroll.attendance.noShows"),
       value: days(attendance.no_show_days),
-      valueClass: "text-red-600",
+      valueClass: "text-error-600",
     },
     {
       label: t("admin.payroll.attendance.pending"),
       value: days(attendance.pending_attendance_days),
-      valueClass: "text-amber-700",
+      valueClass: "text-warning-700",
     },
     {
       label: t("admin.payroll.attendance.unpaidLeave"),
@@ -335,7 +335,7 @@ const attendanceItems = computed(() => {
     {
       label: t("admin.payroll.attendance.overtime"),
       value: `${Number(attendance.overtime_hours ?? 0).toFixed(1)} h`,
-      valueClass: "text-sky-700",
+      valueClass: "text-primary-700",
     },
   ];
 });

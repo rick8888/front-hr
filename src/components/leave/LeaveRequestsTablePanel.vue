@@ -1,221 +1,158 @@
 <template>
-  <section
-    class="bg-white rounded-lg border border-neutral-200 shadow-sm overflow-visible"
-    @click="handleRootClick"
-  >
-    <div
-      class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between px-5 md:px-6 pt-5 md:pt-6 pb-4 border-b border-neutral-100"
-    >
-      <h2 class="text-base font-semibold text-neutral-800">
+  <section class="panel listing-shell overflow-hidden" @click="handleRootClick">
+    <header class="listing-shell__header flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
+      <h2 class="text-sm font-semibold text-neutral-900">
         {{ t("admin.leave.listTitle") }}
+        <span v-if="!loading" class="ml-1 font-normal tabular-nums text-neutral-500">{{ total }}</span>
       </h2>
-      <button
-        type="button"
-        class="inline-flex items-center justify-center gap-2 rounded-lg bg-secondary-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-secondary-700 transition-colors w-full sm:w-auto"
-        @click="$emit('add')"
-      >
-        + {{ t("admin.leave.add") }}
-      </button>
-    </div>
-
-    <div
-      class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 md:px-6 py-4 border-b border-neutral-100"
-    >
-      <div class="flex items-center gap-2 text-sm text-neutral-600">
-        <span>{{ t("admin.attendance.showEntries") }}</span>
-        <select
-          :value="pageSize"
-          class="rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-sm text-neutral-800 focus:border-secondary-500 focus:outline-none focus:ring-1 focus:ring-secondary-500"
-          @change="$emit('update:pageSize', Number($event.target.value))"
-        >
-          <option v-for="n in pageSizeOptions" :key="n" :value="n">
-            {{ n }}
-          </option>
-        </select>
-        <span>{{ t("admin.attendance.entries") }}</span>
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        <div class="relative w-full sm:w-64">
+          <label class="sr-only" for="leave-requests-search">{{ t("common.search") }}</label>
+          <Search
+            class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+            aria-hidden="true"
+          />
+          <input
+            id="leave-requests-search"
+            :value="searchQuery"
+            type="search"
+            :placeholder="t('common.search')"
+            class="input-base pl-8"
+            @input="$emit('update:searchQuery', $event.target.value)"
+          />
+        </div>
+        <button type="button" class="btn-primary w-full sm:w-auto" @click="$emit('add')">
+          <Plus class="h-4 w-4" aria-hidden="true" />
+          {{ t("admin.leave.add") }}
+        </button>
       </div>
-      <div class="flex items-center gap-2 w-full sm:w-auto sm:min-w-[200px]">
-        <label class="sr-only" for="leave-requests-search">{{ t("common.search") }}</label>
-        <input
-          id="leave-requests-search"
-          :value="searchQuery"
-          type="search"
-          :placeholder="t('common.search')"
-          class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-800 placeholder:text-neutral-400 focus:border-secondary-500 focus:outline-none focus:ring-1 focus:ring-secondary-500"
-          @input="$emit('update:searchQuery', $event.target.value)"
-        />
-      </div>
-    </div>
+    </header>
 
     <div class="overflow-x-auto">
-      <table v-responsive-table-cards class="min-w-full text-left border-collapse">
+      <table v-responsive-table-cards class="data-table">
         <thead>
-          <tr class="border-b border-neutral-200 bg-neutral-50/80">
-            <th
-              v-for="col in columns"
-              :key="col.key"
-              scope="col"
-              class="px-5 md:px-6 py-3 text-xs font-medium uppercase tracking-wider text-neutral-500 whitespace-nowrap"
-              :class="col.thClass"
-            >
+          <tr>
+            <th v-for="col in columns" :key="col.key" scope="col" :class="col.thClass">
               {{ col.label }}
             </th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-neutral-100">
+        <tbody>
           <tr v-if="loading">
-            <td :colspan="columns.length" class="px-6 py-16 text-center">
-              <div class="inline-flex items-center justify-center gap-2 text-sm text-neutral-500">
-                <span
-                  class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-300 border-t-secondary-600"
-                  aria-hidden="true"
-                />
-                {{ t("common.loading") }}
-              </div>
+            <td :colspan="columns.length" class="!py-12 text-center text-neutral-500">
+              {{ t("common.loading") }}
             </td>
           </tr>
           <tr v-else-if="rows.length === 0">
-            <td :colspan="columns.length" class="px-6 py-16 text-center">
-              <p class="text-sm font-medium text-neutral-700">
-                {{ t("admin.leave.emptyTitle") }}
-              </p>
-              <p class="text-sm text-neutral-500 mt-1">
-                {{ t("admin.leave.emptyHint") }}
-              </p>
+            <td :colspan="columns.length" class="!py-12 text-center">
+              <p class="font-medium text-neutral-700">{{ t("admin.leave.emptyTitle") }}</p>
+              <p class="mt-1 text-neutral-500">{{ t("admin.leave.emptyHint") }}</p>
             </td>
           </tr>
           <template v-else>
-            <tr
-              v-for="row in rows"
-              :key="row.id"
-              class="hover:bg-neutral-50/60 transition-colors"
-            >
-            <td class="px-5 md:px-6 py-4">
-              <div class="flex items-center gap-3">
-                <EmployeeAvatar
-                  :name="row.employee"
-                  :avatar-url="row.employeeAvatarUrl"
-                  size-class="h-9 w-9 text-xs"
-                />
-                <div class="min-w-0">
-                  <p class="text-sm font-semibold text-neutral-900 truncate">
-                    {{ row.employee }}
-                  </p>
-                  <p class="text-xs text-neutral-500">{{ row.employeeCode }}</p>
-                </div>
-              </div>
-            </td>
-            <td class="px-5 md:px-6 py-4 text-sm text-neutral-800">
-              {{ row.leaveType }}
-            </td>
-            <td class="px-5 md:px-6 py-4 text-neutral-800">
-              <div class="flex flex-col gap-0.5 leading-tight">
-                <span class="text-sm">{{ formatDay(row.from) }}</span>
-                <span class="text-xs text-neutral-400 font-normal">{{ t("admin.leave.dateTo") }}</span>
-                <span class="text-sm">{{ formatDay(row.to) }}</span>
-              </div>
-            </td>
-            <td class="px-5 md:px-6 py-4">
-              <span
-                class="inline-flex rounded-md px-2.5 py-1 text-xs font-medium"
-                :class="statusClass(row.statusValue)"
-              >
-                {{ row.status }}
-              </span>
-            </td>
-            <td class="px-5 md:px-6 py-4 text-sm text-neutral-500">
-              {{ row.document ? t("common.view") : t("common.notApplicable") }}
-            </td>
-            <td class="px-5 md:px-6 py-4 text-right relative">
-              <button
-                type="button"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 transition-colors"
-                :aria-expanded="menuOpenFor === row.id"
-                aria-haspopup="true"
-                :aria-label="t('admin.leave.actionsFor', { name: row.employee })"
-                @click.stop="toggleMenu(row.id)"
-              >
-                <svg
-                  class="w-5 h-5"
-                  fill="currentColor"
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M12 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4zm0 6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"
+            <tr v-for="row in rows" :key="row.id">
+              <td>
+                <div class="flex items-center gap-2.5">
+                  <EmployeeAvatar
+                    :name="row.employee"
+                    :avatar-url="row.employeeAvatarUrl"
+                    size-class="h-8 w-8 text-xs"
                   />
-                </svg>
-              </button>
-              <div
-                v-if="menuOpenFor === row.id"
-                class="absolute right-4 md:right-6 top-full mt-0.5 z-20 w-40 rounded-lg border border-neutral-200 bg-white py-1 shadow-md"
-                role="menu"
-                @click.stop
-              >
-                <button
-                  v-if="row.statusValue === 'pending'"
-                  type="button"
-                  class="w-full px-3 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-50"
-                  role="menuitem"
-                  @click="onApprove(row)"
+                  <div class="min-w-0">
+                    <p class="truncate font-medium text-neutral-900">{{ row.employee }}</p>
+                    <p class="text-xs tabular-nums text-neutral-500">{{ row.employeeCode }}</p>
+                  </div>
+                </div>
+              </td>
+              <td>{{ row.leaveType }}</td>
+              <td class="whitespace-nowrap tabular-nums">
+                {{ formatDay(row.from) }}
+                <span class="mx-1 text-neutral-400">→</span>
+                {{ formatDay(row.to) }}
+                <span class="sr-only">{{ t("admin.leave.dateTo") }}</span>
+              </td>
+              <td>
+                <span class="badge" :class="statusClass(row.statusValue)">{{ row.status }}</span>
+              </td>
+              <td class="text-neutral-500">
+                {{ row.document ? t("common.view") : t("common.notApplicable") }}
+              </td>
+              <td class="text-right">
+                <TableRowMenu
+                  :open="menuOpenFor === row.id"
+                  :aria-label="t('admin.leave.actionsFor', { name: row.employee })"
+                  @toggle="toggleMenu(row.id)"
+                  @close="menuOpenFor = null"
                 >
-                  {{ t("admin.leave.approve") }}
-                </button>
-                <button
-                  v-if="row.statusValue === 'pending'"
-                  type="button"
-                  class="w-full px-3 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-50"
-                  role="menuitem"
-                  @click="onReject(row)"
-                >
-                  {{ t("admin.leave.reject") }}
-                </button>
-                <button
-                  type="button"
-                  class="w-full px-3 py-2 text-left text-sm text-neutral-700 hover:bg-neutral-50"
-                  role="menuitem"
-                  @click="menuOpenFor = null"
-                >
-                  {{ t("admin.leave.close") }}
-                </button>
-              </div>
-            </td>
-          </tr>
+                  <button
+                    v-if="row.statusValue === 'pending'"
+                    type="button"
+                    role="menuitem"
+                    class="menu-item"
+                    @click="onApprove(row)"
+                  >
+                    <Check class="h-4 w-4 text-neutral-500" aria-hidden="true" />
+                    {{ t("admin.leave.approve") }}
+                  </button>
+                  <button
+                    v-if="row.statusValue === 'pending'"
+                    type="button"
+                    role="menuitem"
+                    class="menu-item"
+                    @click="onReject(row)"
+                  >
+                    <X class="h-4 w-4 text-neutral-500" aria-hidden="true" />
+                    {{ t("admin.leave.reject") }}
+                  </button>
+                  <button type="button" role="menuitem" class="menu-item" @click="menuOpenFor = null">
+                    {{ t("admin.leave.close") }}
+                  </button>
+                </TableRowMenu>
+              </td>
+            </tr>
           </template>
         </tbody>
       </table>
     </div>
 
     <div
-      class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between px-5 md:px-6 py-4 border-t border-neutral-100"
+      class="listing-shell__footer flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 px-4 py-2.5 text-[13px] text-neutral-600"
     >
-      <p class="text-sm text-neutral-600">
-        {{ t("common.showingEntries", { from: rangeFrom, to: rangeTo, total }) }}
-      </p>
-      <nav class="flex flex-wrap items-center justify-end gap-1" aria-label="Pagination">
+      <div class="flex items-center gap-3">
+        <label class="flex items-center gap-2 max-sm:hidden">
+          <span>{{ t("admin.attendance.showEntries") }}</span>
+          <select
+            :value="pageSize"
+            class="input-base h-8 w-auto py-0 pr-8 text-[13px]"
+            @change="$emit('update:pageSize', Number($event.target.value))"
+          >
+            <option v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</option>
+          </select>
+        </label>
+        <span class="tabular-nums">{{ t("common.showingEntries", { from: rangeFrom, to: rangeTo, total }) }}</span>
+      </div>
+      <nav class="flex flex-wrap items-center gap-1" aria-label="Pagination">
         <button
           type="button"
-          class="min-w-[2.25rem] rounded-lg border border-neutral-200 px-3 py-1.5 text-sm text-neutral-600 hover:bg-neutral-50 disabled:opacity-45 disabled:pointer-events-none transition-colors"
+          class="btn-outline btn-sm w-8 px-0"
           :disabled="currentPage <= 1"
+          :aria-label="t('common.previous')"
           @click="$emit('update:currentPage', currentPage - 1)"
         >
-          {{ t("common.previous") }}
+          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
         </button>
         <template v-for="(item, idx) in visiblePages" :key="idx">
-          <span
-            v-if="item === 'ellipsis'"
-            class="px-2 py-1.5 text-sm text-neutral-400 select-none"
-            >...</span
-          >
+          <span v-if="item === 'ellipsis'" class="px-1 text-neutral-400">…</span>
           <button
             v-else
             type="button"
-            class="min-w-[2.25rem] rounded-lg border px-3 py-1.5 text-sm transition-colors"
+            class="btn-sm min-w-[2rem] rounded-md px-2 tabular-nums transition-colors"
             :class="
               item === currentPage
-                ? 'border-secondary-600 bg-secondary-600 text-white shadow-sm'
-                : 'border-neutral-200 text-neutral-700 hover:bg-neutral-50'
+                ? 'bg-neutral-100 font-semibold text-neutral-900'
+                : 'text-neutral-600 hover:bg-neutral-100'
             "
+            :aria-current="item === currentPage ? 'page' : undefined"
             @click="$emit('update:currentPage', item)"
           >
             {{ item }}
@@ -223,11 +160,12 @@
         </template>
         <button
           type="button"
-          class="min-w-[2.25rem] rounded-lg border border-neutral-200 px-3 py-1.5 text-sm text-neutral-600 hover:bg-neutral-50 disabled:opacity-45 disabled:pointer-events-none transition-colors"
+          class="btn-outline btn-sm w-8 px-0"
           :disabled="currentPage >= pageCount"
+          :aria-label="t('common.next')"
           @click="$emit('update:currentPage', currentPage + 1)"
         >
-          {{ t("common.next") }}
+          <ChevronRight class="h-4 w-4" aria-hidden="true" />
         </button>
       </nav>
     </div>
@@ -240,7 +178,9 @@ import { format } from "date-fns";
 import { enUS, fr } from "date-fns/locale";
 import { getVisiblePages } from "../../composables/useLeaveRequestsTable.js";
 import { useI18n } from "../../i18n/index.js";
+import { Check, ChevronLeft, ChevronRight, Plus, Search, X } from "lucide-vue-next";
 import EmployeeAvatar from "../common/EmployeeAvatar.vue";
+import TableRowMenu from "../common/TableRowMenu.vue";
 import { catalogStatusClass } from "../../stores/entityStatusCatalog.store.js";
 
 const { t, locale, bcp47 } = useI18n();

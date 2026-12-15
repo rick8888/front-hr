@@ -170,6 +170,6 @@ function expiryLabel(expiryDate) {
 }
 
 function expiryColorClass(expiryDate) {
-  return isExpired(expiryDate) ? "text-rose-600" : "text-amber-600";
+  return isExpired(expiryDate) ? "text-error-600" : "text-warning-600";
 }
 </script>

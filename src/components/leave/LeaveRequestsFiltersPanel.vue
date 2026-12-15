@@ -1,18 +1,15 @@
 <template>
-  <section
-    class="bg-white rounded-lg border border-neutral-200 shadow-sm p-5 md:p-6 mb-6"
-  >
-    <h2 class="text-base font-semibold text-neutral-800 mb-4">{{ t("admin.leave.filters") }}</h2>
-    <div
-      class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 md:gap-5"
-    >
-      <div class="space-y-1.5">
-        <label class="block text-xs font-medium text-neutral-500">{{
+  <CollapsibleFilters class="mb-4">
+  <section class="panel px-4 py-3" :aria-label="t('admin.leave.filters')">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div>
+        <label for="lr-filter-employee" class="label-base">{{
           t("admin.leave.filterEmployee")
         }}</label>
         <select
+          id="lr-filter-employee"
           :value="modelValue.employeeCode"
-          class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-800 focus:border-secondary-500 focus:outline-none focus:ring-1 focus:ring-secondary-500"
+          class="input-base"
           @change="patch('employeeCode', $event.target.value)"
         >
           <option value="">{{ t("admin.leave.allEmployees") }}</option>
@@ -25,24 +22,26 @@
           </option>
         </select>
       </div>
-      <div class="space-y-1.5">
-        <label class="block text-xs font-medium text-neutral-500">{{
+      <div>
+        <label for="lr-filter-date" class="label-base">{{
           t("admin.leave.filterDate")
         }}</label>
         <input
+          id="lr-filter-date"
           :value="modelValue.date"
           type="date"
-          class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-800 focus:border-secondary-500 focus:outline-none focus:ring-1 focus:ring-secondary-500"
+          class="input-base"
           @input="patch('date', $event.target.value)"
         />
       </div>
-      <div class="space-y-1.5">
-        <label class="block text-xs font-medium text-neutral-500">{{
+      <div>
+        <label for="lr-filter-type" class="label-base">{{
           t("admin.leave.filterType")
         }}</label>
         <select
+          id="lr-filter-type"
           :value="modelValue.leaveType"
-          class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-800 focus:border-secondary-500 focus:outline-none focus:ring-1 focus:ring-secondary-500"
+          class="input-base"
           @change="patch('leaveType', $event.target.value)"
         >
           <option value="">{{ t("common.selectOption") }}</option>
@@ -51,13 +50,14 @@
           </option>
         </select>
       </div>
-      <div class="space-y-1.5">
-        <label class="block text-xs font-medium text-neutral-500">{{
+      <div>
+        <label for="lr-filter-status" class="label-base">{{
           t("admin.leave.filterStatus")
         }}</label>
         <select
+          id="lr-filter-status"
           :value="modelValue.status"
-          class="w-full rounded-lg border border-neutral-300 bg-white px-3 py-2.5 text-sm text-neutral-800 focus:border-secondary-500 focus:outline-none focus:ring-1 focus:ring-secondary-500"
+          class="input-base"
           @change="patch('status', $event.target.value)"
         >
           <option value="">{{ t("common.selectOption") }}</option>
@@ -68,9 +68,11 @@
       </div>
     </div>
   </section>
+  </CollapsibleFilters>
 </template>
 
 <script setup>
+import CollapsibleFilters from "../common/CollapsibleFilters.vue";
 import { useI18n } from "../../i18n/index.js";
 
 const { t } = useI18n();

@@ -1,10 +1,10 @@
 <template>
   <div
-    class="auth-layout flex min-h-screen min-h-[100dvh] bg-gradient-to-br from-neutral-50 via-white to-neutral-50"
+    class="auth-layout flex min-h-screen min-h-[100dvh] bg-neutral-50 "
   >
     <!-- Left Side - Illustration/Info -->
     <div
-      class="relative hidden min-h-0 shrink-0 flex-col items-center justify-center overflow-hidden p-8 lg:flex lg:min-h-screen lg:w-1/2 bg-gradient-to-br from-primary-600 via-primary-500 to-secondary-600"
+      class="relative hidden min-h-0 shrink-0 flex-col items-center justify-center overflow-hidden p-8 lg:flex lg:min-h-screen lg:w-1/2 bg-primary-600 "
     >
       <!-- Animated Background Pattern -->
       <div class="absolute inset-0 opacity-10">
@@ -37,7 +37,7 @@
             class="h-12 w-12 rounded-2xl shadow-xl"
           />
           <div>
-            <h1 class="text-2xl font-bold text-white">Bravo RH</h1>
+            <h1 class="text-xl font-semibold text-white tracking-tight">Bravo RH</h1>
             <p class="text-xs text-primary-100">HR Management System</p>
           </div>
         </div>

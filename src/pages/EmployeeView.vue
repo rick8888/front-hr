@@ -2,13 +2,13 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto space-y-4">
     <div
       v-if="pageError"
-      class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+      class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
     >
       {{ pageError }}
     </div>
     <div
       v-else-if="extrasError"
-      class="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+      class="rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
     >
       {{ extrasError }}
     </div>

@@ -1,92 +1,90 @@
 <template>
-  <section
-    class="rounded-lg border border-neutral-200 bg-white shadow-sm"
-    @click="$emit('dismiss')"
-  >
-    <header
-      v-if="title"
-      class="flex items-center justify-between gap-4 border-b border-neutral-100 px-5 pt-5 md:px-6 md:pt-6"
-    >
-      <h2 class="text-base font-semibold text-neutral-800">{{ title }}</h2>
-    </header>
-
-    <!-- Toolbar -->
-    <div
-      class="flex w-full flex-col gap-4 border-b border-neutral-100 px-5 py-5 md:flex-row md:items-center md:justify-between md:px-6 md:py-5"
-    >
-      <div class="flex items-center gap-4">
-        <select
-          :value="pageSize"
-          class="h-9 w-[3.75rem] rounded-md border border-neutral-300 bg-white text-center text-sm text-neutral-800 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-          :aria-label="t('common.rowsPerPage')"
-          @change="$emit('update:pageSize', Number($event.target.value))"
-        >
-          <option v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</option>
-        </select>
+  <section class="panel listing-shell overflow-hidden" @click="$emit('dismiss')">
+    <!-- En-tête : titre, effectif, recherche, action -->
+    <header class="listing-shell__header flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
+      <div v-if="title || subtitle" class="min-w-0">
+        <h2 v-if="title" class="text-sm font-semibold text-neutral-900">
+          {{ title }}
+          <span v-if="count != null" class="ml-1 font-normal tabular-nums text-neutral-500">{{ count }}</span>
+        </h2>
+        <p v-if="subtitle" class="text-xs text-neutral-500">{{ subtitle }}</p>
       </div>
 
-      <div class="flex min-w-0 flex-1 justify-center px-0 md:px-4">
-        <input
-          :id="searchId"
-          :value="searchQuery"
-          type="search"
-          class="w-full max-w-xl rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-800 placeholder:text-neutral-400 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-          :placeholder="searchPlaceholder"
-          @input="$emit('update:searchQuery', $event.target.value)"
-          @click.stop
-        />
-      </div>
-
-      <div v-if="addButtonLabel" class="flex shrink-0 justify-start md:justify-end">
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto" :class="{ 'sm:ml-auto': !title && !subtitle }">
+        <div class="relative w-full sm:w-64">
+          <Search
+            class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-400"
+            aria-hidden="true"
+          />
+          <input
+            :id="searchId"
+            :value="searchQuery"
+            type="search"
+            class="input-base pl-8"
+            :placeholder="searchPlaceholder"
+            :aria-label="searchPlaceholder"
+            @input="$emit('update:searchQuery', $event.target.value)"
+            @click.stop
+          />
+        </div>
         <button
+          v-if="addButtonLabel"
           type="button"
-          class="inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-indigo-100 bg-indigo-50 px-4 py-2 text-sm font-medium text-indigo-900 shadow-xs transition-colors hover:bg-indigo-100 md:w-auto"
+          class="btn-primary w-full sm:w-auto"
           @click.stop="$emit('add')"
         >
           {{ addButtonLabel }}
         </button>
       </div>
-    </div>
+    </header>
 
     <div class="overflow-x-auto">
-      <table v-responsive-table-cards class="min-w-full border-collapse text-left">
+      <table v-responsive-table-cards class="data-table">
         <slot />
       </table>
     </div>
 
+    <!-- Pied : taille de page, plage, pages -->
     <div
-      class="flex flex-col gap-3 border-t border-neutral-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6"
+      class="listing-shell__footer flex flex-wrap items-center justify-between gap-3 border-t border-neutral-200 px-4 py-2.5 text-[13px] text-neutral-600"
     >
-      <p class="text-sm text-neutral-600">
-        {{ t("common.showingEntries", { from: rangeFrom, to: rangeTo, total }) }}
-      </p>
-      <nav class="flex flex-wrap items-center justify-end gap-1" aria-label="Pagination">
+      <div class="flex items-center gap-3">
+        <label class="flex items-center gap-2 max-sm:hidden">
+          <span>{{ t("common.show") }}</span>
+          <select
+            :value="pageSize"
+            class="input-base h-8 w-auto py-0 pr-8 text-[13px]"
+            :aria-label="t('common.rowsPerPage')"
+            @change="$emit('update:pageSize', Number($event.target.value))"
+          >
+            <option v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</option>
+          </select>
+        </label>
+        <span class="tabular-nums">{{ t("common.showingEntries", { from: rangeFrom, to: rangeTo, total }) }}</span>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1" aria-label="Pagination">
         <button
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-50 disabled:pointer-events-none disabled:opacity-40"
+          class="btn-outline btn-sm w-8 px-0"
           :disabled="currentPage <= 1"
           :aria-label="t('common.previousPage')"
           @click="$emit('update:currentPage', currentPage - 1)"
         >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
-          </svg>
+          <ChevronLeft class="h-4 w-4" aria-hidden="true" />
         </button>
         <template v-for="(item, idx) in visiblePages" :key="idx">
-          <span
-            v-if="item === 'ellipsis'"
-            class="flex h-9 min-w-[2.25rem] items-center justify-center px-1 text-sm text-neutral-400"
-            >...</span
-          >
+          <span v-if="item === 'ellipsis'" class="px-1 text-neutral-400">…</span>
           <button
             v-else
             type="button"
-            class="flex h-9 min-w-[2.25rem] items-center justify-center rounded-md border text-sm font-medium transition-colors"
+            class="btn-sm min-w-[2rem] rounded-md px-2 tabular-nums transition-colors"
             :class="
               item === currentPage
-                ? 'border-primary-600 bg-primary-600 text-white shadow-sm'
-                : 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'
+                ? 'bg-neutral-100 font-semibold text-neutral-900'
+                : 'text-neutral-600 hover:bg-neutral-100'
             "
+            :aria-current="item === currentPage ? 'page' : undefined"
             @click="$emit('update:currentPage', item)"
           >
             {{ item }}
@@ -94,14 +92,12 @@
         </template>
         <button
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-md border border-neutral-200 text-neutral-600 transition-colors hover:bg-neutral-50 disabled:pointer-events-none disabled:opacity-40"
+          class="btn-outline btn-sm w-8 px-0"
           :disabled="currentPage >= pageCount"
           :aria-label="t('common.nextPage')"
           @click="$emit('update:currentPage', currentPage + 1)"
         >
-          <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
+          <ChevronRight class="h-4 w-4" aria-hidden="true" />
         </button>
       </nav>
     </div>
@@ -110,6 +106,7 @@
 
 <script setup>
 import { computed } from "vue";
+import { ChevronLeft, ChevronRight, Search } from "lucide-vue-next";
 import { getVisiblePages } from "../../composables/useLeaveRequestsTable.js";
 import { useI18n } from "../../i18n/index.js";
 
@@ -139,6 +136,10 @@ const props = defineProps({
   },
   searchId: { type: String, default: "listing-search" },
   title: { type: String, default: "" },
+  /** Facultatif : sous-titre sous le titre. */
+  subtitle: { type: String, default: "" },
+  /** Facultatif : effectif affiché à côté du titre. */
+  count: { type: Number, default: null },
 });
 
 const visiblePages = computed(() =>

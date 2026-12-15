@@ -12,11 +12,11 @@
         class="flex items-center gap-3"
       >
         <span
-          class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-emerald-100"
+          class="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-success-100"
           aria-hidden="true"
         >
           <svg
-            class="h-3.5 w-3.5 text-emerald-600"
+            class="h-3.5 w-3.5 text-success-600"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"

@@ -25,7 +25,8 @@ export function initialsFromName(name) {
 }
 
 export function avatarColor(name) {
-  const colors = ["#6366f1", "#8b5cf6", "#0ea5e9", "#059669", "#d97706", "#dc2626", "#7c3aed"];
+  // Teintes sobres alignées sur le design system (pas de violet).
+  const colors = ["#2563EB", "#0F766E", "#475569", "#B45309", "#1E40AF", "#15803D", "#334155"];
   let h = 0;
   for (let i = 0; i < (name || "").length; i++) h += name.charCodeAt(i);
   return colors[h % colors.length];

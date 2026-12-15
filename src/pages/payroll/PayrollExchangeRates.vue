@@ -2,13 +2,13 @@
   <div class="mx-auto max-w-6xl px-4 py-4 sm:px-8 sm:py-6">
     <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
       <div>
-        <h1 class="text-2xl font-bold text-neutral-900">{{ t("statutory.rates.title") }}</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.rates.title") }}</h1>
         <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.rates.subtitle") }}</p>
       </div>
       <button type="button" class="btn-secondary" @click="openForm">+ {{ t("statutory.rates.add") }}</button>
     </div>
 
-    <p class="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+    <p class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800">
       {{ t("statutory.rates.missingHint") }}
     </p>
 
@@ -43,7 +43,7 @@
             <td class="px-4 py-3">
               <span
                 class="rounded-full px-2 py-0.5 text-xs font-medium"
-                :class="rate.is_official ? 'bg-sky-50 text-sky-800' : 'bg-neutral-100 text-neutral-700'"
+                :class="rate.is_official ? 'bg-primary-50 text-primary-800' : 'bg-neutral-100 text-neutral-700'"
               >
                 {{ rate.is_official ? t("statutory.rates.official") : t("statutory.rates.own") }}
               </span>

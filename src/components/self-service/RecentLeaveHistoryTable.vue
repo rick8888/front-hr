@@ -80,9 +80,9 @@ function tStatus(status) {
 }
 
 const STATUS_CLASSES = {
-  Approved: "bg-emerald-50 text-emerald-700",
-  Pending: "bg-amber-50 text-amber-700",
-  Rejected: "bg-rose-50 text-rose-700",
+  Approved: "bg-success-50 text-success-700",
+  Pending: "bg-warning-50 text-warning-700",
+  Rejected: "bg-error-50 text-error-700",
 };
 
 function statusClass(status) {

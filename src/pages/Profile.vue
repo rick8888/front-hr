@@ -3,7 +3,7 @@
     <div class="max-w-7xl mx-auto space-y-6">
       <div
         v-if="error"
-        class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+        class="rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
       >
         {{ error }}
       </div>
@@ -68,13 +68,13 @@
 
         <div
           v-if="passwordError"
-          class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700"
         >
           {{ passwordError }}
         </div>
         <div
           v-else-if="passwordSuccess"
-          class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+          class="mb-4 rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-700"
         >
           {{ passwordSuccess }}
         </div>

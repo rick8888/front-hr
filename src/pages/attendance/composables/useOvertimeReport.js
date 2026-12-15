@@ -212,7 +212,8 @@ export function useOvertimeReport() {
     for (const record of overtimeRecords.value) {
       totals[record.dayType] = (totals[record.dayType] || 0) + record.overtimeMinutes;
     }
-    const colors = { weekday: "#8b5cf6", weekend: "#0ea5e9", holiday: "#eab308" };
+    // Couleurs de la charte : primaire, avertissement, texte secondaire.
+    const colors = { weekday: "#2563EB", weekend: "#D97706", holiday: "#64748B" };
     const keys = typeCatalog.value.length
       ? typeCatalog.value.filter((item) => item.isActive).map((item) => item.code)
       : ["weekday", "weekend", "holiday"];
@@ -220,7 +221,7 @@ export function useOvertimeReport() {
       key,
       label: dayTypeName(key),
       value: totals[key] || 0,
-      color: colors[key] || "#737373",
+      color: colors[key] || "#94A3B8",
     }));
   });
 

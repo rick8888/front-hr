@@ -181,7 +181,7 @@
           <button
             type="submit"
             :disabled="isLoading"
-            class="w-full py-2.5 bg-gradient-to-r from-primary-500 to-primary-600 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:from-primary-600 hover:to-primary-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md flex items-center justify-center gap-2 text-sm"
+            class="w-full py-2.5 bg-primary-500 text-white font-semibold rounded-lg shadow-md hover:shadow-lg hover:bg-primary-600 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-md flex items-center justify-center gap-2 text-sm"
           >
             <svg
               v-if="isLoading"

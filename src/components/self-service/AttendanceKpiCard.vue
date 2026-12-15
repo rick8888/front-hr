@@ -55,10 +55,10 @@ const props = defineProps({
 });
 
 const TONES = {
-  success: { badge: "bg-emerald-50 text-emerald-600", note: "text-emerald-600" },
-  danger: { badge: "bg-rose-50 text-rose-600", note: "text-rose-600" },
-  warning: { badge: "bg-amber-50 text-amber-600", note: "text-amber-600" },
-  info: { badge: "bg-sky-50 text-sky-600", note: "text-sky-600" },
+  success: { badge: "bg-success-50 text-success-600", note: "text-success-600" },
+  danger: { badge: "bg-error-50 text-error-600", note: "text-error-600" },
+  warning: { badge: "bg-warning-50 text-warning-600", note: "text-warning-600" },
+  info: { badge: "bg-primary-50 text-primary-600", note: "text-primary-600" },
 };
 
 const ICONS = {

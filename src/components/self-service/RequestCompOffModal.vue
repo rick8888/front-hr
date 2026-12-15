@@ -9,14 +9,14 @@
     <form class="space-y-4" @submit.prevent="onSubmit">
       <div>
         <label for="comp-off-worked" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.compOff.workedDate") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.compOff.workedDate") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <input id="comp-off-worked" v-model="form.workedDate" type="date" required :max="today" :class="inputClass" />
       </div>
 
       <div>
         <label for="comp-off-hours" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("ss.form.compOff.hoursWorked") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("ss.form.compOff.hoursWorked") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <input
           id="comp-off-hours"
@@ -36,7 +36,7 @@
 
       <div>
         <label for="comp-off-reason" class="mb-1.5 block text-sm font-medium text-neutral-800">
-          {{ t("common.reason") }}<span class="text-red-500" aria-hidden="true"> *</span>
+          {{ t("common.reason") }}<span class="text-error-500" aria-hidden="true"> *</span>
         </label>
         <textarea
           id="comp-off-reason"
