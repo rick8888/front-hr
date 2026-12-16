@@ -187,6 +187,20 @@
             <option v-for="g in qrGroups" :key="g" :value="g">{{ g }}</option>
           </select>
         </Field>
+
+        <Field v-if="canEditDevicePin" :label="t('admin.employees.create.devicePin')">
+          <input
+            v-model="form.devicePin"
+            type="text"
+            maxlength="20"
+            autocomplete="off"
+            data-testid="device-pin"
+            class="input-base text-sm"
+            :placeholder="t('admin.employees.create.devicePinPlaceholder')"
+            :disabled="saving"
+          />
+          <p class="mt-1 text-xs text-neutral-500">{{ t("admin.employees.create.devicePinHint") }}</p>
+        </Field>
       </div>
     </form>
 
@@ -232,6 +246,7 @@ const props = defineProps({
   attendanceTypes: { type: Array, default: () => [] },
   catalogLoading: { type: Boolean, default: false },
   catalogError: { type: String, default: "" },
+  canEditDevicePin: { type: Boolean, default: false },
   saving: { type: Boolean, default: false },
   saveError: { type: String, default: "" },
 });
@@ -317,6 +332,7 @@ function buildForm(e) {
     joinDate: e?.joinDate || "",
     attendanceType: resolveAttendanceValue(e),
     qrGroup: e?.qrGroup || "",
+    ...(props.canEditDevicePin && { devicePin: e?.devicePin || "" }),
   };
 }
 

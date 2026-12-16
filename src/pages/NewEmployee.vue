@@ -123,6 +123,7 @@
 
           <ReviewSection :title="t('admin.employees.create.attendance')" icon="calendar">
             <ReviewRow :label="t('admin.employees.create.attendanceType')" :value="attendanceTypeLabel" />
+            <ReviewRow :label="t('admin.employees.create.devicePin')" :value="form.devicePin" />
             <ReviewRow :label="t('admin.employees.create.review.configuration')" :value="attendanceConfigLabel" />
           </ReviewSection>
 
@@ -324,6 +325,7 @@ function emptyForm() {
     sendWelcomeEmail: true,
     // Attendance
     attendanceType: "open",
+    devicePin: "",
     // Probation
     probationMonths: 0,
     probationNotes: "",
@@ -515,6 +517,7 @@ async function createEmployee() {
 
   const payload = {
     matricule: form.value.employeeCode.trim(),
+    device_pin: form.value.devicePin.trim() || null,
     first_name: form.value.firstName.trim(),
     last_name: form.value.lastName.trim(),
     email: form.value.email.trim(),

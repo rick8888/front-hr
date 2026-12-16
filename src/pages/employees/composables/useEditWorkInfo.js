@@ -36,6 +36,8 @@ export function useEditWorkInfo() {
       job_title: form.designation || null,
       department: form.department || null,
       hired_at: form.joinDate || null,
+      // Absent du formulaire pour un chef d'équipe : le code n'est alors pas transmis.
+      ...(form.devicePin !== undefined && { device_pin: form.devicePin.trim() || null }),
       metadata: {
         designation: form.designation || null,
         role: selectedRole?.slug || form.role || null,

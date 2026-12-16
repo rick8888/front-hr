@@ -641,6 +641,7 @@
             <Field :label="t('admin.employees.create.joiningDate')" :value="formatDate(employee.joinDate)" />
             <Field :label="t('admin.employees.view.tenurePlain')" :value="tenureDetailedLabel" />
             <Field :label="t('admin.employees.edit.employmentType')" :value="employee.employmentType" />
+            <Field :label="t('admin.employees.create.devicePin')" :value="employee.devicePin || '—'" />
             <Field :label="t('admin.employees.create.attendanceType')">
               <template #value>
                 <span
@@ -706,6 +707,7 @@
       :shifts="shifts"
       :managers="managers"
       :attendance-types="attendanceTypes"
+      :can-edit-device-pin="canManageEmployees"
       :catalog-loading="resourcesLoading"
       :catalog-error="resourcesError"
       :saving="workSaving"

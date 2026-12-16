@@ -263,6 +263,21 @@
           {{ t("admin.employees.create.attendanceHint") }}
         </p>
       </div>
+      <div class="mt-4">
+        <FieldLabel>{{ t("admin.employees.create.devicePin") }}</FieldLabel>
+        <input
+          v-model="form.devicePin"
+          type="text"
+          maxlength="20"
+          autocomplete="off"
+          data-testid="device-pin"
+          class="input-base text-sm"
+          :placeholder="t('admin.employees.create.devicePinPlaceholder')"
+        />
+        <p class="text-xs text-neutral-400 mt-1">
+          {{ t("admin.employees.create.devicePinHint") }}
+        </p>
+      </div>
     </div>
 
     <!-- Probation Period -->

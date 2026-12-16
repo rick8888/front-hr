@@ -51,4 +51,11 @@ describe("étapes du formulaire de création d'employé", () => {
     const wrapper = mount(NewEmployeeStepEmployment, { global: { provide: { [NEW_EMPLOYEE_FORM]: ctx } } });
     expect(wrapper.find("input, select").exists()).toBe(true);
   });
+
+  it("l'étape 2 enregistre le code pointeuse", async () => {
+    const ctx = context();
+    const wrapper = mount(NewEmployeeStepEmployment, { global: { provide: { [NEW_EMPLOYEE_FORM]: ctx } } });
+    await wrapper.find("[data-testid=device-pin]").setValue("42");
+    expect(ctx.form.value.devicePin).toBe("42");
+  });
 });
