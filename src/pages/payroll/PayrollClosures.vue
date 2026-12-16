@@ -7,14 +7,14 @@
 
     <div class="mb-6 flex gap-2 border-b border-neutral-200">
       <button
-        v-for="tab in ['closure', 'retro']"
+        v-for="(labelKey, tab) in TABS"
         :key="tab"
         type="button"
         class="-mb-px border-b-2 px-4 py-2 text-sm font-medium"
         :class="activeTab === tab ? 'border-secondary-600 text-secondary-700' : 'border-transparent text-neutral-500 hover:text-neutral-800'"
         @click="activeTab = tab"
       >
-        {{ t(tab === "closure" ? "statutory.closure.tabClosure" : "statutory.closure.tabRetro") }}
+        {{ t(labelKey) }}
       </button>
     </div>
 
@@ -92,7 +92,15 @@
 
     <!-- Rappels rétroactifs -->
     <section v-else class="space-y-6">
-      <form class="grid grid-cols-1 gap-4 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:grid-cols-4" @submit.prevent="previewRetro">
+      <RetroBulkPanel
+        v-if="activeTab === 'bulk'"
+        :departments="departments"
+        :source-period="monthOffset(-1)"
+        :target-period="monthOffset(0)"
+        @applied="loadAdjustments"
+      />
+
+      <form v-if="activeTab === 'retro'" class="grid grid-cols-1 gap-4 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:grid-cols-4" @submit.prevent="previewRetro">
         <label class="text-sm sm:col-span-2">
           <span class="mb-1 block font-medium text-neutral-800">{{ t("statutory.retro.employee") }}</span>
           <input v-model="employeeSearch" type="search" class="input-base mb-2 w-full" :placeholder="t('statutory.settlement.searchEmployee')" @input="debouncedSearch" />
@@ -109,7 +117,7 @@
         </div>
       </form>
 
-      <div v-if="retroPreview" class="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
+      <div v-if="activeTab === 'retro' && retroPreview" class="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm">
         <div class="overflow-x-auto">
           <table class="min-w-full divide-y divide-neutral-200 text-sm">
             <thead class="bg-neutral-50 text-left text-xs font-semibold uppercase text-neutral-500">
@@ -211,9 +219,16 @@ import ConfirmDialog from "../../components/common/ConfirmDialog.vue";
 import { useI18n } from "../../i18n/index.js";
 import { parseApiError } from "../../utils/apiErrors.js";
 import { employeesApiService } from "../employees/services/employees.api.service.js";
+import RetroBulkPanel from "./components/RetroBulkPanel.vue";
 import { periodClosureApi, retroAdjustmentApi } from "./services/statutory.api.service.js";
 
 const { t } = useI18n();
+
+const TABS = {
+  closure: "statutory.closure.tabClosure",
+  retro: "statutory.closure.tabRetro",
+  bulk: "statutory.bulk.tab",
+};
 
 function monthOffset(offset) {
   const d = new Date();
@@ -233,6 +248,7 @@ const reopenReason = ref("");
 
 const employees = ref([]);
 const employeeSearch = ref("");
+const departments = ref([]);
 const retroForm = reactive({ employee_id: null, source_period: monthOffset(-2), target_period: monthOffset(0), reason: "" });
 const retroPreview = ref(null);
 const adjustments = ref([]);
@@ -351,6 +367,7 @@ async function runConfirm() {
 onMounted(() =>
   run(async () => {
     await Promise.all([loadClosures(), loadEmployees(), loadAdjustments()]);
+    departments.value = [...new Set(employees.value.map((e) => e.department).filter(Boolean))].sort((a, b) => a.localeCompare(b));
     status.value = await periodClosureApi.status(closurePeriod.value);
   }),
 );

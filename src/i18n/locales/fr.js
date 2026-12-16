@@ -933,6 +933,10 @@ export default {
   "payslips.col.deductions": "Retenues",
   "payslips.col.netSalary": "Net à payer",
   "payslips.action.downloadPdf": "Télécharger le PDF",
+  "payslips.certificates.title": "Attestations annuelles",
+  "payslips.certificates.subtitle": "Total de vos rémunérations et des retenues de l’année, établi à partir de vos bulletins validés.",
+  "payslips.certificates.months": "{count} mois",
+  "payslips.certificates.provisional": "{count} mois, année en cours (provisoire)",
 
   "ss.form.expense.title": "Soumettre une note de frais",
   "ss.form.expense.type": "Type de frais",

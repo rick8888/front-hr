@@ -141,16 +141,45 @@
           <ul class="list-disc pl-5 text-xs text-neutral-500">
             <li v-for="n in result.notes" :key="n">{{ n }}</li>
           </ul>
+
+          <form class="space-y-3 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm" @submit.prevent="downloadPdf">
+            <h2 class="text-sm font-semibold text-neutral-900">{{ t("statutory.simPdf.title") }}</h2>
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <label class="text-sm">
+                <span class="mb-1 block font-medium text-neutral-800">{{ t("statutory.simPdf.candidate") }}</span>
+                <input v-model="pdf.candidate_name" type="text" maxlength="160" class="input-base w-full" />
+              </label>
+              <label class="text-sm">
+                <span class="mb-1 block font-medium text-neutral-800">{{ t("statutory.simPdf.jobTitle") }}</span>
+                <input v-model="pdf.job_title" type="text" maxlength="160" class="input-base w-full" />
+              </label>
+            </div>
+            <label class="flex items-center gap-2 text-sm text-neutral-800">
+              <input v-model="pdf.show_employer_cost" type="checkbox" class="rounded border-neutral-300" />
+              {{ t("statutory.simPdf.employerCost") }}
+            </label>
+            <div class="flex flex-wrap gap-3">
+              <button type="submit" class="btn-primary" :disabled="downloading">
+                {{ downloading ? t("statutory.common.loading") : t("statutory.simPdf.download") }}
+              </button>
+              <button type="button" class="btn-outline" :disabled="!canKeep" @click="keepScenario">
+                {{ t("statutory.compare.keep") }}
+              </button>
+            </div>
+          </form>
         </template>
+
+        <SimulationComparison :scenarios="scenarios" @remove="removeScenario" />
       </section>
     </div>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, onMounted, reactive, ref, shallowRef } from "vue";
 import { useI18n } from "../../i18n/index.js";
 import { parseApiError } from "../../utils/apiErrors.js";
+import SimulationComparison from "./components/SimulationComparison.vue";
 import { simulatorApi } from "./services/statutory.api.service.js";
 
 const { t } = useI18n();
@@ -170,9 +199,54 @@ const form = reactive({
 });
 const components = ref([]);
 const selection = reactive({});
-const result = ref(null);
+// shallowRef : un scénario gardé est reconnu par identité.
+const result = shallowRef(null);
 const busy = ref(false);
 const error = ref("");
+
+/** Hypothèses de la simulation affichée : le formulaire peut avoir changé depuis. */
+const simulated = ref(null);
+const pdf = reactive({ candidate_name: "", job_title: "", show_employer_cost: false });
+const downloading = ref(false);
+
+const MAX_SCENARIOS = 4;
+const scenarios = shallowRef([]);
+const canKeep = computed(() => scenarios.value.length < MAX_SCENARIOS && !scenarios.value.some((s) => s.result === result.value));
+let nextScenarioId = 1;
+
+function keepScenario() {
+  const ids = new Set(simulated.value.components.map((c) => c.id));
+  scenarios.value = [
+    ...scenarios.value,
+    {
+      id: nextScenarioId++,
+      input: simulated.value,
+      result: result.value,
+      componentNames: components.value.filter((c) => ids.has(c.id)).map((c) => c.name),
+    },
+  ];
+}
+
+function removeScenario(id) {
+  scenarios.value = scenarios.value.filter((s) => s.id !== id);
+}
+
+async function downloadPdf() {
+  downloading.value = true;
+  error.value = "";
+  try {
+    await simulatorApi.downloadPdf({
+      ...simulated.value,
+      candidate_name: pdf.candidate_name.trim() || null,
+      job_title: pdf.job_title.trim() || null,
+      show_employer_cost: pdf.show_employer_cost,
+    });
+  } catch (e) {
+    error.value = parseApiError(e);
+  } finally {
+    downloading.value = false;
+  }
+}
 
 const visibleLines = computed(() => (result.value?.lines || []).filter((l) => l.kind !== "summary" && Number(l.amount) !== 0));
 
@@ -206,7 +280,9 @@ async function simulate() {
         if (value === "" || value === null || value === undefined) return { id: c.id };
         return c.calculation_type === "percent" ? { id: c.id, rate: Number(value) / 100 } : { id: c.id, amount: Number(value) };
       });
-    result.value = await simulatorApi.simulate({ ...form, components: picked });
+    const payload = { ...form, components: picked };
+    result.value = await simulatorApi.simulate(payload);
+    simulated.value = payload;
   } catch (e) {
     result.value = null;
     error.value = parseApiError(e);

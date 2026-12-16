@@ -18,8 +18,16 @@
         <button type="button" class="btn-primary" :disabled="loading || !canDownload" @click="download">
           {{ t("statutory.accounting.download") }}
         </button>
+        <button type="button" class="btn-outline" :aria-expanded="editingAccounts" @click="toggleAccounts">
+          {{ t("statutory.accounts.open") }}
+        </button>
       </div>
     </form>
+
+    <p v-if="saved" class="mb-4 rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-800" role="status">
+      {{ t("statutory.accounts.saved") }}
+    </p>
+    <AccountingAccountsPanel v-if="editingAccounts" @saved="onAccountsSaved" @close="editingAccounts = false" />
 
     <div v-if="error" class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700">{{ error }}</div>
     <p v-if="loading" class="text-sm text-neutral-500">{{ t("statutory.common.loading") }}</p>
@@ -96,6 +104,7 @@
 import { computed, ref } from "vue";
 import { useI18n } from "../../i18n/index.js";
 import { parseApiError } from "../../utils/apiErrors.js";
+import AccountingAccountsPanel from "./components/AccountingAccountsPanel.vue";
 import { accountingExportApi } from "./services/statutory.api.service.js";
 
 const { t } = useI18n();
@@ -113,6 +122,21 @@ const canDownload = computed(() => exportData.value?.period === period.value && 
 
 function number(value) {
   return Number(value).toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+const editingAccounts = ref(false);
+const saved = ref(false);
+
+function toggleAccounts() {
+  editingAccounts.value = !editingAccounts.value;
+  saved.value = false;
+}
+
+async function onAccountsSaved() {
+  editingAccounts.value = false;
+  saved.value = true;
+  // L'écriture affichée utilisait les anciens comptes.
+  if (exportData.value) await load();
 }
 
 async function load() {

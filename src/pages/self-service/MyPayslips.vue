@@ -78,6 +78,8 @@
         @download="onDownloadRow"
       />
     </SimpleListingCard>
+
+    <AnnualCertificatesCard />
     </div>
   </div>
 </template>
@@ -88,6 +90,7 @@ import PageHero from "../../components/common/PageHero.vue";
 import SelfServiceKpiCard from "../../components/self-service/SelfServiceKpiCard.vue";
 import SimpleListingCard from "../../components/common/SimpleListingCard.vue";
 import MyPayslipsFiltersCard from "../../components/self-service/MyPayslipsFiltersCard.vue";
+import AnnualCertificatesCard from "../../components/self-service/AnnualCertificatesCard.vue";
 import MyPayslipsTable from "../../components/self-service/MyPayslipsTable.vue";
 import { useMyPayslips } from "./composables/useMyPayslips.js";
 import { useI18n } from "../../i18n/index.js";

@@ -1,4 +1,5 @@
 import apiClient from "../../../services/api.js";
+import { downloadFile } from "../../../utils/downloadFile.js";
 import { unwrapList, unwrapResource } from "../utils/payroll-http.js";
 
 /**
@@ -127,6 +128,15 @@ export const retroAdjustmentApi = {
     const { data } = await apiClient.post("/payroll/retro-adjustments", payload);
     return unwrapResource(data);
   },
+  /** Écarts de tous les salariés (société ou département) pour un rappel collectif. */
+  async bulkPreview(payload) {
+    const { data } = await apiClient.post("/payroll/retro-adjustments/bulk-preview", payload);
+    return data?.data ?? data;
+  },
+  async bulkApply(payload) {
+    const { data } = await apiClient.post("/payroll/retro-adjustments/bulk", payload);
+    return data?.data ?? data;
+  },
   async cancel(id) {
     const { data } = await apiClient.post(`/payroll/retro-adjustments/${id}/cancel`);
     return unwrapResource(data);
@@ -141,6 +151,9 @@ export const simulatorApi = {
   async simulate(payload) {
     const { data } = await apiClient.post("/payroll/simulator", payload);
     return unwrapResource(data);
+  },
+  async downloadPdf(payload) {
+    await downloadFile("/payroll/simulator/pdf", `simulation-salaire-${payload.period}.pdf`, { method: "post", data: payload });
   },
 };
 
@@ -160,6 +173,17 @@ export const annualSummaryApi = {
   },
 };
 
+export const accountingSettingsApi = {
+  async show() {
+    const { data } = await apiClient.get("/payroll/accounting-settings");
+    return data?.data ?? data;
+  },
+  async update(payload) {
+    const { data } = await apiClient.put("/payroll/accounting-settings", payload);
+    return data?.data ?? data;
+  },
+};
+
 export const accountingExportApi = {
   async preview(period) {
     const { data } = await apiClient.get("/payroll/accounting-export", { params: { period } });
@@ -169,21 +193,6 @@ export const accountingExportApi = {
     await downloadFile(`/payroll/accounting-export/csv?period=${encodeURIComponent(period)}`, `journal-paie-${period}.csv`);
   },
 };
-
-/** Télécharge un fichier de l'API (nom repris de Content-Disposition). */
-async function downloadFile(path, fallbackName) {
-  const response = await apiClient.get(path, { responseType: "blob" });
-  const disposition = response.headers?.["content-disposition"] || "";
-  const match = disposition.match(/filename="?([^";]+)"?/);
-  const url = URL.createObjectURL(response.data);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = match ? match[1] : fallbackName;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
 
 /** Formatage monétaire tolérant aux devises (USD, CDF, XOF…). */
 export function formatAmount(value, currency, locale = "fr-FR") {

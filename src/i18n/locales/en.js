@@ -933,6 +933,10 @@ export default {
   "payslips.col.deductions": "Deductions",
   "payslips.col.netSalary": "Net Salary",
   "payslips.action.downloadPdf": "Download PDF",
+  "payslips.certificates.title": "Annual certificates",
+  "payslips.certificates.subtitle": "Your total earnings and deductions for the year, based on your validated payslips.",
+  "payslips.certificates.months": "{count} month(s)",
+  "payslips.certificates.provisional": "{count} month(s), current year (provisional)",
 
   "ss.form.expense.title": "Submit Expense",
   "ss.form.expense.type": "Expense Type",

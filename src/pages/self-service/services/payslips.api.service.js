@@ -1,4 +1,5 @@
 import apiClient from "../../../services/api.js";
+import { downloadFile } from "../../../utils/downloadFile.js";
 
 function unwrap(data) {
   return data?.data ?? data;
@@ -21,6 +22,17 @@ export const payslipsApiService = {
   async fetchOne(id) {
     const { data } = await apiClient.get(`/self-service/payslips/${id}`);
     return unwrap(data);
+  },
+
+  /** @returns {Promise<{year: number, months: number, provisional: boolean}[]>} */
+  async fetchAnnualCertificates() {
+    const { data } = await apiClient.get("/self-service/annual-certificates");
+    const list = unwrap(data);
+    return Array.isArray(list) ? list : [];
+  },
+
+  async downloadAnnualCertificate(year) {
+    await downloadFile(`/self-service/annual-certificates/${year}/pdf`, `attestation-remunerations-${year}.pdf`);
   },
 
   /**
