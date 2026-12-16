@@ -21,6 +21,8 @@ import adminStatutoryEn from "./locales/admin/statutory/en.js";
 import adminStatutoryFr from "./locales/admin/statutory/fr.js";
 import adminReportsEn from "./locales/admin/reports/en.js";
 import adminReportsFr from "./locales/admin/reports/fr.js";
+import adminScreensEn from "./locales/admin/screens/en.js";
+import adminScreensFr from "./locales/admin/screens/fr.js";
 import landingEn from "./locales/landing/en.js";
 import landingFr from "./locales/landing/fr.js";
 import {
@@ -31,8 +33,8 @@ import {
 } from "./preferences.js";
 
 const MESSAGES = {
-  en: { ...en, ...adminEn, ...adminSettingsEn, ...adminPayrollEn, ...adminAttendanceEn, ...adminLeaveEn, ...adminRecruitmentEn, ...adminEmployeesEn, ...adminPerformanceEn, ...adminStatutoryEn, ...adminReportsEn, ...landingEn },
-  fr: { ...fr, ...adminFr, ...adminSettingsFr, ...adminPayrollFr, ...adminAttendanceFr, ...adminLeaveFr, ...adminRecruitmentFr, ...adminEmployeesFr, ...adminPerformanceFr, ...adminStatutoryFr, ...adminReportsFr, ...landingFr },
+  en: { ...en, ...adminEn, ...adminSettingsEn, ...adminPayrollEn, ...adminAttendanceEn, ...adminLeaveEn, ...adminRecruitmentEn, ...adminEmployeesEn, ...adminPerformanceEn, ...adminStatutoryEn, ...adminReportsEn, ...adminScreensEn, ...landingEn },
+  fr: { ...fr, ...adminFr, ...adminSettingsFr, ...adminPayrollFr, ...adminAttendanceFr, ...adminLeaveFr, ...adminRecruitmentFr, ...adminEmployeesFr, ...adminPerformanceFr, ...adminStatutoryFr, ...adminReportsFr, ...adminScreensFr, ...landingFr },
 };
 
 const localeRef = ref(normalizeLocale(loadPreferences().language));

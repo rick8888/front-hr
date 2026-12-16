@@ -2,9 +2,9 @@
   <div class="px-4 py-4 sm:px-6 sm:py-6">
     <div class="mx-auto max-w-5xl space-y-6">
       <header class="text-center">
-        <h1 class="text-2xl font-bold text-neutral-900 md:text-3xl">Utilisateurs</h1>
+        <h1 class="text-2xl font-bold text-neutral-900 md:text-3xl">{{ $t("scr.tenantUsers.users") }}</h1>
         <p class="mt-2 text-sm text-neutral-500">
-          Liste des administrateurs RH de votre entreprise
+          {{ $t("scr.tenantUsers.list_of_your_company_s_hr_administrators") }}
         </p>
       </header>
 
@@ -17,8 +17,8 @@
 
       <ListingTableShell
         search-id="tenant-users-search"
-        search-placeholder="Rechercher un administrateur…"
-        add-button-label="+ Ajouter un admin"
+        :search-placeholder="$t('scr.tenantUsers.search')"
+        :add-button-label="$t('scr.tenantUsers.add')"
         :total="filteredUsers.length"
         :range-from="rangeLabel.from"
         :range-to="rangeLabel.to"
@@ -33,20 +33,20 @@
       >
         <thead>
           <tr class="border-b border-neutral-200 bg-neutral-50/80">
-            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Nom</th>
-            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Email</th>
-            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Rôle</th>
-            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Créé le</th>
-            <th class="px-5 py-3 text-right text-xs font-semibold uppercase text-neutral-500">Actions</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantUsers.name") }}</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantUsers.email") }}</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantUsers.role") }}</th>
+            <th class="px-5 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantUsers.created_on") }}</th>
+            <th class="px-5 py-3 text-right text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantUsers.actions") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-neutral-100">
           <tr v-if="loading">
-            <td colspan="5" class="px-6 py-16 text-center text-sm text-neutral-500">Chargement…</td>
+            <td colspan="5" class="px-6 py-16 text-center text-sm text-neutral-500">{{ $t("scr.tenantUsers.loading") }}</td>
           </tr>
           <tr v-else-if="paginatedUsers.length === 0">
             <td colspan="5" class="px-6 py-16 text-center text-sm text-neutral-500">
-              Aucun administrateur trouvé.
+              {{ $t("scr.tenantUsers.no_administrator_found") }}
             </td>
           </tr>
           <tr
@@ -66,8 +66,8 @@
               <button
                 type="button"
                 class="inline-flex rounded p-1.5 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800"
-                title="Modifier"
-                aria-label="Modifier"
+                :title="$t('scr.tenantUsers.edit')"
+                :aria-label="$t('scr.tenantUsers.edit')"
                 @click="openEdit(user)"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -97,6 +97,7 @@
 </template>
 
 <script setup>
+import { getLocale, translate as tr } from "../../i18n/index.js";
 import { computed, onMounted, ref } from "vue";
 import ListingTableShell from "../../components/leave-management/ListingTableShell.vue";
 import TenantAddAdminModal from "../../components/tenant/TenantAddAdminModal.vue";
@@ -118,8 +119,8 @@ const pageSize = ref(10);
 const ROLE_LABELS = {
   tenant: "Tenant",
   admin: "Administrateur RH",
-  employe: "Employé",
-  team_manager: "Manager d'équipe",
+  employe: tr("scr.tenantUsers.role_employee"),
+  team_manager: tr("scr.tenantUsers.role_team_manager"),
   super_admin: "Super admin",
 };
 
@@ -140,7 +141,7 @@ function roleBadgeClass(role) {
 
 function formatDate(value) {
   if (!value) return "—";
-  return new Date(value).toLocaleDateString("fr-FR", {
+  return new Date(value).toLocaleDateString(getLocale() === "en" ? "en-GB" : "fr-FR", {
     day: "2-digit",
     month: "short",
     year: "numeric",
@@ -235,7 +236,7 @@ async function handleSubmit(payload) {
     if (!serverMessage.value && !Object.keys(serverErrors.value).length) {
       serverMessage.value = editingUser.value
         ? "Impossible de modifier l'administrateur."
-        : "Impossible de créer l'administrateur.";
+        : tr("scr.tenantUsers.create_failed");
     }
   } finally {
     saving.value = false;

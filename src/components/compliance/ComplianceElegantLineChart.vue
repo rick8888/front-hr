@@ -1,7 +1,7 @@
 <template>
   <div class="w-full">
     <div v-if="!hasData" class="flex h-52 items-center justify-center rounded-xl bg-neutral-50 text-sm text-neutral-500">
-      Aucune donnée sur cette fenêtre.
+      {{ $t("scr.complianceElegantLineChart.no_data_for_this_window") }}
     </div>
     <template v-else>
       <svg

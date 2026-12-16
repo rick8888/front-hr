@@ -1,9 +1,9 @@
 <template>
   <div class="rounded-lg border border-neutral-200 bg-neutral-50/60 p-4 space-y-4">
     <div>
-      <h3 class="text-sm font-semibold text-neutral-900">Opérateur mobile money</h3>
+      <h3 class="text-sm font-semibold text-neutral-900">{{ $t("scr.tenantPaymentMobileMoneyForm.mobile_money_operator") }}</h3>
       <p class="mt-1 text-xs text-neutral-500">
-        Sélectionnez l'opérateur et indiquez le numéro utilisé pour le paiement. L'équipe vérifiera le règlement avant d'activer le forfait.
+        {{ $t("scr.tenantPaymentMobileMoneyForm.select_the_operator_and_enter_the_number") }}
       </p>
     </div>
 
@@ -28,7 +28,7 @@
 
     <div v-if="modelOperator">
       <label class="mb-1.5 block text-sm font-semibold text-neutral-800">
-        Numéro de téléphone
+        {{ $t("scr.tenantPaymentMobileMoneyForm.phone_number") }}
         <span class="text-red-500">*</span>
       </label>
       <input
@@ -41,7 +41,7 @@
       />
       <p v-if="phoneError" class="mt-1 text-xs text-red-600">{{ phoneError }}</p>
       <p v-else class="mt-1 text-xs text-neutral-500">
-        Aucun débit automatique n'est effectué depuis cette demande.
+        {{ $t("scr.tenantPaymentMobileMoneyForm.no_automatic_debit_is_made_from_this_req") }}
       </p>
     </div>
   </div>

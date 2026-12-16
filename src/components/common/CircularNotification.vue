@@ -6,7 +6,7 @@
       type="button"
       class="btn-icon relative h-9 w-9"
       :class="{ 'bg-neutral-100 text-neutral-800': isOpen }"
-      aria-label="Notifications"
+      :aria-label="$t('scr.circularNotification.notifications')"
       :aria-expanded="isOpen"
       @click.stop="toggleNotifications"
     >
@@ -35,14 +35,14 @@
       >
         <!-- Header -->
         <div class="px-4 py-3 border-b border-neutral-200 flex items-center justify-between bg-neutral-50">
-          <h3 class="text-sm font-semibold text-neutral-900">Notifications</h3>
+          <h3 class="text-sm font-semibold text-neutral-900">{{ $t("scr.circularNotification.notifications") }}</h3>
           <div class="flex items-center gap-2">
             <button
               v-if="unreadCount > 0"
               @click="markAllAsRead"
               class="text-xs text-primary-600 hover:text-primary-700 font-medium"
             >
-              Tout marquer comme lu
+              {{ $t("scr.circularNotification.mark_all_as_read") }}
             </button>
             <button
               @click="closeNotifications"
@@ -83,7 +83,7 @@
                 />
               </svg>
             </div>
-            <p class="text-sm text-neutral-500">Aucune notification</p>
+            <p class="text-sm text-neutral-500">{{ $t("scr.circularNotification.no_notifications") }}</p>
           </div>
 
           <div v-else class="divide-y divide-neutral-100">
@@ -207,7 +207,7 @@
             @click="viewAllNotifications"
             class="w-full text-sm text-primary-600 hover:text-primary-700 font-medium text-center"
           >
-            Voir toutes les notifications
+            {{ $t("scr.circularNotification.see_all_notifications") }}
           </button>
         </div>
       </div>
@@ -216,6 +216,7 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../../i18n/index.js";
 import { Bell } from "lucide-vue-next";
 import { ref, computed, onMounted, onUnmounted } from "vue";
 import { useRouter } from "vue-router";
@@ -275,7 +276,7 @@ const formatTime = (date) => {
       locale: fr,
     });
   } catch (error) {
-    return "Récemment";
+    return tr("scr.circularNotification.recently");
   }
 };
 

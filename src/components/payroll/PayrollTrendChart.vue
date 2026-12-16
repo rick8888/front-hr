@@ -77,11 +77,11 @@
     <div class="flex flex-wrap items-center justify-center gap-6 mt-2 text-xs font-medium">
       <span class="inline-flex items-center gap-2 text-neutral-600">
         <span class="w-3 h-0.5 rounded-full bg-secondary-500" />
-        Salaire brut
+        {{ $t("scr.payrollTrendChart.gross_salary") }}
       </span>
       <span class="inline-flex items-center gap-2 text-neutral-600">
         <span class="w-3 h-0.5 rounded-full bg-success-600" />
-        Salaire net
+        {{ $t("scr.payrollTrendChart.net_salary") }}
       </span>
     </div>
   </div>

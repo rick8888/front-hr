@@ -19,7 +19,7 @@
         class="input-base font-mono text-sm w-full"
         :class="validation.ok ? '' : 'border-error-500 focus:border-error-500 focus:ring-error-500/20'"
         :value="modelValue"
-        placeholder="Ex. : MIN(BASE_SALARY, GROSS * 0.1)"
+        :placeholder="$t('scr.formulaEditor.e_g_min_base_salary_gross_0_1')"
         autocomplete="off"
         spellcheck="false"
         @input="onInput"
@@ -55,7 +55,7 @@
     <p v-if="!validation.ok && validation.error" class="text-xs text-error-600">
       {{ validation.error }}
     </p>
-    <p v-else-if="modelValue?.trim()" class="text-xs text-success-700">Formule valide (contrôles locaux).</p>
+    <p v-else-if="modelValue?.trim()" class="text-xs text-success-700">{{ $t("scr.formulaEditor.valid_formula_local_checks") }}</p>
 
     <div
       v-if="modelValue?.trim()"
@@ -73,11 +73,11 @@
 
     <div class="text-xs text-neutral-500 space-y-1 border-t border-neutral-100 pt-2">
       <p>
-        <span class="font-medium text-neutral-700">Variables :</span>
+        <span class="font-medium text-neutral-700">{{ $t("scr.formulaEditor.variables") }}</span>
         {{ variables.join(", ") }}
       </p>
       <p>
-        <span class="font-medium text-neutral-700">Fonctions :</span>
+        <span class="font-medium text-neutral-700">{{ $t("scr.formulaEditor.functions") }}</span>
         {{ functionsDisplay }}
       </p>
     </div>
@@ -85,6 +85,7 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../../i18n/index.js";
 import { ref, computed, watch, nextTick } from "vue";
 
 const variables = ["BASE_SALARY", "GROSS", "TAXABLE", "CNSS", "AMO", "IR"];
@@ -164,7 +165,7 @@ function validateFormula(formula) {
 
   const charRegex = /^[0-9+\-*/().\sA-Z_]+$/;
   if (!charRegex.test(raw)) {
-    return { ok: false, error: "Caractère invalide" };
+    return { ok: false, error: tr("scr.formulaEditor.invalid_char") };
   }
 
   let depth = 0;
@@ -173,10 +174,10 @@ function validateFormula(formula) {
     if (c === "(") depth++;
     else if (c === ")") {
       depth--;
-      if (depth < 0) return { ok: false, error: "Parenthèses non équilibrées" };
+      if (depth < 0) return { ok: false, error: tr("scr.formulaEditor.unbalanced") };
     }
   }
-  if (depth !== 0) return { ok: false, error: "Parenthèses non équilibrées" };
+  if (depth !== 0) return { ok: false, error: tr("scr.formulaEditor.unbalanced") };
 
   const re = /[A-Z_][A-Z0-9_]*/g;
   let m;

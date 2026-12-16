@@ -9,34 +9,34 @@
     <form class="space-y-4" @submit.prevent="submit">
       <p class="text-sm text-neutral-600">
         <template v-if="isEdit">
-          Mettez à jour le compte administrateur RH. Laissez le mot de passe vide pour le conserver.
+          {{ $t("scr.tenantAddAdminModal.update_the_hr_administrator_account_leav") }}
         </template>
         <template v-else>
-          Créez un compte administrateur RH pour votre entreprise. Il pourra accéder à l'application de gestion des employés.
+          {{ $t("scr.tenantAddAdminModal.create_an_hr_administrator_account_for_y") }}
         </template>
       </p>
 
       <div>
         <label class="mb-1 block text-sm font-medium text-neutral-800">
-          Nom complet <span class="text-red-500">*</span>
+          {{ $t("scr.tenantAddAdminModal.full_name") }} <span class="text-red-500">*</span>
         </label>
-        <input v-model="form.name" type="text" class="input-base w-full" placeholder="ex: Marie Dupont" />
+        <input v-model="form.name" type="text" class="input-base w-full" :placeholder="$t('scr.tenantAddAdminModal.e_g_jane_smith')" />
         <p v-if="errors.name" class="mt-1 text-xs text-red-600">{{ errors.name }}</p>
       </div>
 
       <div>
         <label class="mb-1 block text-sm font-medium text-neutral-800">
-          Email <span class="text-red-500">*</span>
+          {{ $t("scr.tenantAddAdminModal.email") }} <span class="text-red-500">*</span>
         </label>
-        <input v-model="form.email" type="email" class="input-base w-full" placeholder="admin@entreprise.com" />
+        <input v-model="form.email" type="email" class="input-base w-full" :placeholder="$t('scr.tenantAddAdminModal.admin_company_com')" />
         <p v-if="errors.email" class="mt-1 text-xs text-red-600">{{ errors.email }}</p>
       </div>
 
       <div>
         <label class="mb-1 block text-sm font-medium text-neutral-800">
-          Mot de passe
+          {{ $t("scr.tenantAddAdminModal.password") }}
           <span v-if="!isEdit" class="text-red-500">*</span>
-          <span v-else class="font-normal text-neutral-500">(optionnel)</span>
+          <span v-else class="font-normal text-neutral-500">{{ $t("scr.tenantAddAdminModal.optional") }}</span>
         </label>
         <input
           v-model="form.password"
@@ -50,7 +50,7 @@
 
       <div>
         <label class="mb-1 block text-sm font-medium text-neutral-800">
-          Confirmation
+          {{ $t("scr.tenantAddAdminModal.confirmation") }}
           <span v-if="!isEdit || form.password" class="text-red-500">*</span>
         </label>
         <input
@@ -58,7 +58,7 @@
           type="password"
           class="input-base w-full"
           autocomplete="new-password"
-          placeholder="Répétez le mot de passe"
+          :placeholder="$t('scr.tenantAddAdminModal.repeat_the_password')"
         />
         <p v-if="errors.password_confirmation" class="mt-1 text-xs text-red-600">
           {{ errors.password_confirmation }}
@@ -73,7 +73,7 @@
       </div>
 
       <div class="flex justify-end gap-3 border-t border-neutral-100 pt-4">
-        <button type="button" class="btn-outline" @click="close">Annuler</button>
+        <button type="button" class="btn-outline" @click="close">{{ $t("scr.tenantAddAdminModal.cancel") }}</button>
         <button type="submit" class="btn-primary" :disabled="saving">
           <template v-if="isEdit">
             {{ saving ? "Enregistrement…" : "Enregistrer" }}
@@ -88,6 +88,7 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../../i18n/index.js";
 import { computed, reactive, ref, watch } from "vue";
 import Modal from "../common/Modal.vue";
 
@@ -167,7 +168,7 @@ function validate() {
       errors.password = "Le mot de passe est obligatoire.";
       valid = false;
     } else if (form.password.length < 8) {
-      errors.password = "Minimum 8 caractères.";
+      errors.password = tr("scr.tenantAddAdminModal.min_8");
       valid = false;
     }
     if (!form.password_confirmation) {
@@ -179,7 +180,7 @@ function validate() {
     }
   } else if (form.password || form.password_confirmation) {
     if (form.password.length < 8) {
-      errors.password = "Minimum 8 caractères.";
+      errors.password = tr("scr.tenantAddAdminModal.min_8");
       valid = false;
     }
     if (!form.password_confirmation) {

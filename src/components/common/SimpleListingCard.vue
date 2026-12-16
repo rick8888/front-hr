@@ -46,7 +46,7 @@
       </div>
 
       <label class="flex items-center gap-2 text-sm text-neutral-600">
-        Show
+        {{ $t("scr.simpleListingCard.show") }}
         <select
           :value="pageSize"
           class="h-8 w-16 rounded-md border border-neutral-300 bg-white px-2 text-sm text-neutral-800 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
@@ -54,7 +54,7 @@
         >
           <option v-for="n in pageSizeOptions" :key="n" :value="n">{{ n }}</option>
         </select>
-        entries
+        {{ $t("scr.simpleListingCard.entries") }}
       </label>
 
       <slot name="toolbar" />
@@ -73,13 +73,13 @@
       class="flex flex-col gap-3 border-t border-neutral-100 px-5 py-4 sm:flex-row sm:items-center sm:justify-between md:px-6"
     >
       <p class="text-sm text-neutral-500">
-        Showing
+        {{ $t("scr.simpleListingCard.showing") }}
         <span class="font-medium text-neutral-700">{{ rangeFrom }}</span>
-        to
+        {{ $t("scr.simpleListingCard.to") }}
         <span class="font-medium text-neutral-700">{{ rangeTo }}</span>
-        of
+        {{ $t("scr.simpleListingCard.of") }}
         <span class="font-medium text-neutral-700">{{ total }}</span>
-        entries
+        {{ $t("scr.simpleListingCard.entries") }}
       </p>
       <nav class="flex flex-wrap items-center justify-end gap-2" aria-label="Pagination">
         <button
@@ -88,7 +88,7 @@
           :disabled="currentPage <= 1"
           @click="$emit('update:currentPage', currentPage - 1)"
         >
-          Previous
+          {{ $t("scr.simpleListingCard.previous") }}
         </button>
         <template v-for="(item, idx) in visiblePages" :key="idx">
           <span v-if="item === 'ellipsis'" class="px-1 text-sm text-neutral-400">...</span>
@@ -112,7 +112,7 @@
           :disabled="currentPage >= pageCount"
           @click="$emit('update:currentPage', currentPage + 1)"
         >
-          Next
+          {{ $t("scr.simpleListingCard.next") }}
         </button>
       </nav>
     </div>

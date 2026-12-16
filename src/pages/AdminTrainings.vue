@@ -2,8 +2,8 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6 max-w-6xl mx-auto">
     <div class="flex items-start justify-between mb-8 gap-4 flex-wrap">
       <div>
-        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Gestion des formations</h1>
-        <p class="text-sm text-neutral-600">Planifiez, publiez et suivez le catalogue de formation</p>
+        <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">{{ $t("scr.adminTrainings.training_management") }}</h1>
+        <p class="text-sm text-neutral-600">{{ $t("scr.adminTrainings.plan_publish_and_track_the_training_cata") }}</p>
       </div>
       <button
         type="button"
@@ -13,7 +13,7 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        Nouvelle formation
+        {{ $t("scr.adminTrainings.new_training") }}
       </button>
     </div>
 
@@ -26,19 +26,19 @@
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
       <div class="bg-white border border-neutral-200 rounded-xl p-4">
-        <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Actives</p>
+        <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">{{ $t("scr.adminTrainings.active") }}</p>
         <p class="text-2xl font-bold text-neutral-900 mt-2">
           {{ loading ? "—" : activeTrainingsCount }}
         </p>
       </div>
       <div class="bg-white border border-neutral-200 rounded-xl p-4">
-        <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Brouillons</p>
+        <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">{{ $t("scr.adminTrainings.drafts") }}</p>
         <p class="text-2xl font-bold text-neutral-900 mt-2">
           {{ loading ? "—" : draftTrainingsCount }}
         </p>
       </div>
       <div class="bg-white border border-neutral-200 rounded-xl p-4">
-        <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">Inscriptions</p>
+        <p class="text-xs uppercase tracking-wider font-semibold text-neutral-500">{{ $t("scr.adminTrainings.enrolments") }}</p>
         <p class="text-2xl font-bold text-neutral-900 mt-2">
           {{ loading ? "—" : totalEnrollments }}
         </p>
@@ -50,7 +50,7 @@
         <input
           v-model="searchQuery"
           type="text"
-          placeholder="Rechercher une formation..."
+          :placeholder="$t('scr.adminTrainings.search_training')"
           class="w-full pl-10 pr-4 py-2.5 border border-neutral-300 rounded-lg focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 text-sm"
         />
         <svg class="absolute left-3 top-3 w-4 h-4 text-neutral-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,7 +61,7 @@
         v-model="categoryFilter"
         class="px-4 py-2.5 border border-neutral-300 rounded-lg focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20 text-sm"
       >
-        <option value="">Toutes les catégories</option>
+        <option value="">{{ $t("scr.adminTrainings.all_categories") }}</option>
         <option
           v-for="opt in categoryOptions"
           :key="opt.value"
@@ -76,18 +76,18 @@
       <table v-responsive-table-cards class="w-full bg-white">
         <thead>
           <tr class="bg-neutral-50 border-b border-neutral-200">
-            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">Formation</th>
-            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">Catégorie</th>
-            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">Durée</th>
-            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">Inscriptions</th>
-            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">Statut</th>
-            <th class="text-right px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">Actions</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ $t("scr.adminTrainings.training") }}</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ $t("scr.adminTrainings.category") }}</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ $t("scr.adminTrainings.duration") }}</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ $t("scr.adminTrainings.enrolments") }}</th>
+            <th class="text-left px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ $t("scr.adminTrainings.status") }}</th>
+            <th class="text-right px-6 py-3 text-xs font-semibold text-neutral-600 uppercase tracking-wider">{{ $t("scr.adminTrainings.actions") }}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-neutral-100">
           <tr v-if="loading">
             <td colspan="6" class="px-6 py-10 text-center text-sm text-neutral-500">
-              Chargement...
+              {{ $t("scr.adminTrainings.loading") }}
             </td>
           </tr>
           <tr
@@ -123,8 +123,8 @@
                 type="button"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-primary-600 transition-colors hover:bg-primary-50 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-primary-500 disabled:opacity-50"
                 :disabled="saving"
-                title="Modifier"
-                aria-label="Modifier"
+                :title="$t('scr.adminTrainings.edit')"
+                :aria-label="$t('scr.adminTrainings.edit')"
                 @click="editTraining(training)"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -135,8 +135,8 @@
                 type="button"
                 class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-error-600 transition-colors hover:bg-error-50 hover:text-error-700 focus:outline-none focus:ring-2 focus:ring-error-500 disabled:opacity-50"
                 :disabled="saving"
-                title="Supprimer"
-                aria-label="Supprimer"
+                :title="$t('scr.adminTrainings.delete')"
+                :aria-label="$t('scr.adminTrainings.delete')"
                 @click="deleteTraining(training.id)"
               >
                 <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -148,7 +148,7 @@
           </tr>
           <tr v-if="!loading && filteredTrainings.length === 0">
             <td colspan="6" class="px-6 py-10 text-center text-sm text-neutral-500">
-              Aucune formation trouvée.
+              {{ $t("scr.adminTrainings.no_training_found") }}
             </td>
           </tr>
         </tbody>
@@ -174,7 +174,7 @@
           <button
             type="button"
             class="rounded-lg p-2 text-neutral-400 transition-colors hover:bg-white hover:text-neutral-700 focus:outline-none focus:ring-2 focus:ring-primary-400"
-            aria-label="Fermer"
+            :aria-label="$t('scr.adminTrainings.close')"
             :disabled="saving"
             @click="closeModal"
           >
@@ -186,7 +186,7 @@
         <div class="min-h-0 space-y-5 overflow-y-auto px-5 py-6 sm:px-7">
           <div>
             <label class="mb-1.5 block text-sm font-semibold text-neutral-700">
-              Nom <span class="text-error-600">*</span>
+              {{ $t("scr.adminTrainings.name") }} <span class="text-error-600">*</span>
             </label>
             <input
               v-model="form.name"
@@ -196,7 +196,7 @@
           </div>
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Catégorie</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">{{ $t("scr.adminTrainings.category") }}</label>
               <select
                 v-model="form.category"
                 class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
@@ -211,16 +211,16 @@
               </select>
             </div>
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Durée</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">{{ $t("scr.adminTrainings.duration") }}</label>
               <input
                 v-model="form.duration"
                 type="text"
-                placeholder="6 semaines"
+                :placeholder="$t('scr.adminTrainings.6_weeks')"
                 class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               />
             </div>
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Date de début</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">{{ $t("scr.adminTrainings.start_date") }}</label>
               <input
                 v-model="form.startDate"
                 type="date"
@@ -228,23 +228,23 @@
               />
             </div>
             <div>
-              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Statut</label>
+              <label class="mb-1.5 block text-sm font-semibold text-neutral-700">{{ $t("scr.adminTrainings.status") }}</label>
               <select
                 v-model="form.status"
                 class="w-full rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
               >
-                <option value="published">Active (publiée)</option>
-                <option value="draft">Draft</option>
+                <option value="published">{{ $t("scr.adminTrainings.active_published") }}</option>
+                <option value="draft">{{ $t("scr.adminTrainings.draft") }}</option>
               </select>
             </div>
           </div>
           <div>
-            <label class="mb-1.5 block text-sm font-semibold text-neutral-700">Description</label>
+            <label class="mb-1.5 block text-sm font-semibold text-neutral-700">{{ $t("scr.adminTrainings.description") }}</label>
             <textarea
               v-model="form.description"
               rows="4"
               class="w-full resize-y rounded-lg border border-neutral-200 bg-white px-3.5 py-2.5 text-sm text-neutral-800 shadow-sm transition placeholder:text-neutral-400 focus:border-primary-400 focus:outline-none focus:ring-2 focus:ring-primary-100"
-              placeholder="Objectifs et contenu de la formation..."
+              :placeholder="$t('scr.adminTrainings.training_objectives_and_content')"
             />
           </div>
         </div>
@@ -255,7 +255,7 @@
             :disabled="saving"
             @click="closeModal"
           >
-            Annuler
+            {{ $t("scr.adminTrainings.cancel") }}
           </button>
           <button
             type="button"

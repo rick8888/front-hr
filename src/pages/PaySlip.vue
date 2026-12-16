@@ -2,9 +2,9 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <div class="flex items-center justify-between mb-6">
       <div>
-        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">Bulletin de salaire</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ $t("scr.paySlip.payslip") }}</h1>
         <p class="text-sm text-neutral-600">
-          Consultez, imprimez ou téléchargez votre fiche de paie
+          {{ $t("scr.paySlip.view_print_or_download_your_payslip") }}
         </p>
       </div>
       <div class="flex items-center gap-3">
@@ -13,8 +13,8 @@
             {{ m.label }}
           </option>
         </select>
-        <button @click="printSlip" class="btn-outline">Imprimer</button>
-        <button @click="downloadPdf" class="btn-primary">Télécharger</button>
+        <button @click="printSlip" class="btn-outline">{{ $t("scr.paySlip.print") }}</button>
+        <button @click="downloadPdf" class="btn-primary">{{ $t("scr.paySlip.download") }}</button>
       </div>
     </div>
 
@@ -36,9 +36,9 @@
         </div>
 
         <div class="text-right">
-          <p class="text-xs text-neutral-500">Bulletin N°</p>
+          <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.payslip_no") }}</p>
           <p class="font-semibold text-neutral-900">{{ payslip.number }}</p>
-          <p class="text-xs text-neutral-500 mt-2">Période de paie</p>
+          <p class="text-xs text-neutral-500 mt-2">{{ $t("scr.paySlip.pay_period") }}</p>
           <p class="font-medium">{{ periodLabel }}</p>
         </div>
       </header>
@@ -46,60 +46,60 @@
       <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
         <div class="col-span-2">
           <h3 class="text-sm font-semibold text-neutral-700 mb-3">
-            Informations employé
+            {{ $t("scr.paySlip.employee_information") }}
           </h3>
           <div class="grid grid-cols-2 gap-4">
             <div>
-              <p class="text-xs text-neutral-500">Nom</p>
+              <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.name") }}</p>
               <p class="font-medium text-neutral-900">{{ employee.name }}</p>
             </div>
             <div>
-              <p class="text-xs text-neutral-500">Matricule</p>
+              <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.employee_id") }}</p>
               <p class="font-medium text-neutral-900">{{ employee.id }}</p>
             </div>
             <div>
-              <p class="text-xs text-neutral-500">Poste</p>
+              <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.position") }}</p>
               <p class="font-medium text-neutral-900">
                 {{ employee.position }}
               </p>
             </div>
             <div>
-              <p class="text-xs text-neutral-500">Département</p>
+              <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.department") }}</p>
               <p class="font-medium text-neutral-900">
                 {{ employee.department }}
               </p>
             </div>
             <div>
-              <p class="text-xs text-neutral-500">Date d'embauche</p>
+              <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.hire_date") }}</p>
               <p class="font-medium text-neutral-900">
                 {{ employee.hireDate }}
               </p>
             </div>
             <div>
-              <p class="text-xs text-neutral-500">Banque (IBAN)</p>
+              <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.bank_iban") }}</p>
               <p class="font-medium text-neutral-900">{{ employee.iban }}</p>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="text-sm font-semibold text-neutral-700 mb-3">Cumuls</h3>
+          <h3 class="text-sm font-semibold text-neutral-700 mb-3">{{ $t("scr.paySlip.year_to_date") }}</h3>
           <div class="space-y-2 text-sm">
             <div class="flex justify-between">
-              <span class="text-neutral-600">Salaire brut YTD</span>
+              <span class="text-neutral-600">{{ $t("scr.paySlip.gross_salary_ytd") }}</span>
               <span class="font-medium">{{
                 formatCurrency(totals.ytdGross)
               }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-600">Net payé YTD</span>
+              <span class="text-neutral-600">{{ $t("scr.paySlip.net_paid_ytd") }}</span>
               <span class="font-medium">{{
                 formatCurrency(totals.ytdNet)
               }}</span>
             </div>
             <div class="flex justify-between">
-              <span class="text-neutral-600">Congés restants</span>
-              <span class="font-medium">{{ totals.leaveBalance }} jours</span>
+              <span class="text-neutral-600">{{ $t("scr.paySlip.remaining_leave") }}</span>
+              <span class="font-medium">{{ totals.leaveBalance }} {{ $t("scr.paySlip.days") }}</span>
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@
 
       <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
         <div>
-          <h3 class="text-sm font-semibold text-neutral-700 mb-3">Gains</h3>
+          <h3 class="text-sm font-semibold text-neutral-700 mb-3">{{ $t("scr.paySlip.earnings") }}</h3>
           <div class="overflow-x-auto">
             <table v-responsive-table-cards class="w-full text-sm">
               <tbody>
@@ -128,7 +128,7 @@
 
         <div>
           <h3 class="text-sm font-semibold text-neutral-700 mb-3">
-            Retenues & cotisations
+            {{ $t("scr.paySlip.deductions_contributions") }}
           </h3>
           <div class="overflow-x-auto">
             <table v-responsive-table-cards class="w-full text-sm">
@@ -153,27 +153,27 @@
         class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 pt-4 border-t border-neutral-200"
       >
         <div class="space-y-1">
-          <p class="text-xs text-neutral-500">Mode de paiement</p>
-          <p class="font-medium">Virement bancaire</p>
+          <p class="text-xs text-neutral-500">{{ $t("scr.paySlip.payment_method") }}</p>
+          <p class="font-medium">{{ $t("scr.paySlip.bank_transfer") }}</p>
           <p class="text-xs text-neutral-500 mt-2">IBAN</p>
           <p class="font-medium">{{ employee.iban }}</p>
         </div>
 
         <div class="grid grid-cols-3 gap-4 text-center md:text-right">
           <div class="bg-neutral-50 p-4 rounded">
-            <p class="text-xs text-neutral-600">Salaire brut</p>
+            <p class="text-xs text-neutral-600">{{ $t("scr.paySlip.gross_salary") }}</p>
             <p class="font-semibold text-neutral-900">
               {{ formatCurrency(grossPay) }}
             </p>
           </div>
           <div class="bg-neutral-50 p-4 rounded">
-            <p class="text-xs text-neutral-600">Total retenues</p>
+            <p class="text-xs text-neutral-600">{{ $t("scr.paySlip.total_deductions") }}</p>
             <p class="font-semibold text-neutral-900">
               -{{ formatCurrency(totalDeductions) }}
             </p>
           </div>
           <div class="bg-primary-50 p-4 rounded">
-            <p class="text-xs text-neutral-600">Net à payer</p>
+            <p class="text-xs text-neutral-600">{{ $t("scr.paySlip.net_pay") }}</p>
             <p class="font-bold text-primary-600 text-lg">
               {{ formatCurrency(netPay) }}
             </p>
@@ -183,10 +183,10 @@
 
       <footer class="mt-6 text-xs text-neutral-500 flex justify-between">
         <div>
-          <p>Service Paie • {{ company.name }}</p>
+          <p>{{ $t("scr.paySlip.payroll_department") }} {{ company.name }}</p>
         </div>
         <div>
-          <p>Généré : {{ nowFormatted }}</p>
+          <p>{{ $t("scr.paySlip.generated") }} {{ nowFormatted }}</p>
         </div>
       </footer>
     </div>

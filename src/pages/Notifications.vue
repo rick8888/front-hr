@@ -1,14 +1,14 @@
 <template>
   <div class="mx-auto w-full min-w-0 max-w-[1400px] px-4 py-5 sm:px-6">
-    <PageHero title="Notifications" subtitle="Gérez et consultez toutes vos notifications">
+    <PageHero :title="$t('scr.notifications.notifications')" :subtitle="$t('scr.notifications.manage_and_view_all_your_notifications')">
       <template #actions>
         <button v-if="unreadCount > 0" type="button" class="btn-outline" @click="markAllAsRead">
-          Tout marquer comme lu
+          {{ $t("scr.notifications.mark_all_as_read") }}
         </button>
-        <select v-model="filterType" class="input-base w-auto min-w-[160px]" aria-label="Filtrer" @change="applyFilters">
-          <option value="all">Toutes</option>
-          <option value="unread">Non lues</option>
-          <option value="read">Lues</option>
+        <select v-model="filterType" class="input-base w-auto min-w-[160px]" :aria-label="$t('scr.notifications.filter')" @change="applyFilters">
+          <option value="all">{{ $t("scr.notifications.all") }}</option>
+          <option value="unread">{{ $t("scr.notifications.unread") }}</option>
+          <option value="read">{{ $t("scr.notifications.read") }}</option>
         </select>
       </template>
     </PageHero>
@@ -34,7 +34,7 @@
           </svg>
         </div>
         <h3 class="text-sm font-semibold text-neutral-900 mb-1">
-          Aucune notification
+          {{ $t("scr.notifications.no_notifications") }}
         </h3>
         <p class="text-sm text-neutral-600">
           {{ filterType === 'unread' ? 'Aucune notification non lue' : filterType === 'read' ? 'Aucune notification lue' : 'Vous n\'avez aucune notification pour le moment' }}

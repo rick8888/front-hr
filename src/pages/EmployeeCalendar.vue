@@ -3,9 +3,9 @@
     <!-- Header -->
     <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
       <div>
-        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight mb-1">Presences & absences</h1>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight mb-1">{{ $t("scr.employeeCalendar.attendance_absences") }}</h1>
         <p class="text-sm text-neutral-500">
-          Visualisez vos absences et présences, déposez vos demandes d'absence
+          {{ $t("scr.employeeCalendar.view_your_absences_and_attendance_and_su") }}
         </p>
       </div>
       <button
@@ -16,7 +16,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
         </svg>
-        Déposer une demande
+        {{ $t("scr.employeeCalendar.submit_a_request") }}
       </button>
     </div>
 
@@ -28,14 +28,14 @@
           type="button"
           class="calendar-nav-btn px-4 py-2.5 text-sm font-medium text-neutral-700 bg-white border border-neutral-200 rounded-lg hover:bg-neutral-50 hover:border-neutral-300 transition-colors shrink-0"
         >
-          Aujourd'hui
+          {{ $t("scr.employeeCalendar.today") }}
         </button>
         <div class="calendar-nav-group flex items-center rounded-lg border border-neutral-200 bg-white shrink-0 overflow-hidden">
           <button
             @click="prevMonth"
             type="button"
             class="calendar-nav-arrow p-2.5 text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 transition-colors shrink-0"
-            aria-label="Mois précédent"
+            :aria-label="$t('scr.employeeCalendar.previous_month')"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -48,7 +48,7 @@
             @click="nextMonth"
             type="button"
             class="calendar-nav-arrow p-2.5 text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900 transition-colors shrink-0"
-            aria-label="Mois suivant"
+            :aria-label="$t('scr.employeeCalendar.next_month')"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -58,7 +58,7 @@
           <select
             v-model.number="selectedYear"
             class="calendar-year-select h-[42px] min-h-[42px] w-[5.5rem] pl-3 pr-8 py-0 text-sm font-medium text-neutral-800 bg-transparent border-0 cursor-pointer appearance-none focus:outline-none focus:ring-0"
-            aria-label="Filtrer par année"
+            :aria-label="$t('scr.employeeCalendar.filter_by_year')"
           >
             <option v-for="yr in yearOptions" :key="yr" :value="yr">{{ yr }}</option>
           </select>
@@ -131,10 +131,10 @@
               <div class="calendar-event-content flex-1 min-w-0 flex flex-col">
                 <span class="calendar-event-label truncate">{{ ev.label }}</span>
                 <span v-if="ev.dateDebut && ev.dateFin" class="calendar-event-dates text-[10px] opacity-90 mt-0.5">
-                  Du {{ ev.dateDebut }} au {{ ev.dateFin }}
+                  {{ $t("scr.employeeCalendar.from") }} {{ ev.dateDebut }} {{ $t("scr.employeeCalendar.to") }} {{ ev.dateFin }}
                 </span>
                 <span v-else-if="ev.delayLabel" class="calendar-event-dates text-[10px] opacity-90 mt-0.5">
-                  Retard : {{ ev.delayLabel }}
+                  {{ $t("scr.employeeCalendar.late") }} {{ ev.delayLabel }}
                 </span>
                 <span v-else-if="ev.hoursLabel && ev.kind === 'overtime'" class="calendar-event-dates text-[10px] opacity-90 mt-0.5">
                   {{ ev.hoursLabel }}
@@ -145,7 +145,7 @@
                   v-if="ev.status === 'Pending' || ev.status === 'Rejected'"
                   type="button"
                   class="calendar-event-btn flex-shrink-0 p-0.5 rounded hover:bg-black/10 transition-colors"
-                  title="Modifier"
+                  :title="$t('scr.employeeCalendar.edit')"
                   @click.stop="openEditModal(ev.requestId)"
                 >
                   <svg class="w-3.5 h-3.5 text-current" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -156,7 +156,7 @@
                   v-if="ev.status !== 'Approved'"
                   type="button"
                   class="calendar-event-btn calendar-event-btn-delete flex-shrink-0 p-0.5 rounded hover:bg-error-100 transition-colors"
-                  title="Supprimer"
+                  :title="$t('scr.employeeCalendar.delete')"
                   @click.stop="openDeleteModal(ev.requestId)"
                 >
                   <svg class="w-3.5 h-3.5 text-error-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -179,9 +179,9 @@
     >
       <div class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-neutral-700 mb-1">Type d'absence *</label>
+          <label class="block text-sm font-medium text-neutral-700 mb-1">{{ $t("scr.employeeCalendar.absence_type") }}</label>
           <select v-model="requestForm.type" class="input-base w-full" required>
-            <option value="">Choisir...</option>
+            <option value="">{{ $t("scr.employeeCalendar.choose") }}</option>
             <option v-for="opt in leaveTypes" :key="opt.value" :value="opt.value">
               {{ opt.label }}
             </option>
@@ -189,25 +189,25 @@
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-sm font-medium text-neutral-700 mb-1">Date de début *</label>
+            <label class="block text-sm font-medium text-neutral-700 mb-1">{{ $t("scr.employeeCalendar.start_date") }}</label>
             <input v-model="requestForm.startDate" type="date" class="input-base w-full" required />
           </div>
           <div>
-            <label class="block text-sm font-medium text-neutral-700 mb-1">Date de fin *</label>
+            <label class="block text-sm font-medium text-neutral-700 mb-1">{{ $t("scr.employeeCalendar.end_date") }}</label>
             <input v-model="requestForm.endDate" type="date" class="input-base w-full" required />
           </div>
         </div>
         <div>
-          <label class="block text-sm font-medium text-neutral-700 mb-1">Motif (optionnel)</label>
+          <label class="block text-sm font-medium text-neutral-700 mb-1">{{ $t("scr.employeeCalendar.reason_optional") }}</label>
           <textarea
             v-model="requestForm.reason"
             class="input-base w-full resize-none"
             rows="3"
-            placeholder="Précisez si besoin..."
+            :placeholder="$t('scr.employeeCalendar.add_details_if_needed')"
           ></textarea>
         </div>
         <div>
-          <label class="block text-sm font-medium text-neutral-700 mb-1">Pièces jointes (optionnel)</label>
+          <label class="block text-sm font-medium text-neutral-700 mb-1">{{ $t("scr.employeeCalendar.attachments_optional") }}</label>
           <input
             ref="requestFileInputRef"
             type="file"
@@ -216,7 +216,7 @@
             accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
             @change="onRequestFilesChange"
           />
-          <p class="mt-1 text-xs text-neutral-500">Formats acceptés : PDF, Word, images (JPG, PNG). Taille max. recommandée : 5 Mo.</p>
+          <p class="mt-1 text-xs text-neutral-500">{{ $t("scr.employeeCalendar.accepted_formats_pdf_word_images_jpg_png") }}</p>
           <ul v-if="requestAttachedFiles.length" class="mt-2 space-y-1.5">
             <li
               v-for="(file, index) in requestAttachedFiles"
@@ -228,7 +228,7 @@
               <button
                 type="button"
                 class="shrink-0 p-1 rounded text-neutral-500 hover:bg-error-100 hover:text-error-600 transition-colors"
-                title="Retirer"
+                :title="$t('scr.employeeCalendar.remove')"
                 @click="removeAttachedFile(index)"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -252,7 +252,7 @@
           class="rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800"
           role="alert"
         >
-          <strong>{{ deductedWorkingDays }}</strong> jour(s) ouvrable(s) seront déduits du solde.
+          <strong>{{ deductedWorkingDays }}</strong> {{ $t("scr.employeeCalendar.working_day_s_will_be_deducted_from_the") }}
         </div>
         <p v-if="requestError" class="text-sm text-error-600">{{ requestError }}</p>
       </div>
@@ -261,11 +261,11 @@
     <!-- Modal : Confirmer la suppression -->
     <Modal
       v-model="isDeleteModalOpen"
-      title="Supprimer la demande"
+      :title="$t('scr.employeeCalendar.delete_the_request')"
       @confirm="confirmDeleteRequest"
     >
       <p class="text-neutral-600 text-sm">
-        Êtes-vous sûr de vouloir supprimer cette demande d'absence ?
+        {{ $t("scr.employeeCalendar.are_you_sure_you_want_to_delete_this_abs") }}
         <span v-if="requestToDelete" class="block mt-2 font-medium text-neutral-900">
           {{ getRequestSummary(requestToDelete) }}
         </span>
@@ -275,6 +275,7 @@
 </template>
 
 <script setup>
+import { getLocale, translate as tr } from "../i18n/index.js";
 import { ref, computed, watch } from "vue";
 import Modal from "../components/common/Modal.vue";
 import {
@@ -298,14 +299,18 @@ import {
 import { fr } from "date-fns/locale";
 import { LEAVE_TYPES } from "../config/constants.js";
 
-const weekDays = ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"];
+// Jours de la semaine (lundi en premier) dans la langue de l'interface.
+const weekDays = computed(() => {
+  const fmt = new Intl.DateTimeFormat(getLocale() === "en" ? "en-GB" : "fr-FR", { weekday: "short" });
+  return Array.from({ length: 7 }, (_, i) => fmt.format(new Date(2024, 0, 1 + i)).replace(/\.$/, ""));
+});
 
 // Heures sup : jour, nuit, week-end, jour férié
 const OVERTIME_TYPES = [
-  { value: "jour", label: "HS Jour" },
-  { value: "nuit", label: "HS Nuit" },
-  { value: "weekend", label: "HS Week-end" },
-  { value: "jour_ferie", label: "HS Jour férié" },
+  { value: "jour", get label() { return tr("scr.employeeCalendar.ot_day"); } },
+  { value: "nuit", get label() { return tr("scr.employeeCalendar.ot_night"); } },
+  { value: "weekend", get label() { return tr("scr.employeeCalendar.ot_weekend"); } },
+  { value: "jour_ferie", get label() { return tr("scr.employeeCalendar.ot_holiday"); } },
 ];
 
 const currentMonth = ref(new Date());
@@ -449,15 +454,15 @@ function formatOvertimeHours(hours) {
 
 // Filtres de la légende (badges cliquables)
 const LEGEND_FILTERS = [
-  { key: "present", label: "Présent", dotClass: "legend-present" },
-  { key: "absence:Approved", label: "Congé approuvé", dotClass: "legend-approved" },
-  { key: "absence:Pending", label: "En attente", dotClass: "legend-pending" },
-  { key: "absence:Rejected", label: "Refusé", dotClass: "legend-rejected" },
-  { key: "late", label: "Retard", dotClass: "legend-late" },
-  { key: "overtime:jour", label: "HS Jour", dotClass: "legend-overtime-jour" },
-  { key: "overtime:nuit", label: "HS Nuit", dotClass: "legend-overtime-nuit" },
-  { key: "overtime:weekend", label: "HS Week-end", dotClass: "legend-overtime-weekend" },
-  { key: "overtime:jour_ferie", label: "HS Jour férié", dotClass: "legend-overtime-ferie" },
+  { key: "present", get label() { return tr("scr.employeeCalendar.legend_present"); }, dotClass: "legend-present" },
+  { key: "absence:Approved", get label() { return tr("scr.employeeCalendar.legend_approved"); }, dotClass: "legend-approved" },
+  { key: "absence:Pending", get label() { return tr("scr.employeeCalendar.legend_pending"); }, dotClass: "legend-pending" },
+  { key: "absence:Rejected", get label() { return tr("scr.employeeCalendar.legend_rejected"); }, dotClass: "legend-rejected" },
+  { key: "late", get label() { return tr("scr.employeeCalendar.legend_late"); }, dotClass: "legend-late" },
+  { key: "overtime:jour", get label() { return tr("scr.employeeCalendar.ot_day"); }, dotClass: "legend-overtime-jour" },
+  { key: "overtime:nuit", get label() { return tr("scr.employeeCalendar.ot_night"); }, dotClass: "legend-overtime-nuit" },
+  { key: "overtime:weekend", get label() { return tr("scr.employeeCalendar.ot_weekend"); }, dotClass: "legend-overtime-weekend" },
+  { key: "overtime:jour_ferie", get label() { return tr("scr.employeeCalendar.ot_holiday"); }, dotClass: "legend-overtime-ferie" },
 ];
 const legendFilters = LEGEND_FILTERS;
 const activeLegendFilters = ref(new Set());

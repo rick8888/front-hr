@@ -2,6 +2,7 @@ import axios from "axios";
 import { clearToken, getToken, isCookieAuth } from "./authSession.js";
 import { cacheKeyFor, clearOfflineCache, readCached, writeCached } from "./offline/offlineCache.js";
 import { markOnline, markServedFromCache } from "./offline/offlineState.js";
+import { getLocale } from "../i18n/index.js";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || "http://127.0.0.1:8000/api/v1";
@@ -31,6 +32,8 @@ apiClient.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    // Langue de l'interface : l'API s'en sert pour les PDF et les libellés.
+    config.headers["X-Locale"] = getLocale() === "en" ? "en" : "fr";
     return config;
   },
   (error) => {

@@ -10,7 +10,7 @@
           }}
         </h1>
         <p class="mt-2 text-sm text-neutral-500">
-          Échéances passées et à venir basées sur le calendrier officiel
+          {{ $t("scr.tenantDeadlines.past_and_upcoming_deadlines_based_on_the") }}
           <template v-if="store.company">
             — <strong class="text-neutral-700">{{ store.company.name }}</strong>
             <span v-if="store.company.country"> ({{ store.company.country }})</span>
@@ -25,7 +25,7 @@
         {{ store.error }}
       </div>
 
-      <nav class="flex gap-2 border-b border-neutral-200" role="tablist" aria-label="Sections des déclarations">
+      <nav class="flex gap-2 border-b border-neutral-200" role="tablist" :aria-label="$t('scr.tenantDeadlines.return_sections')">
         <button
           id="declarations-tab"
           type="button"
@@ -36,7 +36,7 @@
           aria-controls="declarations-panel"
           @click="activeTab = 'declarations'"
         >
-          Déclarations
+          {{ $t("scr.tenantDeadlines.returns") }}
         </button>
         <button
           id="calendar-tab"
@@ -48,7 +48,7 @@
           aria-controls="calendar-panel"
           @click="activeTab = 'calendar'"
         >
-          Calendrier des échéances
+          {{ $t("scr.tenantDeadlines.deadline_calendar") }}
         </button>
         <button
           id="evolution-tab"
@@ -60,7 +60,7 @@
           aria-controls="evolution-panel"
           @click="activeTab = 'evolution'"
         >
-          Évolution
+          {{ $t("scr.tenantDeadlines.trend") }}
         </button>
       </nav>
 
@@ -73,13 +73,13 @@
       >
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 class="text-base font-semibold text-neutral-900">Montants estimés à reverser</h2>
+            <h2 class="text-base font-semibold text-neutral-900">{{ $t("scr.tenantDeadlines.estimated_amounts_to_remit") }}</h2>
             <p class="mt-1 text-xs text-neutral-500">
-              Retenues salariales et cotisations patronales calculées sur la période de référence de chaque obligation.
+              {{ $t("scr.tenantDeadlines.employee_deductions_and_employer_contrib") }}
             </p>
           </div>
           <div class="flex flex-col gap-2 sm:flex-row sm:items-center">
-            <label for="declaration-period" class="text-sm font-medium text-neutral-700">Mois d’échéance</label>
+            <label for="declaration-period" class="text-sm font-medium text-neutral-700">{{ $t("scr.tenantDeadlines.deadline_month") }}</label>
             <input
               id="declaration-period"
               v-model="store.reportPeriod"
@@ -106,17 +106,17 @@
           {{ store.reportError }}
         </div>
         <div v-if="store.reportLoading" class="py-8 text-center text-sm text-neutral-500">
-          Chargement des montants…
+          {{ $t("scr.tenantDeadlines.loading_amounts") }}
         </div>
         <template v-else-if="store.report">
           <p class="mt-4 text-xs text-neutral-500">
-            {{ store.report.payroll_count }} bulletin(s) calculé(s), validé(s) ou payé(s) pris en compte pour les périodes de référence.
+            {{ store.report.payroll_count }} {{ $t("scr.tenantDeadlines.calculated_validated_or_paid_payslip_s_i") }}
           </p>
           <div
             v-if="store.report.unmapped_obligations?.length"
             class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-800"
           >
-            Certaines obligations ne peuvent pas être intégrées au rapport, car leur fréquence et leur période de référence ne sont pas compatibles :
+            {{ $t("scr.tenantDeadlines.some_obligations_cannot_be_included_in_t") }}
             {{ store.report.unmapped_obligations.map((obligation) => obligation.name).join(", ") }}.
           </div>
           <div class="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -130,10 +130,10 @@
                   <h3 class="text-sm font-semibold text-neutral-800">{{ row.authority || row.name }}</h3>
                   <p class="mt-0.5 text-xs text-neutral-500">{{ row.name }}</p>
                   <p class="mt-1 text-[11px] text-neutral-500">
-                    Référence {{ row.reference_period_label }} — échéance {{ formatFrenchDate(row.due_date) }}
+                    {{ $t("scr.tenantDeadlines.reference") }} {{ row.reference_period_label }} {{ $t("scr.tenantDeadlines.due") }} {{ formatFrenchDate(row.due_date) }}
                   </p>
                   <p v-if="row.missing_payroll_periods?.length" class="mt-1 text-[11px] font-medium text-amber-700">
-                    Bulletins manquants : {{ row.missing_payroll_periods.join(", ") }}. Montant à confirmer.
+                    {{ $t("scr.tenantDeadlines.missing_payslips") }} {{ row.missing_payroll_periods.join(", ") }}{{ $t("scr.tenantDeadlines.amount_to_be_confirmed") }}
                   </p>
                 </div>
                 <span
@@ -183,7 +183,7 @@
               <div v-if="paymentFormOpen[row.id] && row.payment.status !== 'paid'" class="mt-3 rounded-lg border border-emerald-200 bg-white p-3">
                 <div class="grid gap-3 sm:grid-cols-2">
                   <label class="text-xs font-medium text-neutral-700">
-                    Montant payé
+                    {{ $t("scr.tenantDeadlines.amount_paid") }}
                     <input
                       v-model="paymentForms[row.id].amount"
                       type="number"
@@ -194,7 +194,7 @@
                     />
                   </label>
                   <label class="text-xs font-medium text-neutral-700">
-                    Devise
+                    {{ $t("scr.tenantDeadlines.currency") }}
                     <input
                       v-model.trim="paymentForms[row.id].currency"
                       type="text"
@@ -205,7 +205,7 @@
                     />
                   </label>
                   <label class="text-xs font-medium text-neutral-700">
-                    Date du paiement
+                    {{ $t("scr.tenantDeadlines.payment_date") }}
                     <input
                       v-model="paymentForms[row.id].paid_at"
                       type="datetime-local"
@@ -214,7 +214,7 @@
                     />
                   </label>
                   <label class="text-xs font-medium text-neutral-700">
-                    Référence du paiement
+                    {{ $t("scr.tenantDeadlines.payment_reference") }}
                     <input
                       v-model.trim="paymentForms[row.id].reference"
                       type="text"
@@ -223,7 +223,7 @@
                     />
                   </label>
                   <label class="text-xs font-medium text-neutral-700 sm:col-span-2">
-                    Justificatif (PDF ou image, 10 Mo max.)
+                    {{ $t("scr.tenantDeadlines.proof_pdf_or_image_10_mb_max") }}
                     <input
                       type="file"
                       accept=".pdf,.jpg,.jpeg,.png"
@@ -232,7 +232,7 @@
                     />
                   </label>
                   <label class="text-xs font-medium text-neutral-700 sm:col-span-2">
-                    Note (facultative)
+                    {{ $t("scr.tenantDeadlines.note_optional") }}
                     <textarea
                       v-model.trim="paymentForms[row.id].notes"
                       rows="2"
@@ -243,7 +243,7 @@
                 </div>
                 <div class="mt-3 flex justify-end gap-2">
                   <button type="button" class="rounded-md border border-neutral-300 px-3 py-1.5 text-xs" @click="paymentFormOpen[row.id] = false">
-                    Annuler
+                    {{ $t("scr.tenantDeadlines.cancel") }}
                   </button>
                   <button
                     type="button"
@@ -257,10 +257,10 @@
               </div>
 
               <div class="mt-4 border-t border-neutral-200 pt-3">
-                <h4 class="text-xs font-semibold uppercase text-neutral-600">État du dépôt</h4>
+                <h4 class="text-xs font-semibold uppercase text-neutral-600">{{ $t("scr.tenantDeadlines.filing_status") }}</h4>
                 <div class="mt-2 grid gap-2 sm:grid-cols-2">
                   <label class="text-xs font-medium text-neutral-700">
-                    Statut
+                    {{ $t("scr.tenantDeadlines.status") }}
                     <select v-model="filingForms[row.id].status" class="input-base mt-1 w-full text-sm">
                       <option
                         v-for="status in filingStatuses(row.filing.status)"
@@ -272,7 +272,7 @@
                     </select>
                   </label>
                   <label class="text-xs font-medium text-neutral-700">
-                    Référence de l’organisme
+                    {{ $t("scr.tenantDeadlines.agency_reference") }}
                     <input
                       v-model.trim="filingForms[row.id].external_reference"
                       type="text"
@@ -281,7 +281,7 @@
                     />
                   </label>
                   <label v-if="filingForms[row.id].status === 'rejected'" class="text-xs font-medium text-neutral-700 sm:col-span-2">
-                    Motif du rejet
+                    {{ $t("scr.tenantDeadlines.rejection_reason") }}
                     <textarea
                       v-model.trim="filingForms[row.id].rejection_reason"
                       rows="2"
@@ -291,7 +291,7 @@
                     />
                   </label>
                   <label class="text-xs font-medium text-neutral-700 sm:col-span-2">
-                    Accusé de dépôt ou document (PDF ou image, 10 Mo max.)
+                    {{ $t("scr.tenantDeadlines.filing_receipt_or_document_pdf_or_image") }}
                     <input
                       type="file"
                       accept=".pdf,.jpg,.jpeg,.png"
@@ -307,7 +307,7 @@
                     class="text-xs font-medium text-primary-700 hover:underline"
                     @click="store.downloadDeclarationFile(`/compliance-declarations/${row.filing.id}/submission-file`, `declaration-${row.code}-${store.reportPeriod}.pdf`)"
                   >
-                    Télécharger le document de dépôt
+                    {{ $t("scr.tenantDeadlines.download_the_filing_document") }}
                   </button>
                   <button
                     type="button"
@@ -336,14 +336,14 @@
                   v-if="supportsPreetabli(row)"
                   class="rounded-md border border-sky-200 bg-sky-50/60 p-3"
                 >
-                  <p class="text-xs font-semibold text-sky-900">Préétabli AFFEBDS (DAMANCOM)</p>
+                  <p class="text-xs font-semibold text-sky-900">{{ $t("scr.tenantDeadlines.affebds_pre_filled_file_damancom") }}</p>
                   <p v-if="row.preetabli?.has_file" class="mt-1 text-[11px] text-sky-800">
-                    Importé : {{ row.preetabli.source_filename || "fichier" }}
-                    — {{ row.preetabli.insured_count ?? 0 }} assuré(s)
+                    {{ $t("scr.tenantDeadlines.imported") }} {{ row.preetabli.source_filename || $t("scr.tenantDeadlines.file") }}
+                    — {{ row.preetabli.insured_count ?? 0 }} {{ $t("scr.tenantDeadlines.insured_person_s") }}
                     <span v-if="row.preetabli.period_token"> · {{ row.preetabli.period_token }}</span>
                   </p>
                   <p v-else class="mt-1 text-[11px] text-sky-800">
-                    Obligatoire pour une déclaration principale DS_. Sans fichier → export DSC_ (entrants).
+                    {{ $t("scr.tenantDeadlines.required_for_a_main_ds_return_without_a") }}
                   </p>
                   <label class="mt-2 inline-flex items-center gap-2 text-xs font-medium text-sky-900">
                     <input
@@ -354,12 +354,12 @@
                       @change="onPreetabliSelected(row, $event)"
                     />
                   </label>
-                  <p v-if="store.preetabliUploading[row.id]" class="mt-1 text-[11px] text-sky-700">Import en cours…</p>
+                  <p v-if="store.preetabliUploading[row.id]" class="mt-1 text-[11px] text-sky-700">{{ $t("scr.tenantDeadlines.importing") }}</p>
                 </div>
 
                 <div class="flex flex-wrap items-end gap-2">
                   <label class="text-[11px] font-medium text-neutral-600">
-                    Export officiel
+                    {{ $t("scr.tenantDeadlines.official_export") }}
                     <select
                       v-model="exportFormats[row.id]"
                       class="input-base mt-1 block min-w-[14rem] text-xs"
@@ -388,8 +388,7 @@
                   {{ exportNotices[row.id] }}
                 </p>
                 <p class="text-[11px] text-neutral-500">
-                  CSV / XML workfile toujours disponibles. Formats officiels selon le pays :
-                  BDS / XML IR (Maroc), DMFP CNSS / annexe IPR (RDC).
+                  {{ $t("scr.tenantDeadlines.csv_xml_workfile_always_available_offici") }}
                 </p>
               </div>
 
@@ -399,50 +398,50 @@
                     {{ amount.is_complete ? formatAmount(amount.total, amount.currency) : `Partiel : ${formatAmount(amount.known_total, amount.currency)}` }}
                   </p>
                   <p class="mt-1 text-xs text-neutral-500">
-                    Salarié : {{ formatAmount(amount.employee, amount.currency) }}
+                    {{ $t("scr.tenantDeadlines.employee") }} {{ formatAmount(amount.employee, amount.currency) }}
                     <span aria-hidden="true">·</span>
-                    Employeur : {{ formatAmount(amount.employer, amount.currency) }}
+                    {{ $t("scr.tenantDeadlines.employer") }} {{ formatAmount(amount.employer, amount.currency) }}
                   </p>
                   <p class="mt-1 text-xs font-medium text-neutral-700">
-                    Payé : {{ formatAmount(amount.paid, amount.currency) }}
+                    {{ $t("scr.tenantDeadlines.paid") }} {{ formatAmount(amount.paid, amount.currency) }}
                     <span aria-hidden="true">·</span>
-                    Solde : {{ amount.is_complete ? formatAmount(amount.remaining, amount.currency) : "À confirmer" }}
+                    {{ $t("scr.tenantDeadlines.balance") }} {{ amount.is_complete ? formatAmount(amount.remaining, amount.currency) : $t("scr.tenantDeadlines.to_confirm") }}
                   </p>
                   <p v-if="amount.missing_employer_codes.length" class="mt-1 text-xs text-amber-700">
-                    Part patronale absente des lignes de paie pour : {{ amount.missing_employer_codes.join(", ") }}.
+                    {{ $t("scr.tenantDeadlines.employer_share_missing_from_payroll_line") }} {{ amount.missing_employer_codes.join(", ") }}.
                   </p>
                 </div>
               </template>
               <p v-else class="mt-3 text-xs font-medium text-amber-700">
-                Montant non calculable : aucun code de paie n’est lié à cette obligation.
+                {{ $t("scr.tenantDeadlines.amount_cannot_be_computed_no_payroll_cod") }}
               </p>
               <p v-if="row.is_calculable && !row.amounts.length" class="mt-3 text-xs text-neutral-500">
-                Aucune paie disponible pour ce mois.
+                {{ $t("scr.tenantDeadlines.no_payroll_available_for_this_month") }}
               </p>
               <details v-if="row.payment.payments.length" class="mt-4 border-t border-neutral-200 pt-3">
-                <summary class="cursor-pointer text-xs font-semibold text-neutral-700">Justificatifs de paiement</summary>
+                <summary class="cursor-pointer text-xs font-semibold text-neutral-700">{{ $t("scr.tenantDeadlines.payment_proofs") }}</summary>
                 <div v-if="row.payment.payments.length" class="mt-2 space-y-2">
                   <div v-for="payment in row.payment.payments" :key="payment.id" class="rounded-md bg-white p-2 text-xs">
                     <p class="font-medium text-neutral-800">
                       {{ formatAmount(payment.amount, payment.currency) }} — {{ formatDateTime(payment.paid_at) }}
                     </p>
-                    <p v-if="payment.reference" class="mt-0.5 text-neutral-500">Référence : {{ payment.reference }}</p>
-                    <p v-if="payment.paid_by" class="text-neutral-500">Saisi par {{ payment.paid_by }}</p>
+                    <p v-if="payment.reference" class="mt-0.5 text-neutral-500">{{ $t("scr.tenantDeadlines.reference_263") }} {{ payment.reference }}</p>
+                    <p v-if="payment.paid_by" class="text-neutral-500">{{ $t("scr.tenantDeadlines.entered_by") }} {{ payment.paid_by }}</p>
                     <button
                       v-if="payment.has_proof"
                       type="button"
                       class="mt-1 font-medium text-primary-700 hover:underline"
                       @click="store.downloadDeclarationFile(`/compliance-declarations/${row.filing.id}/payments/${payment.id}/proof`, `justificatif-${payment.id}`)"
                     >
-                      Télécharger le justificatif
+                      {{ $t("scr.tenantDeadlines.download_the_proof") }}
                     </button>
                   </div>
                 </div>
               </details>
               <section class="mt-4 border-t border-neutral-200 pt-3">
                 <h4 class="text-xs font-semibold uppercase text-neutral-600">
-                  Historique de la déclaration
-                  <span class="ml-1 font-normal normal-case text-neutral-500">({{ row.history.length }} action{{ row.history.length > 1 ? "s" : "" }})</span>
+                  {{ $t("scr.tenantDeadlines.return_history") }}
+                  <span class="ml-1 font-normal normal-case text-neutral-500">({{ row.history.length }} {{ $t("scr.tenantDeadlines.action") }}{{ row.history.length > 1 ? "s" : "" }})</span>
                 </h4>
                 <ol v-if="row.history.length" class="mt-3 space-y-3 border-l border-neutral-200 pl-3">
                   <li
@@ -463,13 +462,13 @@
                   </li>
                 </ol>
                 <p v-else class="mt-2 text-xs text-neutral-500">
-                  Aucune action enregistrée pour cette déclaration.
+                  {{ $t("scr.tenantDeadlines.no_action_recorded_for_this_return") }}
                 </p>
               </section>
             </article>
           </div>
           <div class="mt-4 border-t border-neutral-200 pt-4">
-            <h3 class="text-sm font-semibold text-neutral-800">Synthèse des montants par devise</h3>
+            <h3 class="text-sm font-semibold text-neutral-800">{{ $t("scr.tenantDeadlines.summary_of_amounts_by_currency") }}</h3>
             <p
               v-for="total in store.report.totals_by_currency"
               :key="total.currency"
@@ -477,16 +476,16 @@
             >
               {{ total.is_complete ? formatAmount(total.total, total.currency) : `Sous-total connu : ${formatAmount(total.known_total, total.currency)}` }}
               <span class="text-xs font-normal text-neutral-500">
-                (salariés {{ formatAmount(total.employee, total.currency) }} + employeur
+                {{ $t("scr.tenantDeadlines.employees") }} {{ formatAmount(total.employee, total.currency) }} {{ $t("scr.tenantDeadlines.employer_271") }}
                 {{ formatAmount(total.employer, total.currency) }})
               </span>
             </p>
             <p v-if="!store.report.totals_by_currency.length" class="mt-1 text-sm text-neutral-500">
-              Aucun bulletin de paie disponible sur cette période.
+              {{ $t("scr.tenantDeadlines.no_payslip_available_for_this_period") }}
             </p>
           </div>
           <p class="mt-4 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-            {{ store.report.notice }} Les obligations sans code lié et les parts patronales manquantes ne sont pas présentées comme des totaux complets.
+            {{ store.report.notice }} {{ $t("scr.tenantDeadlines.obligations_without_a_linked_code_and_mi") }}
           </p>
         </template>
       </section>
@@ -500,9 +499,9 @@
       >
       <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <KpiCard
-          title="Ce mois-ci"
+          :title="$t('scr.tenantDeadlines.this_month')"
           :value="store.thisMonthCount"
-          unit-label="Échéances"
+          :unit-label="$t('scr.tenantDeadlines.unit_deadlines')"
           tone="blue"
           :loading="store.loading"
         >
@@ -513,9 +512,9 @@
           </template>
         </KpiCard>
         <KpiCard
-          title="À traiter bientôt"
+          :title="$t('scr.tenantDeadlines.due_soon')"
           :value="store.dueSoonCount"
-          unit-label="Sous 7 jours"
+          :unit-label="$t('scr.tenantDeadlines.unit_7_days')"
           tone="violet"
           :loading="store.loading"
         >
@@ -526,9 +525,9 @@
           </template>
         </KpiCard>
         <KpiCard
-          title="En retard"
+          :title="$t('scr.tenantDeadlines.overdue')"
           :value="store.overdueCount"
-          unit-label="Déclarations"
+          :unit-label="$t('scr.tenantDeadlines.unit_returns')"
           tone="red"
           :loading="store.loading"
         >
@@ -544,8 +543,8 @@
         <template #header>
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 class="text-base font-semibold text-neutral-800">Suivi des échéances</h2>
-              <p class="text-xs text-neutral-500">Dernière échéance et prochaine date limite par obligation</p>
+              <h2 class="text-base font-semibold text-neutral-800">{{ $t("scr.tenantDeadlines.deadline_tracking") }}</h2>
+              <p class="text-xs text-neutral-500">{{ $t("scr.tenantDeadlines.last_deadline_and_next_due_date_by_oblig") }}</p>
             </div>
             <div class="inline-flex rounded-lg border border-neutral-200 bg-neutral-50 p-0.5">
               <button
@@ -565,13 +564,13 @@
 
         <thead>
           <tr class="border-b border-neutral-200 bg-neutral-50/80">
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Obligation</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Type</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Organisme</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Période visée</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Échéance</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Délai</th>
-            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">Statut</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.obligation") }}</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.type") }}</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.agency") }}</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.period_covered") }}</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.deadline") }}</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.time_left") }}</th>
+            <th class="px-4 py-3 text-left text-xs font-semibold uppercase text-neutral-500">{{ $t("scr.tenantDeadlines.status") }}</th>
           </tr>
         </thead>
 
@@ -583,17 +582,17 @@
                   class="inline-block h-4 w-4 animate-spin rounded-full border-2 border-neutral-200 border-t-primary-600"
                   aria-hidden="true"
                 />
-                Chargement…
+                {{ $t("scr.tenantDeadlines.loading") }}
               </span>
             </td>
           </tr>
           <tr v-else-if="!store.filteredDeadlines.length">
             <td colspan="7" class="px-6 py-12 text-center text-sm text-neutral-500">
               <template v-if="!store.company">
-                Aucune entreprise associée à votre compte.
+                {{ $t("scr.tenantDeadlines.no_company_linked_to_your_account") }}
               </template>
               <template v-else>
-                Aucune obligation de déclaration active pour ce pays.
+                {{ $t("scr.tenantDeadlines.no_active_filing_obligation_for_this_cou") }}
               </template>
             </td>
           </tr>
@@ -620,7 +619,7 @@
               <td class="px-4 py-3 text-sm font-medium text-neutral-800">
                 {{ formatFrenchDate(row.due_date) }}
                 <p v-if="row.grace_end_date !== row.due_date" class="text-xs font-normal text-neutral-500">
-                  Grâce jusqu'au {{ formatFrenchDate(row.grace_end_date) }}
+                  {{ $t("scr.tenantDeadlines.grace_period_until") }} {{ formatFrenchDate(row.grace_end_date) }}
                 </p>
               </td>
               <td class="px-4 py-3 text-sm">
@@ -628,14 +627,14 @@
                   v-if="row.status === 'paid'"
                   class="font-medium text-emerald-700"
                 >
-                  Réglée
+                  {{ $t("scr.tenantDeadlines.settled") }}
                 </span>
                 <span
                   v-else
                   :class="row.days_until < 0 ? 'text-red-600 font-medium' : row.days_until <= 7 ? 'text-amber-700 font-medium' : 'text-neutral-600'"
                 >
-                  <template v-if="row.days_until < 0">J+{{ Math.abs(row.days_until) }} de retard</template>
-                  <template v-else-if="row.days_until === 0">Aujourd'hui</template>
+                  <template v-if="row.days_until < 0">J+{{ Math.abs(row.days_until) }} {{ $t("scr.tenantDeadlines.late") }}</template>
+                  <template v-else-if="row.days_until === 0">{{ $t("scr.tenantDeadlines.today") }}</template>
                   <template v-else>J-{{ row.days_until }}</template>
                 </span>
               </td>
@@ -656,8 +655,7 @@
         v-if="!store.loading && store.obligations.length"
         class="rounded-lg border border-neutral-200 bg-neutral-50/60 px-4 py-3 text-xs text-neutral-500"
       >
-        Les délais calendaires viennent des échéances du pays. Dès qu’un règlement est enregistré
-        dans le rapport de déclaration pour la même période, le statut passe à « Payée ».
+        {{ $t("scr.tenantDeadlines.calendar_deadlines_come_from_the_country") }}
       </div>
       </div>
 
@@ -683,8 +681,8 @@
       >
         <header class="flex flex-wrap items-center justify-between gap-3 border-b border-neutral-200 px-4 py-3">
           <div>
-            <h2 id="receipt-preview-title" class="text-base font-semibold text-neutral-900">Reçu de suivi BravoRH</h2>
-            <p class="text-xs text-neutral-500">Document interne — ne remplace pas l’accusé officiel de l’organisme.</p>
+            <h2 id="receipt-preview-title" class="text-base font-semibold text-neutral-900">{{ $t("scr.tenantDeadlines.bravorh_tracking_receipt") }}</h2>
+            <p class="text-xs text-neutral-500">{{ $t("scr.tenantDeadlines.internal_document_does_not_replace_the_a") }}</p>
           </div>
           <div class="flex items-center gap-2">
             <a
@@ -692,14 +690,14 @@
               :download="receiptPreview.filename"
               class="rounded-md bg-primary-600 px-3 py-2 text-xs font-semibold text-white hover:bg-primary-700"
             >
-              Télécharger pour joindre au dossier
+              {{ $t("scr.tenantDeadlines.download_to_attach_to_the_file") }}
             </a>
             <button
               type="button"
               class="rounded-md border border-neutral-300 px-3 py-2 text-xs font-medium text-neutral-700"
               @click="closeReceiptPreview"
             >
-              Fermer
+              {{ $t("scr.tenantDeadlines.close") }}
             </button>
           </div>
         </header>
@@ -710,6 +708,7 @@
 </template>
 
 <script setup>
+import { getLocale, translate as tr } from "../../i18n/index.js";
 import { onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import KpiCard from "../../components/common/KpiCard.vue";
@@ -803,7 +802,7 @@ function formatAmount(amount, currency) {
 
 function formatDateTime(value) {
   if (!value) return "";
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(getLocale() === "en" ? "en-GB" : "fr-FR", {
     dateStyle: "medium",
     timeStyle: "short",
   }).format(new Date(value));
@@ -840,7 +839,7 @@ async function onPreetabliSelected(row, event) {
   const result = await store.uploadPreetabli(row, file);
   if (result?.preetabli) {
     exportFormats[row.id] = "ma_bds";
-    exportNotices[row.id] = `Préétabli importé (${result.preetabli.insured_count} assuré(s)). Vous pouvez télécharger le BDS principal DS_.`;
+    exportNotices[row.id] = tr("scr.tenantDeadlines.preetabli_ok", { count: result.preetabli.insured_count });
   }
 }
 
@@ -850,16 +849,16 @@ async function downloadExport(row) {
   if (!result) return;
   const bits = [];
   if (result.notice) bits.push(result.notice);
-  if (result.warningsCount > 0) bits.push(`${result.warningsCount} avertissement(s) côté serveur.`);
+  if (result.warningsCount > 0) bits.push(tr("scr.tenantDeadlines.server_warnings", { count: result.warningsCount }));
   exportNotices[row.id] = bits.join(" ");
 }
 
 function paymentStatusLabel(status) {
   return {
-    paid: "Paiement soldé",
-    partial: "Paiement partiel",
-    unpaid: "Paiement non enregistré",
-  }[status] ?? "Paiement non enregistré";
+    paid: tr("scr.tenantDeadlines.pay_paid"),
+    partial: tr("scr.tenantDeadlines.pay_partial"),
+    unpaid: tr("scr.tenantDeadlines.pay_unpaid"),
+  }[status] ?? tr("scr.tenantDeadlines.pay_unpaid");
 }
 
 function filingStatuses(current) {
@@ -871,22 +870,22 @@ function filingStatuses(current) {
     rejected: ["rejected", "generated", "submitted"],
   }[current] ?? ["draft"];
   const labels = {
-    draft: "À préparer",
-    generated: "Prête à déposer",
-    submitted: "Soumise",
-    accepted: "Acceptée",
-    rejected: "Rejetée",
+    draft: tr("scr.tenantDeadlines.filing_draft"),
+    generated: tr("scr.tenantDeadlines.filing_generated"),
+    submitted: tr("scr.tenantDeadlines.filing_submitted"),
+    accepted: tr("scr.tenantDeadlines.filing_accepted"),
+    rejected: tr("scr.tenantDeadlines.filing_rejected"),
   };
   return available.map((value) => ({ value, label: labels[value] }));
 }
 
 function historyEventLabel(event) {
   return {
-    filing_status_changed: "Statut de dépôt modifié",
-    payment_recorded: "Règlement enregistré",
-    payment_marked_legacy: "Paiement marqué payé",
-    payment_unmarked_legacy: "Marquage de paiement annulé",
-    preetabli_imported: "Préétabli AFFEBDS importé",
+    filing_status_changed: tr("scr.tenantDeadlines.ev_status"),
+    payment_recorded: tr("scr.tenantDeadlines.ev_payment"),
+    payment_marked_legacy: tr("scr.tenantDeadlines.ev_marked"),
+    payment_unmarked_legacy: tr("scr.tenantDeadlines.ev_unmarked"),
+    preetabli_imported: tr("scr.tenantDeadlines.ev_preetabli"),
   }[event] ?? event;
 }
 
@@ -894,17 +893,17 @@ function historyEventDetails(event) {
   const details = event.details ?? {};
   if (event.event === "filing_status_changed") {
     const labels = {
-      draft: "À préparer",
-      generated: "Prête à déposer",
-      submitted: "Soumise",
-      accepted: "Acceptée",
-      rejected: "Rejetée",
+      draft: tr("scr.tenantDeadlines.filing_draft"),
+      generated: tr("scr.tenantDeadlines.filing_generated"),
+      submitted: tr("scr.tenantDeadlines.filing_submitted"),
+      accepted: tr("scr.tenantDeadlines.filing_accepted"),
+      rejected: tr("scr.tenantDeadlines.filing_rejected"),
     };
     const from = labels[details.from] ?? details.from;
     const to = labels[details.to] ?? details.to;
     return [
       from || to ? `${from || "—"} → ${to || "—"}` : null,
-      details.external_reference ? `Référence : ${details.external_reference}` : null,
+      details.external_reference ? tr("scr.tenantDeadlines.ref", { ref: details.external_reference }) : null,
       details.rejection_reason ? `Motif : ${details.rejection_reason}` : null,
     ].filter(Boolean).join(" · ");
   }
@@ -913,7 +912,7 @@ function historyEventDetails(event) {
       details.amount != null
         ? formatAmount(details.amount, details.currency || "")
         : null,
-      details.reference ? `Référence : ${details.reference}` : null,
+      details.reference ? tr("scr.tenantDeadlines.ref", { ref: details.reference }) : null,
     ].filter(Boolean).join(" · ");
   }
   return "";

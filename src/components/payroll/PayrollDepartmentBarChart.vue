@@ -3,11 +3,11 @@
     <div class="flex flex-wrap items-center gap-5 mb-4 text-sm text-neutral-600">
       <span class="inline-flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-primary-500" />
-        Total Gross
+        {{ $t("scr.payrollDepartmentBarChart.total_gross") }}
       </span>
       <span class="inline-flex items-center gap-2">
         <span class="w-2.5 h-2.5 rounded-full bg-success-500" />
-        Total Net
+        {{ $t("scr.payrollDepartmentBarChart.total_net") }}
       </span>
     </div>
 

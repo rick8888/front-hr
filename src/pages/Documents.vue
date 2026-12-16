@@ -2,9 +2,9 @@
   <div class="px-4 py-4 sm:px-8 sm:py-6">
     <!-- Page Header -->
     <div class="mb-6">
-      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Mes Documents</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">{{ $t("scr.documents.my_documents") }}</h1>
       <p class="text-sm text-neutral-600">
-        Consultez et téléchargez vos documents RH
+        {{ $t("scr.documents.view_and_download_your_hr_documents") }}
       </p>
     </div>
 
@@ -41,7 +41,7 @@
       <!-- Requests Tab Content -->
       <div v-if="activeTab === 'requests'" class="p-6">
         <div class="flex items-center justify-between mb-6">
-          <h2 class="text-lg font-bold text-neutral-900">Mes Demandes</h2>
+          <h2 class="text-lg font-bold text-neutral-900">{{ $t("scr.documents.my_requests") }}</h2>
           <button
             @click="newRequestModalOpen = true"
             class="btn-primary flex items-center gap-2"
@@ -59,14 +59,14 @@
                 d="M12 4v16m8-8H4"
               />
             </svg>
-            Déposer une demande
+            {{ $t("scr.documents.submit_a_request") }}
           </button>
         </div>
 
         <!-- Loading State -->
         <div v-if="loading" class="p-12 text-center">
           <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
-          <p class="mt-4 text-sm text-neutral-600">Chargement des demandes...</p>
+          <p class="mt-4 text-sm text-neutral-600">{{ $t("scr.documents.loading_requests") }}</p>
         </div>
 
         <!-- Empty State -->
@@ -90,16 +90,16 @@
             </svg>
           </div>
           <h3 class="text-lg font-semibold text-neutral-900 mb-2">
-            Aucune demande
+            {{ $t("scr.documents.no_requests") }}
           </h3>
           <p class="text-sm text-neutral-600 mb-4">
-            Vous n'avez pas encore déposé de demande.
+            {{ $t("scr.documents.you_have_not_submitted_any_request_yet") }}
           </p>
           <button
             @click="newRequestModalOpen = true"
             class="btn-primary"
           >
-            Déposer une demande
+            {{ $t("scr.documents.submit_a_request") }}
           </button>
         </div>
 
@@ -153,7 +153,7 @@
                       v-if="request.priority === 'high'"
                       class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-error-100 text-error-700"
                     >
-                      Urgent
+                      {{ $t("scr.documents.urgent") }}
                     </span>
                   </div>
                   <p class="text-sm text-neutral-600 mb-2">
@@ -202,7 +202,7 @@
                   v-if="request.status === 'pending'"
                   @click="cancelRequest(request)"
                   class="p-2 text-neutral-600 hover:text-error-600 hover:bg-error-50 rounded-lg transition-colors"
-                  title="Annuler la demande"
+                  :title="$t('scr.documents.cancel_the_request')"
                 >
                   <svg
                     class="w-5 h-5"
@@ -229,7 +229,7 @@
         <!-- Loading State -->
         <div v-if="loading" class="p-12 text-center">
           <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary-500"></div>
-          <p class="mt-4 text-sm text-neutral-600">Chargement des documents...</p>
+          <p class="mt-4 text-sm text-neutral-600">{{ $t("scr.documents.loading_documents") }}</p>
         </div>
 
         <!-- Empty State -->
@@ -253,10 +253,10 @@
           </svg>
         </div>
         <h3 class="text-lg font-semibold text-neutral-900 mb-2">
-          Aucun document
+          {{ $t("scr.documents.no_documents") }}
         </h3>
         <p class="text-sm text-neutral-600">
-          Aucun document disponible dans cette catégorie pour le moment.
+          {{ $t("scr.documents.no_document_available_in_this_category_y") }}
         </p>
       </div>
 
@@ -343,7 +343,7 @@
               <button
                 @click="previewDocument(document)"
                 class="p-2 text-neutral-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
-                title="Aperçu"
+                :title="$t('scr.documents.preview')"
               >
                 <svg
                   class="w-5 h-5"
@@ -368,7 +368,7 @@
               <button
                 @click="downloadDocument(document)"
                 class="p-2 text-neutral-600 hover:text-primary-600 hover:bg-primary-50 rounded-lg transition-colors"
-                title="Télécharger"
+                :title="$t('scr.documents.download')"
               >
                 <svg
                   class="w-5 h-5"
@@ -439,16 +439,16 @@
               </svg>
             </div>
             <p class="text-neutral-600 mb-4">
-              Aperçu du document : {{ selectedDocument?.name }}
+              {{ $t("scr.documents.document_preview") }} {{ selectedDocument?.name }}
             </p>
             <p class="text-sm text-neutral-500 mb-6">
-              Dans une application réelle, un visualiseur PDF serait intégré ici
+              {{ $t("scr.documents.a_pdf_viewer_would_be_embedded_here_in_a") }}
             </p>
             <button
               @click="downloadDocument(selectedDocument)"
               class="btn-primary px-4 py-2 text-sm font-medium"
             >
-              Télécharger le document
+              {{ $t("scr.documents.download_the_document") }}
             </button>
           </div>
         </div>
@@ -464,7 +464,7 @@
       <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         <div class="flex items-center justify-between p-6 border-b border-neutral-200">
           <h3 class="text-lg font-semibold text-neutral-900">
-            Déposer une demande
+            {{ $t("scr.documents.submit_a_request") }}
           </h3>
           <button
             @click="newRequestModalOpen = false"
@@ -489,40 +489,40 @@
           <div class="space-y-4">
             <div>
               <label class="block text-sm font-medium text-neutral-700 mb-2">
-                Type de demande <span class="text-error-500">*</span>
+                {{ $t("scr.documents.request_type") }} <span class="text-error-500">*</span>
               </label>
               <select
                 v-model="requestForm.type"
                 class="input-base w-full"
                 required
               >
-                <option value="">Sélectionner un type</option>
-                <option value="Certificat de travail">Certificat de travail</option>
-                <option value="Attestation employeur">Attestation employeur</option>
-                <option value="Duplicata de fiche de paie">Duplicata de fiche de paie</option>
-                <option value="Copie de contrat">Copie de contrat</option>
-                <option value="Autre document">Autre document</option>
+                <option value="">{{ $t("scr.documents.select_a_type") }}</option>
+                <option value="Certificat de travail">{{ $t("scr.documents.employment_certificate") }}</option>
+                <option value="Attestation employeur">{{ $t("scr.documents.employer_certificate") }}</option>
+                <option value="Duplicata de fiche de paie">{{ $t("scr.documents.duplicate_payslip") }}</option>
+                <option value="Copie de contrat">{{ $t("scr.documents.copy_of_contract") }}</option>
+                <option value="Autre document">{{ $t("scr.documents.other_document") }}</option>
               </select>
             </div>
             <div>
               <label class="block text-sm font-medium text-neutral-700 mb-2">
-                Description <span class="text-error-500">*</span>
+                {{ $t("scr.documents.description") }} <span class="text-error-500">*</span>
               </label>
               <textarea
                 v-model="requestForm.description"
                 rows="4"
                 class="input-base w-full"
-                placeholder="Décrivez votre demande en détail..."
+                :placeholder="$t('scr.documents.describe_your_request_in_detail')"
                 required
               ></textarea>
             </div>
             <div>
               <label class="block text-sm font-medium text-neutral-700 mb-2">
-                Priorité
+                {{ $t("scr.documents.priority") }}
               </label>
               <select v-model="requestForm.priority" class="input-base w-full">
-                <option value="normal">Normale</option>
-                <option value="high">Urgente</option>
+                <option value="normal">{{ $t("scr.documents.normal") }}</option>
+                <option value="high">{{ $t("scr.documents.urgent_85") }}</option>
               </select>
             </div>
           </div>
@@ -532,13 +532,13 @@
             @click="newRequestModalOpen = false"
             class="px-4 py-2 text-sm font-medium text-neutral-700 bg-white border border-neutral-300 rounded-lg hover:bg-neutral-50 transition-colors"
           >
-            Annuler
+            {{ $t("scr.documents.cancel") }}
           </button>
           <button
             @click="submitRequest"
             class="btn-primary px-4 py-2 text-sm font-medium"
           >
-            Envoyer la demande
+            {{ $t("scr.documents.send_the_request") }}
           </button>
         </div>
       </div>
@@ -547,6 +547,7 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../i18n/index.js";
 import { ref, computed, onMounted } from "vue";
 import { format } from "date-fns";
 import fr from "date-fns/locale/fr";
@@ -566,27 +567,27 @@ const requestForm = ref({
 const tabs = [
   {
     id: "requests",
-    label: "Demandes",
+    get label() { return tr("scr.documents.tab_requests"); },
     icon: "📝",
   },
   {
     id: "payslips",
-    label: "Fiches de paie",
+    get label() { return tr("scr.documents.tab_payslips"); },
     icon: "💰",
   },
   {
     id: "work-certificates",
-    label: "Certificats de travail",
+    get label() { return tr("scr.documents.tab_certificates"); },
     icon: "📜",
   },
   {
     id: "contracts",
-    label: "Contrats",
+    get label() { return tr("scr.documents.tab_contracts"); },
     icon: "📄",
   },
   {
     id: "other",
-    label: "Autres documents RH",
+    get label() { return tr("scr.documents.tab_other"); },
     icon: "📁",
   },
 ];
@@ -811,7 +812,7 @@ const downloadDocument = (doc) => {
     document.body.removeChild(link);
   } else {
     // Fallback: open in new tab or show message
-    alert(`Téléchargement de ${doc?.name || "le document"}`);
+    alert(tr("scr.documents.downloading", { name: doc?.name || "" }));
   }
 };
 
@@ -868,17 +869,17 @@ const getRequestStatusBadgeClass = (status) => {
 
 const getRequestStatusLabel = (status) => {
   const labels = {
-    pending: "En attente",
-    processing: "En traitement",
-    approved: "Approuvée",
-    rejected: "Refusée",
-    completed: "Terminée",
+    pending: tr("scr.documents.status_pending"),
+    processing: tr("scr.documents.status_processing"),
+    approved: tr("scr.documents.status_approved"),
+    rejected: tr("scr.documents.status_rejected"),
+    completed: tr("scr.documents.status_completed"),
   };
-  return labels[status] || "En attente";
+  return labels[status] || tr("scr.documents.status_pending");
 };
 
 const cancelRequest = (request) => {
-  if (confirm("Êtes-vous sûr de vouloir annuler cette demande ?")) {
+  if (confirm(tr("scr.documents.confirm_cancel"))) {
     const index = requests.value.findIndex((r) => r.id === request.id);
     if (index !== -1) {
       requests.value.splice(index, 1);
@@ -888,7 +889,7 @@ const cancelRequest = (request) => {
 
 const submitRequest = () => {
   if (!requestForm.value.type || !requestForm.value.description) {
-    alert("Veuillez remplir tous les champs obligatoires");
+    alert(tr("scr.documents.required_fields"));
     return;
   }
 

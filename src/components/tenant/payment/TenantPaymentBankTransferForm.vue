@@ -1,8 +1,8 @@
 <template>
   <div class="rounded-lg border border-neutral-200 bg-neutral-50/60 p-4">
-    <h3 class="text-sm font-semibold text-neutral-900">Justificatif de paiement</h3>
+    <h3 class="text-sm font-semibold text-neutral-900">{{ $t("scr.tenantPaymentBankTransferForm.proof_of_payment") }}</h3>
     <p class="mt-1 text-xs text-neutral-500">
-      Joignez le reçu ou la confirmation de paiement (PDF, JPG, PNG ou WEBP). Votre forfait sera activé après vérification par notre équipe.
+      {{ $t("scr.tenantPaymentBankTransferForm.attach_the_receipt_or_payment_confirmati") }}
     </p>
 
     <div
@@ -35,9 +35,9 @@
         class="mt-3 rounded-lg bg-[#7c7cf8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#6b6be8]"
         @click="fileInput?.click()"
       >
-        Choisir un fichier
+        {{ $t("scr.tenantPaymentBankTransferForm.choose_a_file") }}
       </button>
-      <p class="mt-2 text-xs text-neutral-400">Obligatoire — taille maximale : 5 Mo</p>
+      <p class="mt-2 text-xs text-neutral-400">{{ $t("scr.tenantPaymentBankTransferForm.required_maximum_size_5_mb") }}</p>
     </div>
 
     <div
@@ -53,7 +53,7 @@
         class="shrink-0 text-xs font-semibold text-rose-600 hover:underline"
         @click="$emit('remove')"
       >
-        Supprimer
+        {{ $t("scr.tenantPaymentBankTransferForm.remove") }}
       </button>
     </div>
 
@@ -61,14 +61,14 @@
 
     <div class="mt-4">
       <label class="mb-1.5 block text-sm font-semibold text-neutral-800">
-        Référence de paiement (optionnel)
+        {{ $t("scr.tenantPaymentBankTransferForm.payment_reference_optional") }}
       </label>
       <input
         :value="modelReference"
         type="text"
         maxlength="120"
         class="w-full rounded-lg border border-neutral-300 px-3 py-2 text-sm text-neutral-900 focus:border-primary-500 focus:outline-none focus:ring-1 focus:ring-primary-500"
-        placeholder="Référence de transaction"
+        :placeholder="$t('scr.tenantPaymentBankTransferForm.transaction_reference')"
         @input="$emit('update:modelReference', $event.target.value)"
       />
     </div>

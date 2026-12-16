@@ -3,9 +3,9 @@
     <div class="max-w-7xl mx-auto">
     <!-- Page Header -->
     <div class="mb-6">
-      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Formation</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">{{ $t("scr.training.training") }}</h1>
       <p class="text-sm text-neutral-600">
-        Découvrez et inscrivez-vous aux formations disponibles
+        {{ $t("scr.training.discover_and_enrol_in_the_available_trai") }}
       </p>
     </div>
 
@@ -50,13 +50,13 @@
       <div v-if="activeTab === 'available'" class="p-6">
         <div class="mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-neutral-900">Formations Disponibles</h2>
+            <h2 class="text-lg font-bold text-neutral-900">{{ $t("scr.training.available_training") }}</h2>
             <div class="flex items-center gap-3">
               <select
                 v-model="filterCategory"
                 class="px-4 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               >
-                <option value="">Toutes les catégories</option>
+                <option value="">{{ $t("scr.training.all_categories") }}</option>
                 <option
                   v-for="opt in categoryOptions"
                   :key="opt.value"
@@ -71,7 +71,7 @@
 
         <!-- Training Cards Grid -->
         <div v-if="loading" class="py-12 text-center text-sm text-neutral-500">
-          Chargement des formations...
+          {{ $t("scr.training.loading_training") }}
         </div>
         <div
           v-else-if="filteredAvailableTrainings.length > 0"
@@ -111,13 +111,13 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
                 </svg>
-                <span>{{ training.enrolled }} inscrits</span>
+                <span>{{ training.enrolled }} {{ $t("scr.training.enrolled") }}</span>
               </div>
               <div class="flex items-center gap-2 text-sm text-neutral-600">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
                 </svg>
-                <span>Début: {{ formatDate(training.startDate) }}</span>
+                <span>{{ $t("scr.training.start") }} {{ formatDate(training.startDate) }}</span>
               </div>
             </div>
 
@@ -126,14 +126,14 @@
                 @click="viewTrainingDetails(training)"
                 class="flex-1 px-4 py-2 text-sm font-medium text-primary-600 border border-primary-600 rounded-lg hover:bg-primary-50 transition-colors"
               >
-                Détails
+                {{ $t("scr.training.details") }}
               </button>
               <button
                 @click="enrollInTraining(training)"
                 class="flex-1 px-4 py-2 text-sm font-medium text-white bg-primary-600 rounded-lg hover:bg-primary-700 transition-colors disabled:opacity-50"
                 :disabled="saving"
               >
-                S'inscrire
+                {{ $t("scr.training.enrol") }}
               </button>
             </div>
           </div>
@@ -153,16 +153,16 @@
               d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
             />
           </svg>
-          <p class="text-neutral-600">Aucune formation disponible pour le moment</p>
+          <p class="text-neutral-600">{{ $t("scr.training.no_training_available_yet") }}</p>
         </div>
       </div>
 
       <!-- My Trainings Tab -->
       <div v-if="activeTab === 'my-trainings'" class="p-6">
-        <h2 class="text-lg font-bold text-neutral-900 mb-6">Mes Formations</h2>
+        <h2 class="text-lg font-bold text-neutral-900 mb-6">{{ $t("scr.training.my_training") }}</h2>
 
         <div v-if="loading" class="py-12 text-center text-sm text-neutral-500">
-          Chargement...
+          {{ $t("scr.training.loading") }}
         </div>
         <div v-else-if="myTrainings.length > 0" class="space-y-4">
           <div
@@ -186,25 +186,25 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Début</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.start_330") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ formatDate(training.startDate) }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Fin</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.end") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ formatDate(training.endDate) }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Progression</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.progress") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ training.progress }}%
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Durée</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.duration") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ training.duration }}
                 </p>
@@ -213,7 +213,7 @@
 
             <div class="mb-4">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs text-neutral-600">Progression</span>
+                <span class="text-xs text-neutral-600">{{ $t("scr.training.progress") }}</span>
                 <span class="text-xs font-medium text-neutral-900">{{ training.progress }}%</span>
               </div>
               <div class="w-full bg-neutral-200 rounded-full h-2">
@@ -229,7 +229,7 @@
                 @click="viewTrainingDetails(training)"
                 class="flex-1 px-4 py-2 text-sm font-medium text-primary-600 border border-primary-600 rounded-lg hover:bg-primary-50 transition-colors"
               >
-                Continuer
+                {{ $t("scr.training.continue") }}
               </button>
               <button
                 v-if="training.status === 'enrolled'"
@@ -237,7 +237,7 @@
                 class="px-4 py-2 text-sm font-medium text-error-600 border border-error-600 rounded-lg hover:bg-error-50 transition-colors"
                 :disabled="saving"
               >
-                Annuler
+                {{ $t("scr.training.cancel") }}
               </button>
             </div>
           </div>
@@ -257,22 +257,22 @@
               d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"
             />
           </svg>
-          <p class="text-neutral-600 mb-2">Vous n'êtes inscrit à aucune formation</p>
+          <p class="text-neutral-600 mb-2">{{ $t("scr.training.you_are_not_enrolled_in_any_training") }}</p>
           <button
             @click="activeTab = 'available'"
             class="text-primary-600 hover:text-primary-700 font-medium text-sm"
           >
-            Parcourir les formations disponibles
+            {{ $t("scr.training.browse_available_training") }}
           </button>
         </div>
       </div>
 
       <!-- History Tab -->
       <div v-if="activeTab === 'history'" class="p-6">
-        <h2 class="text-lg font-bold text-neutral-900 mb-6">Historique</h2>
+        <h2 class="text-lg font-bold text-neutral-900 mb-6">{{ $t("scr.training.history") }}</h2>
 
         <div v-if="loading" class="py-12 text-center text-sm text-neutral-500">
-          Chargement...
+          {{ $t("scr.training.loading") }}
         </div>
         <div v-else-if="completedTrainings.length > 0" class="space-y-4">
           <div
@@ -288,41 +288,41 @@
                 <span
                   class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-success-100 text-success-700"
                 >
-                  Terminée
+                  {{ $t("scr.training.completed") }}
                 </span>
               </div>
               <div class="text-right">
                 <p class="text-sm font-medium text-neutral-900">
                   {{ training.score || 'N/A' }}
                 </p>
-                <p class="text-xs text-neutral-600">Note</p>
+                <p class="text-xs text-neutral-600">{{ $t("scr.training.grade") }}</p>
               </div>
             </div>
 
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-4">
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Date de fin</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.end_date") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ formatDate(training.completedDate) }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Durée</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.duration") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ training.duration }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Certificat</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.training.certificate") }}</p>
                 <button
                   v-if="training.certificate && training.certificateUrl"
                   @click="downloadCertificate(training)"
                   class="text-sm font-medium text-primary-600 hover:text-primary-700"
                 >
-                  Télécharger
+                  {{ $t("scr.training.download") }}
                 </button>
-                <span v-else-if="training.certificate" class="text-sm text-neutral-500">Disponible</span>
-                <span v-else class="text-sm text-neutral-500">Non disponible</span>
+                <span v-else-if="training.certificate" class="text-sm text-neutral-500">{{ $t("scr.training.available") }}</span>
+                <span v-else class="text-sm text-neutral-500">{{ $t("scr.training.not_available") }}</span>
               </div>
             </div>
 
@@ -330,7 +330,7 @@
               @click="viewTrainingDetails(training)"
               class="w-full px-4 py-2 text-sm font-medium text-primary-600 border border-primary-600 rounded-lg hover:bg-primary-50 transition-colors"
             >
-              Voir les détails
+              {{ $t("scr.training.view_details") }}
             </button>
           </div>
         </div>
@@ -349,7 +349,7 @@
               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             />
           </svg>
-          <p class="text-neutral-600">Aucune formation terminée</p>
+          <p class="text-neutral-600">{{ $t("scr.training.no_completed_training") }}</p>
         </div>
       </div>
     </div>
@@ -359,38 +359,38 @@
       v-model="isDetailsModalOpen"
       :title="selectedTraining?.name || 'Détails de la formation'"
       @confirm="isDetailsModalOpen = false"
-      confirm-label="Fermer"
+      :confirm-label="$t('scr.training.close')"
       :show-cancel="false"
     >
       <div v-if="selectedTraining" class="space-y-4">
         <div>
-          <h3 class="text-sm font-medium text-neutral-600 mb-2">Description</h3>
+          <h3 class="text-sm font-medium text-neutral-600 mb-2">{{ $t("scr.training.description") }}</h3>
           <p class="text-sm text-neutral-900">{{ selectedTraining.description }}</p>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Catégorie</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.training.category") }}</h3>
             <p class="text-sm text-neutral-900">
               {{ getCategoryLabel(selectedTraining.category) }}
             </p>
           </div>
           <div>
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Durée</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.training.duration") }}</h3>
             <p class="text-sm text-neutral-900">{{ selectedTraining.duration }}</p>
           </div>
           <div>
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Date de début</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.training.start_date") }}</h3>
             <p class="text-sm text-neutral-900">
               {{ formatDate(selectedTraining.startDate) }}
             </p>
           </div>
           <div>
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Inscrits</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.training.enrolled_352") }}</h3>
             <p class="text-sm text-neutral-900">{{ selectedTraining.enrolled }}</p>
           </div>
         </div>
         <div v-if="selectedTraining.objectives && selectedTraining.objectives.length > 0">
-          <h3 class="text-sm font-medium text-neutral-600 mb-2">Objectifs</h3>
+          <h3 class="text-sm font-medium text-neutral-600 mb-2">{{ $t("scr.training.objectives") }}</h3>
           <ul class="list-disc list-inside space-y-1">
             <li
               v-for="(objective, index) in selectedTraining.objectives"
@@ -407,12 +407,12 @@
     <!-- Enrollment Confirmation Modal -->
     <Modal
       v-model="isEnrollModalOpen"
-      title="Confirmer l'inscription"
+      :title="$t('scr.training.confirm_enrolment')"
       @confirm="confirmEnrollment"
-      confirm-label="Confirmer"
+      :confirm-label="$t('scr.training.confirm')"
     >
       <p class="text-neutral-600">
-        Êtes-vous sûr de vouloir vous inscrire à la formation
+        {{ $t("scr.training.are_you_sure_you_want_to_enrol_in_the_tr") }}
         <strong>{{ enrollmentTraining?.name }}</strong> ?
       </p>
     </Modal>
@@ -421,6 +421,7 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../i18n/index.js";
 import { ref } from "vue";
 import Modal from "../components/common/Modal.vue";
 import { useTraining } from "./training/composables/useTraining.js";
@@ -451,9 +452,9 @@ const selectedTraining = ref(null);
 const enrollmentTraining = ref(null);
 
 const tabs = [
-  { id: "available", label: "Disponibles", icon: "📚" },
-  { id: "my-trainings", label: "Mes formations", icon: "🎓" },
-  { id: "history", label: "Historique", icon: "📜" },
+  { id: "available", get label() { return tr("scr.training.tab_available"); }, icon: "📚" },
+  { id: "my-trainings", get label() { return tr("scr.training.tab_mine"); }, icon: "🎓" },
+  { id: "history", get label() { return tr("scr.training.tab_history"); }, icon: "📜" },
 ];
 
 function viewTrainingDetails(training) {
@@ -476,7 +477,7 @@ async function confirmEnrollment() {
 }
 
 async function onCancelEnrollment(training) {
-  if (!confirm("Êtes-vous sûr de vouloir annuler votre inscription ?")) return;
+  if (!confirm(tr("scr.training.confirm_unenrol"))) return;
   await cancelEnrollment(training.enrollmentId || training.id);
 }
 

@@ -55,11 +55,11 @@
             {{ t('settings.business.defaultContract') }}
           </label>
           <select v-model="rules.defaultContractType" class="input-base text-sm w-full">
-            <option value="CDI">CDI</option>
-            <option value="CDD">CDD</option>
-            <option value="Temps Partiel">Temps partiel</option>
-            <option value="Stage">Stage</option>
-            <option value="Interimaire">Intérimaire</option>
+            <option value="CDI">{{ $t("scr.settingsBusinessPanel.permanent_contract") }}</option>
+            <option value="CDD">{{ $t("scr.settingsBusinessPanel.fixed_term_contract") }}</option>
+            <option value="Temps Partiel">{{ $t("scr.settingsBusinessPanel.part_time") }}</option>
+            <option value="Stage">{{ $t("scr.settingsBusinessPanel.internship") }}</option>
+            <option value="Interimaire">{{ $t("scr.settingsBusinessPanel.temporary_worker") }}</option>
           </select>
         </div>
         <div>

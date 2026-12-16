@@ -3,9 +3,9 @@
     <div class="max-w-7xl mx-auto">
     <!-- Page Header -->
     <div class="mb-6">
-      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">Équipements</h1>
+      <h1 class="text-xl font-semibold text-neutral-900 mb-2 tracking-tight">{{ $t("scr.equipment.equipment") }}</h1>
       <p class="text-sm text-neutral-600">
-        Consultez et demandez du matériel professionnel
+        {{ $t("scr.equipment.view_and_request_work_equipment") }}
       </p>
     </div>
 
@@ -50,13 +50,13 @@
       <div v-if="activeTab === 'available'" class="p-6">
         <div class="mb-6">
           <div class="flex items-center justify-between mb-4">
-            <h2 class="text-lg font-bold text-neutral-900">Équipements Disponibles</h2>
+            <h2 class="text-lg font-bold text-neutral-900">{{ $t("scr.equipment.available_equipment") }}</h2>
             <div class="flex items-center gap-3">
               <select
                 v-model="filterCategory"
                 class="px-4 py-2 text-sm border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
               >
-                <option value="">Toutes les catégories</option>
+                <option value="">{{ $t("scr.equipment.all_categories") }}</option>
                 <option
                   v-for="opt in categoryOptions"
                   :key="opt.value"
@@ -71,7 +71,7 @@
 
         <!-- Equipment Cards Grid -->
         <div v-if="loading" class="py-12 text-center text-sm text-neutral-500">
-          Chargement des équipements...
+          {{ $t("scr.equipment.loading_equipment") }}
         </div>
         <div
           v-else-if="filteredAvailableEquipment.length > 0"
@@ -105,20 +105,20 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
                 </svg>
-                <span>Stock: {{ equipment.stock }} disponible(s)</span>
+                <span>{{ $t("scr.equipment.stock") }} {{ equipment.stock }} {{ $t("scr.equipment.available") }}</span>
               </div>
               <div class="flex items-center gap-2 text-sm text-neutral-600">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
                 <span v-if="equipment.brand">{{ equipment.brand }}</span>
-                <span v-else class="text-neutral-400">Marque non spécifiée</span>
+                <span v-else class="text-neutral-400">{{ $t("scr.equipment.brand_not_specified") }}</span>
               </div>
               <div v-if="equipment.model" class="flex items-center gap-2 text-sm text-neutral-600">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-                <span>Modèle: {{ equipment.model }}</span>
+                <span>{{ $t("scr.equipment.model") }} {{ equipment.model }}</span>
               </div>
             </div>
 
@@ -127,7 +127,7 @@
                 @click="viewEquipmentDetails(equipment)"
                 class="flex-1 px-4 py-2 text-sm font-medium text-primary-600 border border-primary-600 rounded-lg hover:bg-primary-50 transition-colors"
               >
-                Détails
+                {{ $t("scr.equipment.details") }}
               </button>
               <button
                 @click="requestEquipment(equipment)"
@@ -159,16 +159,16 @@
               d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
             />
           </svg>
-          <p class="text-neutral-600">Aucun équipement disponible pour le moment</p>
+          <p class="text-neutral-600">{{ $t("scr.equipment.no_equipment_available_yet") }}</p>
         </div>
       </div>
 
       <!-- My Requests Tab -->
       <div v-if="activeTab === 'my-requests'" class="p-6">
-        <h2 class="text-lg font-bold text-neutral-900 mb-6">Mes Demandes</h2>
+        <h2 class="text-lg font-bold text-neutral-900 mb-6">{{ $t("scr.equipment.my_requests") }}</h2>
 
         <div v-if="loading" class="py-12 text-center text-sm text-neutral-500">
-          Chargement...
+          {{ $t("scr.equipment.loading") }}
         </div>
         <div v-else-if="myRequests.length > 0" class="space-y-4">
           <div
@@ -192,25 +192,25 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Date de demande</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.request_date") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ formatDate(request.requestDate) }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Quantité</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.quantity") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ request.quantity }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Priorité</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.priority") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ getPriorityLabel(request.priority) }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Date prévue</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.planned_date") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ request.expectedDate ? formatDate(request.expectedDate) : 'N/A' }}
                 </p>
@@ -218,7 +218,7 @@
             </div>
 
             <div v-if="request.reason" class="mb-4">
-              <p class="text-xs text-neutral-600 mb-1">Raison de la demande</p>
+              <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.reason_for_the_request") }}</p>
               <p class="text-sm text-neutral-900">{{ request.reason }}</p>
             </div>
 
@@ -228,7 +228,7 @@
                 class="px-4 py-2 text-sm font-medium text-error-600 border border-error-600 rounded-lg hover:bg-error-50 transition-colors"
                 :disabled="saving"
               >
-                Annuler
+                {{ $t("scr.equipment.cancel") }}
               </button>
             </div>
           </div>
@@ -248,22 +248,22 @@
               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
             />
           </svg>
-          <p class="text-neutral-600 mb-2">Vous n'avez aucune demande d'équipement</p>
+          <p class="text-neutral-600 mb-2">{{ $t("scr.equipment.you_have_no_equipment_requests") }}</p>
           <button
             @click="activeTab = 'available'"
             class="text-primary-600 hover:text-primary-700 font-medium text-sm"
           >
-            Parcourir les équipements disponibles
+            {{ $t("scr.equipment.browse_available_equipment") }}
           </button>
         </div>
       </div>
 
       <!-- My Equipment Tab -->
       <div v-if="activeTab === 'my-equipment'" class="p-6">
-        <h2 class="text-lg font-bold text-neutral-900 mb-6">Mes Équipements</h2>
+        <h2 class="text-lg font-bold text-neutral-900 mb-6">{{ $t("scr.equipment.my_equipment") }}</h2>
 
         <div v-if="loading" class="py-12 text-center text-sm text-neutral-500">
-          Chargement...
+          {{ $t("scr.equipment.loading") }}
         </div>
         <div v-else-if="myEquipment.length > 0" class="space-y-4">
           <div
@@ -287,25 +287,25 @@
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Numéro de série</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.serial_number") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ item.serialNumber || 'N/A' }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Date d'attribution</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.assignment_date") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ formatDate(item.assignedDate) }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Marque</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.brand") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ item.brand || 'N/A' }}
                 </p>
               </div>
               <div>
-                <p class="text-xs text-neutral-600 mb-1">Modèle</p>
+                <p class="text-xs text-neutral-600 mb-1">{{ $t("scr.equipment.model_137") }}</p>
                 <p class="text-sm font-medium text-neutral-900">
                   {{ item.model || 'N/A' }}
                 </p>
@@ -317,7 +317,7 @@
                 @click="viewEquipmentDetails(item)"
                 class="flex-1 px-4 py-2 text-sm font-medium text-primary-600 border border-primary-600 rounded-lg hover:bg-primary-50 transition-colors"
               >
-                Détails
+                {{ $t("scr.equipment.details") }}
               </button>
               <button
                 v-if="item.status === 'assigned'"
@@ -325,7 +325,7 @@
                 class="px-4 py-2 text-sm font-medium text-warning-600 border border-warning-600 rounded-lg hover:bg-warning-50 transition-colors"
                 :disabled="saving"
               >
-                Signaler un problème
+                {{ $t("scr.equipment.report_a_problem") }}
               </button>
             </div>
           </div>
@@ -345,7 +345,7 @@
               d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"
             />
           </svg>
-          <p class="text-neutral-600">Vous n'avez aucun équipement attribué</p>
+          <p class="text-neutral-600">{{ $t("scr.equipment.you_have_no_assigned_equipment") }}</p>
         </div>
       </div>
     </div>
@@ -355,36 +355,36 @@
       v-model="isDetailsModalOpen"
       :title="selectedEquipment?.name || 'Détails de l\'équipement'"
       @confirm="isDetailsModalOpen = false"
-      confirm-label="Fermer"
+      :confirm-label="$t('scr.equipment.close')"
       :show-cancel="false"
     >
       <div v-if="selectedEquipment" class="space-y-4">
         <div>
-          <h3 class="text-sm font-medium text-neutral-600 mb-2">Description</h3>
+          <h3 class="text-sm font-medium text-neutral-600 mb-2">{{ $t("scr.equipment.description") }}</h3>
           <p class="text-sm text-neutral-900">{{ selectedEquipment.description }}</p>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Catégorie</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.equipment.category") }}</h3>
             <p class="text-sm text-neutral-900">
               {{ getCategoryLabel(selectedEquipment.category) }}
             </p>
           </div>
           <div>
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Stock disponible</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.equipment.available_stock") }}</h3>
             <p class="text-sm text-neutral-900">{{ selectedEquipment.stock ?? 'N/A' }}</p>
           </div>
           <div v-if="selectedEquipment.brand">
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Marque</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.equipment.brand") }}</h3>
             <p class="text-sm text-neutral-900">{{ selectedEquipment.brand }}</p>
           </div>
           <div v-if="selectedEquipment.model">
-            <h3 class="text-sm font-medium text-neutral-600 mb-1">Modèle</h3>
+            <h3 class="text-sm font-medium text-neutral-600 mb-1">{{ $t("scr.equipment.model_137") }}</h3>
             <p class="text-sm text-neutral-900">{{ selectedEquipment.model }}</p>
           </div>
         </div>
         <div v-if="selectedEquipment.specifications && selectedEquipment.specifications.length > 0">
-          <h3 class="text-sm font-medium text-neutral-600 mb-2">Spécifications</h3>
+          <h3 class="text-sm font-medium text-neutral-600 mb-2">{{ $t("scr.equipment.specifications") }}</h3>
           <ul class="list-disc list-inside space-y-1">
             <li
               v-for="(spec, index) in selectedEquipment.specifications"
@@ -401,9 +401,9 @@
     <!-- Request Equipment Modal -->
     <Modal
       v-model="isRequestModalOpen"
-      title="Demander un équipement"
+      :title="$t('scr.equipment.request_equipment')"
       @confirm="confirmRequest"
-      confirm-label="Envoyer la demande"
+      :confirm-label="$t('scr.equipment.send_the_request')"
     >
       <div v-if="requestingEquipment" class="space-y-4">
         <div>
@@ -414,7 +414,7 @@
         </div>
         <div>
           <label class="block text-sm font-medium text-neutral-700 mb-2">
-            Quantité
+            {{ $t("scr.equipment.quantity") }}
           </label>
           <input
             v-model.number="requestForm.quantity"
@@ -426,31 +426,31 @@
         </div>
         <div>
           <label class="block text-sm font-medium text-neutral-700 mb-2">
-            Priorité
+            {{ $t("scr.equipment.priority") }}
           </label>
           <select
             v-model="requestForm.priority"
             class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
           >
-            <option value="low">Faible</option>
-            <option value="medium">Moyenne</option>
-            <option value="high">Élevée</option>
+            <option value="low">{{ $t("scr.equipment.low") }}</option>
+            <option value="medium">{{ $t("scr.equipment.medium") }}</option>
+            <option value="high">{{ $t("scr.equipment.high") }}</option>
           </select>
         </div>
         <div>
           <label class="block text-sm font-medium text-neutral-700 mb-2">
-            Raison de la demande
+            {{ $t("scr.equipment.reason_for_the_request") }}
           </label>
           <textarea
             v-model="requestForm.reason"
             rows="3"
-            placeholder="Expliquez pourquoi vous avez besoin de cet équipement..."
+            :placeholder="$t('scr.equipment.explain_why_you_need_this_equipment')"
             class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
           ></textarea>
         </div>
         <div>
           <label class="block text-sm font-medium text-neutral-700 mb-2">
-            Date souhaitée
+            {{ $t("scr.equipment.desired_date") }}
           </label>
           <input
             v-model="requestForm.expectedDate"
@@ -466,6 +466,7 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../i18n/index.js";
 import { ref } from "vue";
 import Modal from "../components/common/Modal.vue";
 import { useEquipment } from "./equipment/composables/useEquipment.js";
@@ -505,9 +506,9 @@ const requestForm = ref({
 });
 
 const tabs = [
-  { id: "available", label: "Disponibles", icon: "💻" },
-  { id: "my-requests", label: "Mes demandes", icon: "📋" },
-  { id: "my-equipment", label: "Mes équipements", icon: "🖥️" },
+  { id: "available", get label() { return tr("scr.equipment.tab_available"); }, icon: "💻" },
+  { id: "my-requests", get label() { return tr("scr.equipment.tab_requests"); }, icon: "📋" },
+  { id: "my-equipment", get label() { return tr("scr.equipment.tab_mine"); }, icon: "🖥️" },
 ];
 
 function viewEquipmentDetails(equipment) {
@@ -542,12 +543,12 @@ async function confirmRequest() {
 }
 
 async function onCancelRequest(request) {
-  if (!confirm("Êtes-vous sûr de vouloir annuler cette demande ?")) return;
+  if (!confirm(tr("scr.equipment.confirm_cancel"))) return;
   await cancelRequest(request.id);
 }
 
 async function onReportIssue(item) {
-  const note = prompt(`Décrivez le problème pour ${item.name} :`);
+  const note = prompt(tr("scr.equipment.describe_problem", { name: item.name }));
   if (!note || !note.trim()) return;
   await reportIssue(item.id, note.trim());
 }

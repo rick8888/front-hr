@@ -1,26 +1,26 @@
 <template>
   <section class="rounded-xl border border-neutral-200 bg-white shadow-xs">
     <header class="border-b border-neutral-100 px-5 py-4 md:px-6">
-      <h2 class="text-base font-semibold text-neutral-900">Balance Overview</h2>
+      <h2 class="text-base font-semibold text-neutral-900">{{ $t("scr.leaveBalanceGroupedBarChart.balance_overview") }}</h2>
     </header>
 
     <div class="overflow-x-auto px-4 pb-5 pt-4 md:px-6">
       <div class="mb-4 flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-primary-500" /> Entitled
+          <span class="h-2.5 w-2.5 rounded-sm bg-primary-500" /> {{ $t("scr.leaveBalanceGroupedBarChart.entitled") }}
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-error-500" /> Used
+          <span class="h-2.5 w-2.5 rounded-sm bg-error-500" /> {{ $t("scr.leaveBalanceGroupedBarChart.used") }}
         </span>
         <span class="inline-flex items-center gap-1.5">
-          <span class="h-2.5 w-2.5 rounded-sm bg-success-500" /> Available
+          <span class="h-2.5 w-2.5 rounded-sm bg-success-500" /> {{ $t("scr.leaveBalanceGroupedBarChart.available") }}
         </span>
       </div>
 
       <div class="grid grid-cols-[1.25rem_2.25rem_minmax(0,1fr)] gap-x-2 gap-y-0">
         <div class="flex items-center justify-center self-stretch pt-2">
           <span class="text-[11px] font-medium text-neutral-500 [writing-mode:vertical-rl] rotate-180">
-            Days
+            {{ $t("scr.leaveBalanceGroupedBarChart.days") }}
           </span>
         </div>
         <div
@@ -90,7 +90,7 @@
         </div>
       </div>
 
-      <p class="sr-only">Balance overview chart by leave type.</p>
+      <p class="sr-only">{{ $t("scr.leaveBalanceGroupedBarChart.balance_overview_chart_by_leave_type") }}</p>
     </div>
   </section>
 </template>

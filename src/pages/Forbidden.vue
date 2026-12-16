@@ -6,11 +6,11 @@
       >
         403
       </div>
-      <h1 class="text-3xl font-bold text-neutral-900 mb-2">Accès interdit</h1>
+      <h1 class="text-3xl font-bold text-neutral-900 mb-2">{{ $t("scr.forbidden.access_denied") }}</h1>
       <p class="text-lg text-neutral-600 mb-8">
-        Vous n'avez pas les droits nécessaires pour accéder à cette page.
+        {{ $t("scr.forbidden.you_do_not_have_the_rights_required_to_a") }}
       </p>
-      <RouterLink to="/" class="btn-primary"> Retour au tableau de bord </RouterLink>
+      <RouterLink to="/" class="btn-primary"> {{ $t("scr.forbidden.back_to_the_dashboard") }} </RouterLink>
     </div>
   </div>
 </template>

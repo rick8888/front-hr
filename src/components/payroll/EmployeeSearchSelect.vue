@@ -46,7 +46,7 @@
         v-if="modelValue || (typing && query)"
         type="button"
         class="absolute right-2 top-1/2 -translate-y-1/2 p-1 rounded text-neutral-400 hover:text-neutral-600"
-        aria-label="Clear"
+        :aria-label="$t('scr.employeeSearchSelect.clear')"
         @click.stop="clear"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -73,7 +73,7 @@
       >
         <div class="max-h-60 overflow-y-auto py-1">
           <p v-if="!filteredOptions.length" class="px-3 py-2.5 text-sm text-neutral-500">
-            No employees found
+            {{ $t("scr.employeeSearchSelect.no_employees_found") }}
           </p>
           <button
             v-for="(opt, idx) in filteredOptions"

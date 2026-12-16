@@ -30,13 +30,14 @@
 </template>
 
 <script setup>
+import { translate as tr } from "../../i18n/index.js";
 import { computed } from "vue";
 
 const props = defineProps({
   /** { key, label, count, color } */
   segments: { type: Array, required: true },
   centerValue: { type: [String, Number], required: true },
-  centerCaption: { type: String, default: "Statuts" },
+  centerCaption: { type: String, default: tr("scr.payrollStatusDonut.caption") },
 });
 
 const total = computed(() =>
@@ -67,6 +68,6 @@ const donutGradient = computed(() => {
 
 const ariaLabel = computed(() => {
   const parts = props.segments.map((s) => `${s.label}: ${s.count}`).join(", ");
-  return `Répartition des statuts. ${parts}`;
+  return tr("scr.payrollStatusDonut.aria", { parts });
 });
 </script>
