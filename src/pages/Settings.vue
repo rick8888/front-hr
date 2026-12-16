@@ -78,6 +78,7 @@
             initial-channel-filter="email"
           />
           <SettingsWhatsAppPanel v-else-if="activeTab === 'whatsapp'" />
+          <SettingsApiPanel v-else-if="activeTab === 'api'" />
           <SettingsPreferencesPanel v-else-if="activeTab === 'preferences'" />
           <SettingsNotificationsPanel v-else-if="activeTab === 'notifications'" />
         </div>
@@ -95,6 +96,7 @@ import SettingsBusinessPanel from "./settings/components/SettingsBusinessPanel.v
 import SettingsDepartmentsPanel from "./settings/components/SettingsDepartmentsPanel.vue";
 import SettingsHolidaysPanel from "./settings/components/SettingsHolidaysPanel.vue";
 import SettingsWhatsAppPanel from "./settings/components/SettingsWhatsAppPanel.vue";
+import SettingsApiPanel from "./settings/components/SettingsApiPanel.vue";
 import SettingsPreferencesPanel from "./settings/components/SettingsPreferencesPanel.vue";
 import SettingsNotificationsPanel from "./settings/components/SettingsNotificationsPanel.vue";
 import DocumentTemplatesSettingsPanel from "./sup-admin/parametres/components/DocumentTemplatesSettingsPanel.vue";
@@ -157,6 +159,11 @@ const menuGroups = computed(() => {
           id: "whatsapp",
           label: t("settings.tabs.whatsapp"),
           hint: t("settings.whatsapp.subtitle"),
+        },
+        {
+          id: "api",
+          label: t("settings.tabs.api"),
+          hint: t("settings.api.subtitle"),
         },
       ],
     },
