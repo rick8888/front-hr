@@ -274,6 +274,7 @@ const attendanceSubItems = computed(() => {
       labelKey: "nav.attendance.regularizations",
       path: "/attendance/regularizations",
     },
+    { id: "a-dev", labelKey: "nav.attendance.devices", path: "/attendance/devices" },
     { type: "group", labelKey: "nav.attendance.reports", id: "a-rep" },
     { id: "a-daily", labelKey: "nav.attendance.daily", path: "/attendance/reports/daily" },
     {

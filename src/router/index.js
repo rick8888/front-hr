@@ -14,6 +14,7 @@ const Attendance = () => import("../pages/Attendance.vue");
 const Shifts = () => import("../pages/attendance/Shifts.vue");
 const AttendanceTypes = () => import("../pages/attendance/AttendanceTypes.vue");
 const Regularizations = () => import("../pages/attendance/Regularizations.vue");
+const AttendanceDevices = () => import("../pages/attendance/AttendanceDevices.vue");
 const DailyAttendanceReport = () => import("../pages/attendance/reports/DailyAttendanceReport.vue");
 const MonthlyAttendanceSummary = () => import("../pages/attendance/reports/MonthlyAttendanceSummary.vue");
 const LateArrivalsReport = () => import("../pages/attendance/reports/LateArrivalsReport.vue");
@@ -388,6 +389,12 @@ const routes = [
     name: "AttendanceRegularizations",
     component: Regularizations,
     meta: { titleKey: "admin.attendance.regularizations.title" },
+  },
+  {
+    path: "/attendance/devices",
+    name: "AttendanceDevices",
+    component: AttendanceDevices,
+    meta: { titleKey: "admin.attendance.devices.title" },
   },
   {
     path: "/attendance/reports/daily",

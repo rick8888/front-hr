@@ -172,6 +172,7 @@ export default {
   "nav.attendance.types": "Attendance types",
   "nav.attendance.holidays": "Holidays",
   "nav.attendance.regularizations": "Regularizations",
+  "nav.attendance.devices": "Time clocks",
   "nav.attendance.reports": "Reports",
   "nav.attendance.daily": "Daily",
   "nav.attendance.monthly": "Monthly summary",

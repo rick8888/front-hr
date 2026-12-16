@@ -172,6 +172,7 @@ export default {
   "nav.attendance.types": "Types de présence",
   "nav.attendance.holidays": "Jours fériés",
   "nav.attendance.regularizations": "Régularisations",
+  "nav.attendance.devices": "Pointeuses",
   "nav.attendance.reports": "Rapports",
   "nav.attendance.daily": "Quotidien",
   "nav.attendance.monthly": "Mensuel",
