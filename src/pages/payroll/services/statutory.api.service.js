@@ -17,6 +17,11 @@ export const exchangeRateApi = {
   async remove(id) {
     await apiClient.delete(`/exchange-rates/${id}`);
   },
+  /** Récupère tout de suite les cours officiels BCC (super-admin). */
+  async fetchBcc() {
+    const { data } = await apiClient.post("/exchange-rates/fetch-bcc");
+    return data?.data ?? data;
+  },
 };
 
 export const paymentBatchApi = {

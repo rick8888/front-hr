@@ -5,11 +5,25 @@
         <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.rates.title") }}</h1>
         <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.rates.subtitle") }}</p>
       </div>
-      <button type="button" class="btn-secondary" @click="openForm">+ {{ t("statutory.rates.add") }}</button>
+      <div class="flex flex-wrap gap-2">
+        <button v-if="auth.isSuperAdmin" type="button" class="btn-outline" :disabled="fetching" @click="fetchBcc">
+          <RefreshCw class="h-4 w-4" :class="{ 'animate-spin': fetching }" aria-hidden="true" />
+          {{ fetching ? t("statutory.rates.bccFetching") : t("statutory.rates.bccFetch") }}
+        </button>
+        <button type="button" class="btn-secondary" @click="openForm">+ {{ t("statutory.rates.add") }}</button>
+      </div>
     </div>
 
     <p class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800">
       {{ t("statutory.rates.missingHint") }}
+    </p>
+
+    <p
+      v-if="bccNotice"
+      class="mb-4 rounded-lg border border-success-200 bg-success-50 px-4 py-3 text-sm text-success-800"
+      role="status"
+    >
+      {{ bccNotice }}
     </p>
 
     <div v-if="error" class="mb-4 rounded-lg border border-error-200 bg-error-50 px-4 py-3 text-sm text-error-700">
@@ -111,6 +125,7 @@
 
 <script setup>
 import { onMounted, reactive, ref } from "vue";
+import { RefreshCw } from "lucide-vue-next";
 import Modal from "../../components/common/Modal.vue";
 import ConfirmDialog from "../../components/common/ConfirmDialog.vue";
 import { useI18n } from "../../i18n/index.js";
@@ -151,6 +166,28 @@ async function load() {
     error.value = parseApiError(e);
   } finally {
     loading.value = false;
+  }
+}
+
+const fetching = ref(false);
+const bccNotice = ref("");
+
+async function fetchBcc() {
+  fetching.value = true;
+  error.value = "";
+  bccNotice.value = "";
+  try {
+    const result = await exchangeRateApi.fetchBcc();
+    const saved = (result?.saved ?? []).map((r) => `1 ${r.currency} = ${formatRate(r.rate)} CDF`).join(" · ");
+    bccNotice.value = t("statutory.rates.bccDone", { date: result?.date ?? "", rates: saved || "—" });
+    if (result?.skipped?.length) {
+      error.value = result.skipped.map((s) => `${s.currency} : ${s.reason}`).join(" ");
+    }
+    await load();
+  } catch (e) {
+    error.value = parseApiError(e);
+  } finally {
+    fetching.value = false;
   }
 }
 
