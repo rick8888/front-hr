@@ -111,6 +111,7 @@
             <ReviewRow :label="t('admin.employees.create.manager')" :value="form.reportingManager" />
             <ReviewRow :label="t('admin.employees.create.shift')" :value="shiftLabel" />
             <ReviewRow :label="t('admin.employees.create.department')" :value="form.department" />
+            <ReviewRow :label="t('admin.employees.create.site')" :value="sites.find((s) => String(s.id) === String(form.siteId))?.name" />
           </ReviewSection>
 
           <ReviewSection :title="t('admin.employees.create.account')" icon="lock">
@@ -252,6 +253,7 @@ const {
   shifts,
   managers,
   departments,
+  sites,
   attendanceTypes,
   roleOptions,
   existingEmails,
@@ -326,6 +328,7 @@ function emptyForm() {
     // Attendance
     attendanceType: "open",
     devicePin: "",
+    siteId: "",
     // Probation
     probationMonths: 0,
     probationNotes: "",
@@ -526,6 +529,7 @@ async function createEmployee() {
     hired_at: form.value.dateOfJoining || null,
     job_title: form.value.designation || null,
     department: form.value.department || null,
+    site_id: form.value.siteId ? Number(form.value.siteId) : null,
     role: form.value.role,
     create_user: true,
     use_default_password: !!form.value.useDefaultPassword,
@@ -615,6 +619,7 @@ provide(NEW_EMPLOYEE_FORM, {
   shifts,
   managers,
   departments,
+  sites,
   attendanceTypes,
   roleOptions,
   loadResources,

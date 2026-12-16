@@ -45,4 +45,22 @@ describe("code pointeuse dans la modification d'un employé", () => {
     expect(update.mock.calls[0][1]).not.toHaveProperty("device_pin");
     update.mockRestore();
   });
+
+  it("site d'affectation : site actuel proposé même désactivé, puis changé", async () => {
+    const update = vi.spyOn(employeesApiService, "update").mockResolvedValue({ id: 7 });
+    const wrapper = mountModal({
+      canEditDevicePin: true,
+      employee: { ...employee, siteId: 9, siteName: "Ancien site" },
+      sites: [{ id: 3, name: "Lubumbashi" }],
+    });
+    const select = wrapper.find("[data-testid=site]");
+    expect(select.element.value).toBe("9");
+    expect(select.text()).toContain("Ancien site");
+
+    await select.setValue("3");
+    await wrapper.find("form").trigger("submit");
+    await useEditWorkInfo().save(7, wrapper.emitted("save")[0][0]);
+    expect(update.mock.calls[0][1]).toHaveProperty("site_id", 3);
+    update.mockRestore();
+  });
 });

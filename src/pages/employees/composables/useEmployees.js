@@ -96,6 +96,8 @@ export function normalizeEmployeeDetail(raw) {
     id: raw?.id,
     code: raw?.matricule ?? "—",
     devicePin: raw?.device_pin ?? "",
+    siteId: raw?.site_id ?? null,
+    siteName: raw?.site_name ?? "",
     matricule: raw?.matricule ?? "",
     firstName,
     lastName,

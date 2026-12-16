@@ -642,6 +642,7 @@
             <Field :label="t('admin.employees.view.tenurePlain')" :value="tenureDetailedLabel" />
             <Field :label="t('admin.employees.edit.employmentType')" :value="employee.employmentType" />
             <Field :label="t('admin.employees.create.devicePin')" :value="employee.devicePin || '—'" />
+            <Field :label="t('admin.employees.create.site')" :value="employee.siteName || '—'" />
             <Field :label="t('admin.employees.create.attendanceType')">
               <template #value>
                 <span
@@ -703,6 +704,7 @@
       :designations="designations"
       :roles="roleOptions"
       :departments="departments"
+      :sites="sites"
       :teams="teams"
       :shifts="shifts"
       :managers="managers"
@@ -817,6 +819,7 @@ const {
   teams,
   designations,
   departments,
+  sites,
   shifts,
   managers,
   attendanceTypes,

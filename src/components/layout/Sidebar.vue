@@ -149,6 +149,7 @@ import {
   FileText,
   GraduationCap,
   LayoutDashboard,
+  BarChart3,
   Laptop,
   MessageSquare,
   Moon,
@@ -429,6 +430,7 @@ const adminGroups = computed(() => {
       labelKey: "nav.group.general",
       entries: [
         can("dashboard.view") && link("dashboard", "nav.dashboard", "/dashboard", LayoutDashboard),
+        can("reports.view", "payroll.view", "payroll.manage") && link("hr-analytics", "nav.reports.hr", "/reports/hr", BarChart3),
         link("chat", "nav.chat", "/chat", MessageSquare),
       ],
     },

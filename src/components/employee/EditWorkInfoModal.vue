@@ -188,6 +188,14 @@
           </select>
         </Field>
 
+        <Field v-if="canEditDevicePin" :label="t('admin.employees.create.site')">
+          <select v-model="form.siteId" data-testid="site" class="input-base text-sm" :disabled="saving">
+            <option value="">{{ t("admin.employees.create.selectSite") }}</option>
+            <option v-for="s in siteOptions" :key="s.id" :value="String(s.id)">{{ s.name }}</option>
+          </select>
+          <p class="mt-1 text-xs text-neutral-500">{{ t("admin.employees.create.siteHint") }}</p>
+        </Field>
+
         <Field v-if="canEditDevicePin" :label="t('admin.employees.create.devicePin')">
           <input
             v-model="form.devicePin"
@@ -240,6 +248,7 @@ const props = defineProps({
   designations: { type: Array, default: () => [] },
   roles: { type: Array, default: () => [] },
   departments: { type: Array, default: () => [] },
+  sites: { type: Array, default: () => [] },
   teams: { type: Array, default: () => [] },
   shifts: { type: Array, default: () => [] },
   managers: { type: Array, default: () => [] },
@@ -274,6 +283,13 @@ const designationOptions = computed(() =>
 const roleOptions = computed(() =>
   withCurrentOption(props.roles, props.employee?.role, "slug")
 );
+// Site actuel gardé dans la liste même s'il a été désactivé.
+const siteOptions = computed(() => {
+  const e = props.employee;
+  if (e?.siteId == null || props.sites.some((s) => String(s.id) === String(e.siteId))) return props.sites;
+  return [{ id: e.siteId, name: e.siteName || `#${e.siteId}` }, ...props.sites];
+});
+
 const departmentOptions = computed(() =>
   withCurrentOption(props.departments, props.employee?.department)
 );
@@ -332,7 +348,7 @@ function buildForm(e) {
     joinDate: e?.joinDate || "",
     attendanceType: resolveAttendanceValue(e),
     qrGroup: e?.qrGroup || "",
-    ...(props.canEditDevicePin && { devicePin: e?.devicePin || "" }),
+    ...(props.canEditDevicePin && { devicePin: e?.devicePin || "", siteId: e?.siteId != null ? String(e.siteId) : "" }),
   };
 }
 

@@ -51,7 +51,7 @@ const PerformanceReviews = () => import("../pages/PerformanceReviews.vue");
 const Training = () => import("../pages/Training.vue");
 const AdminTrainings = () => import("../pages/AdminTrainings.vue");
 const AdminEquipments = () => import("../pages/AdminEquipments.vue");
-const Reports = () => import("../pages/Reports.vue");
+const HrAnalytics = () => import("../pages/reports/HrAnalytics.vue");
 const Departments = () => import("../pages/organization/Departments.vue");
 const DepartmentDetail = () => import("../pages/DepartmentDetail.vue");
 const Recruitment = () => import("../pages/Recruitment.vue");
@@ -176,6 +176,7 @@ const routePermissionRules = [
   { prefix: "/admin-equipments", anyOf: ["organization.manage", "employees.manage"] },
   { prefix: "/settings", anyOf: ["settings.manage"] },
   { prefix: "/reports", anyOf: ["reports.view"] },
+  { prefix: "/reports/hr", anyOf: ["reports.view", "payroll.view", "payroll.manage"] },
   { prefix: "/compliance", anyOf: ["reports.view"] },
   { prefix: "/entreprise", anyOf: ["settings.manage"] },
   { prefix: "/company-info", anyOf: ["settings.manage"] },
@@ -697,8 +698,13 @@ const routes = [
   },
   {
     path: "/reports",
-    name: "Reports",
-    component: Reports,
+    redirect: "/reports/hr",
+  },
+  {
+    path: "/reports/hr",
+    name: "HrAnalytics",
+    component: HrAnalytics,
+    meta: { titleKey: "reports.hr.title" },
   },
   {
     path: "/compliance/declarations",

@@ -264,6 +264,14 @@
         </p>
       </div>
       <div class="mt-4">
+        <FieldLabel>{{ t("admin.employees.create.site") }}</FieldLabel>
+        <select v-model="form.siteId" data-testid="site" class="input-base text-sm">
+          <option value="">{{ t("admin.employees.create.selectSite") }}</option>
+          <option v-for="s in sites" :key="s.id" :value="String(s.id)">{{ s.name }}</option>
+        </select>
+        <p class="text-xs text-neutral-400 mt-1">{{ t("admin.employees.create.siteHint") }}</p>
+      </div>
+      <div class="mt-4">
         <FieldLabel>{{ t("admin.employees.create.devicePin") }}</FieldLabel>
         <input
           v-model="form.devicePin"
@@ -401,5 +409,5 @@ import { FieldLabel, NEW_EMPLOYEE_FORM } from "./formParts.js";
 
 /** Étape 2 du formulaire de création : poste, rattachement, contrat, paiement, compte. */
 const { t } = useI18n();
-const { MARITAL_STATUSES, PAYMENT_METHODS, MOBILE_MONEY_OPERATORS, resourcesLoading, resourcesError, teams, designations, shifts, managers, departments, attendanceTypes, roleOptions, loadResources, form, errors, mobileMoneyPlaceholder, probationEndDate } = inject(NEW_EMPLOYEE_FORM);
+const { MARITAL_STATUSES, PAYMENT_METHODS, MOBILE_MONEY_OPERATORS, resourcesLoading, resourcesError, teams, designations, shifts, managers, departments, sites, attendanceTypes, roleOptions, loadResources, form, errors, mobileMoneyPlaceholder, probationEndDate } = inject(NEW_EMPLOYEE_FORM);
 </script>

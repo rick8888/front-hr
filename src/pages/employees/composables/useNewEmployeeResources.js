@@ -2,6 +2,7 @@ import { ref, computed } from "vue";
 import { teamsApiService } from "../../organization/services/teams.api.service.js";
 import { designationsApiService } from "../../organization/services/designations.api.service.js";
 import { departmentsApiService } from "../../organization/services/departments.api.service.js";
+import { sitesApiService } from "../../organization/services/sites.api.service.js";
 import { countriesApiService } from "../../organization/services/countries.api.service.js";
 import { shiftsApiService } from "../../attendance/services/shifts.api.service.js";
 import { attendanceTypesApiService } from "../../attendance/services/attendanceTypes.api.service.js";
@@ -133,6 +134,7 @@ export function useNewEmployeeResources() {
   const managers = ref([]);
   const employees = ref([]);
   const departments = ref([]);
+  const sites = ref([]);
   const countries = ref([]);
   const attendanceTypes = ref([]);
   const roles = ref([]);
@@ -175,6 +177,7 @@ export function useNewEmployeeResources() {
         countriesList,
         attendanceTypesList,
         rolesList,
+        sitesList,
       ] = await Promise.all([
         teamsApiService.fetchAll(),
         designationsApiService.fetchAll(),
@@ -185,6 +188,7 @@ export function useNewEmployeeResources() {
         countriesApiService.fetchAll().catch(() => []),
         attendanceTypesApiService.fetchAll({ activeOnly: true }).catch(() => []),
         rolesApiService.fetchAll().catch(() => []),
+        sitesApiService.fetchAll().catch(() => []),
       ]);
 
       teams.value = teamsList.filter(isActive).map(normalizeTeamOption);
@@ -201,6 +205,7 @@ export function useNewEmployeeResources() {
       countries.value = countriesList.map(normalizeCountryOption);
       attendanceTypes.value = attendanceTypesList;
       roles.value = (Array.isArray(rolesList) ? rolesList : []).map(normalizeRoleOption);
+      sites.value = sitesList.filter(isActive).map((s) => ({ id: s.id, name: s.name }));
     } catch (e) {
       error.value =
         parseApiError(e) || t("admin.employees.create.error.resources");
@@ -217,6 +222,7 @@ export function useNewEmployeeResources() {
     shifts,
     managers,
     departments,
+    sites,
     countries,
     attendanceTypes,
     roles,
