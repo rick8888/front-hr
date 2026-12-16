@@ -388,6 +388,34 @@ textarea:focus {
   scrollbar-color: rgb(var(--c-neutral-300)) transparent;
 }
 
+/* Barre de défilement de la sidebar : couleurs de la sidebar navy */
+.sidebar-scroll,
+.premium-shell--sup-admin > aside nav {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.14) transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar,
+.premium-shell--sup-admin > aside nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track,
+.premium-shell--sup-admin > aside nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb,
+.premium-shell--sup-admin > aside nav::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.14);
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover,
+.premium-shell--sup-admin > aside nav::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+
 /* ==========================================================================
    Responsive mobile (tableaux en cartes, grilles)
    ========================================================================== */

@@ -24,7 +24,7 @@
     </div>
 
     <!-- Navigation -->
-    <nav class="flex-1 overflow-y-auto px-2.5 py-3" :aria-label="t('header.menu')">
+    <nav class="sidebar-scroll flex-1 overflow-y-auto px-2.5 py-3" :aria-label="t('header.menu')">
       <!-- Employé -->
       <ul v-if="authStore.isEmployee" class="space-y-px">
         <li>
