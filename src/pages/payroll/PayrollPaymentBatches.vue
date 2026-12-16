@@ -1,9 +1,13 @@
 <template>
   <div class="mx-auto max-w-7xl px-4 py-4 sm:px-8 sm:py-6">
-    <div class="mb-6">
-      <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.batches.title") }}</h1>
-      <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.batches.subtitle") }}</p>
+    <div class="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-semibold text-neutral-900 tracking-tight">{{ t("statutory.batches.title") }}</h1>
+        <p class="mt-1 max-w-3xl text-sm text-neutral-600">{{ t("statutory.batches.subtitle") }}</p>
+      </div>
+      <button type="button" class="btn-outline" @click="filesOpen = true">{{ t("statutory.files.button") }}</button>
     </div>
+    <PaymentFileSettingsModal v-model:open="filesOpen" @saved="fileSettings = $event" />
 
     <form
       class="mb-6 grid grid-cols-1 gap-4 rounded-xl border border-neutral-200 bg-white p-4 shadow-sm sm:grid-cols-4 sm:items-end"
@@ -41,6 +45,12 @@
       <p class="mb-1 font-semibold">{{ t("statutory.batches.skipped") }}</p>
       <ul class="list-disc pl-5">
         <li v-for="s in skipped" :key="s.employee_id">{{ s.matricule }} — {{ s.reason }}</li>
+      </ul>
+    </div>
+    <div v-if="warnings.length" class="mb-4 rounded-lg border border-warning-200 bg-warning-50 px-4 py-3 text-sm text-warning-800">
+      <p class="mb-1 font-semibold">{{ t("statutory.batches.warnings") }}</p>
+      <ul class="list-disc pl-5">
+        <li v-for="w in warnings" :key="w.employee_id">{{ w.matricule }} — {{ w.reason }}</li>
       </ul>
     </div>
 
@@ -82,9 +92,20 @@
                 </span>
               </td>
               <td class="space-x-3 whitespace-nowrap px-4 py-3 text-right">
-                <button v-if="batch.status !== 'cancelled'" type="button" class="text-secondary-600 hover:underline" @click="download(batch)">
-                  {{ t("statutory.batches.export") }}
-                </button>
+                <template v-if="batch.status !== 'cancelled'">
+                  <select
+                    v-if="formatsFor(batch).length > 1"
+                    v-model="chosenFormat[batch.id]"
+                    class="input-base inline-block w-56 py-1 text-xs"
+                    :aria-label="t('statutory.files.format')"
+                  >
+                    <option :value="undefined">{{ t("statutory.files.defaultFormat") }}</option>
+                    <option v-for="f in formatsFor(batch)" :key="f.key" :value="f.key">{{ f.label }}</option>
+                  </select>
+                  <button type="button" class="text-secondary-600 hover:underline" @click="download(batch)">
+                    {{ t("statutory.batches.export") }}
+                  </button>
+                </template>
                 <button
                   v-if="['draft', 'exported'].includes(batch.status)"
                   type="button"
@@ -137,6 +158,7 @@
 <script setup>
 import { onMounted, reactive, ref } from "vue";
 import ConfirmDialog from "../../components/common/ConfirmDialog.vue";
+import PaymentFileSettingsModal from "./components/PaymentFileSettingsModal.vue";
 import { MOBILE_MONEY_OPERATORS } from "../../config/mobileMoneyOperators.js";
 import { useI18n } from "../../i18n/index.js";
 import { parseApiError } from "../../utils/apiErrors.js";
@@ -157,6 +179,17 @@ const method = ref("bank");
 const operator = ref("");
 const batches = ref([]);
 const skipped = ref([]);
+const warnings = ref([]);
+const filesOpen = ref(false);
+const fileSettings = ref(null);
+/** Format choisi par lot (sinon format par défaut de la société). */
+const chosenFormat = reactive({});
+
+function formatsFor(batch) {
+  return (fileSettings.value?.formats ?? []).filter(
+    (f) => f.method === batch.method && (!batch.operator || !f.operator || f.operator === batch.operator),
+  );
+}
 const expanded = reactive({});
 const loading = ref(false);
 const preparing = ref(false);
@@ -190,6 +223,7 @@ async function prepare() {
       operator: method.value === "mobile_money" && operator.value ? operator.value : null,
     });
     skipped.value = result.skipped;
+    warnings.value = result.warnings;
     message.value = result.batches.length
       ? t("statutory.batches.created", { count: result.batches.length })
       : t("statutory.batches.none");
@@ -216,7 +250,7 @@ async function toggle(batch) {
 async function download(batch) {
   error.value = "";
   try {
-    await paymentBatchApi.download(batch);
+    await paymentBatchApi.download(batch, chosenFormat[batch.id] ?? null);
     await load();
   } catch (e) {
     error.value = parseApiError(e);
@@ -241,5 +275,8 @@ async function runConfirm() {
   }
 }
 
-onMounted(load);
+onMounted(async () => {
+  await load();
+  fileSettings.value = await paymentBatchApi.fileSettings().catch(() => null);
+});
 </script>

@@ -34,13 +34,27 @@ export const paymentBatchApi = {
     const { data } = await apiClient.get(`/payment-batches/${id}`);
     return unwrapResource(data);
   },
-  /** @returns {Promise<{batches: object[], skipped: object[]}>} */
+  /** @returns {Promise<{batches: object[], skipped: object[], warnings: object[]}>} */
   async prepare(payload) {
     const { data } = await apiClient.post("/payment-batches/prepare", payload);
-    return { batches: unwrapList(data), skipped: Array.isArray(data?.skipped) ? data.skipped : [] };
+    return {
+      batches: unwrapList(data),
+      skipped: Array.isArray(data?.skipped) ? data.skipped : [],
+      warnings: Array.isArray(data?.warnings) ? data.warnings : [],
+    };
   },
-  async download(batch) {
-    await downloadFile(`/payment-batches/${batch.id}/export`, `paiement-${batch.period}-${batch.method}.csv`);
+  /** Fichier du lot, au format choisi (sinon format par défaut de la société). */
+  async download(batch, format = null) {
+    await downloadFile(`/payment-batches/${batch.id}/export`, `paiement-${batch.period}-${batch.method}.csv`, format ? { params: { format } } : {});
+  },
+  /** Formats de fichiers de paiement (3.3). */
+  async fileSettings() {
+    const { data } = await apiClient.get("/payment-file-settings");
+    return data?.data ?? data;
+  },
+  async saveFileSettings(payload) {
+    const { data } = await apiClient.put("/payment-file-settings", payload);
+    return data?.data ?? data;
   },
   async markPaid(id) {
     const { data } = await apiClient.post(`/payment-batches/${id}/mark-paid`);

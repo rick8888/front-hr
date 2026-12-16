@@ -19,6 +19,6 @@ export const MOBILE_MONEY_OPERATORS = [
     id: "mpesa",
     label: "M-Pesa",
     description: "Paiement via portefeuille M-Pesa",
-    phonePlaceholder: "+254 712 345 678",
+    phonePlaceholder: "+243 81 123 4567",
   },
 ];
