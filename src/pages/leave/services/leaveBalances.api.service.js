@@ -32,6 +32,12 @@ export const leaveBalancesApiService = {
     return unwrap(data);
   },
 
+  /** Mode d'acquisition des congés légaux : "monthly" (automatique chaque mois) ou "annual". */
+  async legalMode(mode, year) {
+    const { data } = await apiClient.put("/legal-leave/mode", { mode, year });
+    return unwrap(data);
+  },
+
   async setInitial(employeeCode, payload) {
     const { data } = await apiClient.put(
       `/leave-balances/${encodeURIComponent(employeeCode)}/initial`,

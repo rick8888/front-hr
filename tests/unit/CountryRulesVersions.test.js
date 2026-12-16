@@ -138,3 +138,28 @@ describe("congés légaux", () => {
     expect(wrapper.emitted("applied")).toHaveLength(1);
   });
 });
+
+describe("acquisition mensuelle des congés", () => {
+  it("bascule en mensuel, affiche l'acquis à ce jour et le nombre de mois crédités", async () => {
+    const { default: LegalLeaveModal } = await import("../../src/pages/leave-management/components/LegalLeaveModal.vue");
+    const { leaveBalancesApiService } = await import("../../src/pages/leave/services/leaveBalances.api.service.js");
+    const row = { employee_id: 1, name: "Agent KS-1", matricule: "KS-1", months: 12, rate: 1, seniority_days: 2, days: 14, current: null, minor: false };
+    vi.spyOn(leaveBalancesApiService, "legalPreview").mockResolvedValue({ mode: "annual", missing_types: [], to_raise: 1, rows: [{ ...row, status: "raise", accrued: 0 }] });
+    const setMode = vi.spyOn(leaveBalancesApiService, "legalMode").mockResolvedValue({
+      credited: 6,
+      preview: { mode: "monthly", missing_types: [], to_raise: 0, rows: [{ ...row, current: 7, status: "monthly", accrued: 7 }] },
+    });
+    const wrapper = mount(LegalLeaveModal, { props: { open: true }, global: { stubs } });
+    await flushPromises();
+    expect(wrapper.text()).not.toContain("Acquis à ce jour");
+
+    await wrapper.find("input[type=radio][value=monthly]").trigger("change");
+    await flushPromises();
+
+    expect(setMode).toHaveBeenCalledWith("monthly", new Date().getFullYear());
+    expect(wrapper.text()).toContain("Acquis à ce jour");
+    expect(wrapper.text()).toContain("6 mois crédité(s).");
+    expect(wrapper.text()).toContain("Mettre à jour maintenant");
+    expect(wrapper.find("input[type=radio][value=monthly]").element.checked).toBe(true);
+  });
+});

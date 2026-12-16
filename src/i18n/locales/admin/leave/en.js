@@ -408,4 +408,13 @@ export default {
   "admin.leave.legal.apply": "Apply ({count} balance(s) to raise)",
   "admin.leave.legal.close": "Close",
   "admin.leave.legal.done": "{raised} balance(s) raised, {types} leave type(s) created.",
+  "admin.leave.legal.col.accrued": "Accrued to date",
+  "admin.leave.legal.status.monthly": "Monthly",
+  "admin.leave.legal.accrueNow": "Update now",
+  "admin.leave.legal.credited": "{count} month(s) credited.",
+  "admin.leave.legal.mode.label": "Annual leave accrual",
+  "admin.leave.legal.mode.monthly": "Every month (automatic)",
+  "admin.leave.legal.mode.monthlyHelp": "Each full month of service credits that month's entitlement on the 1st of the next month; missing months are caught up. A year already credited in one go is not credited again.",
+  "admin.leave.legal.mode.annual": "Once a year",
+  "admin.leave.legal.mode.annualHelp": "The year's entitlement is credited in one go with the “Apply” button.",
 };

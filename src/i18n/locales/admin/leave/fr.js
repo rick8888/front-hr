@@ -408,4 +408,13 @@ export default {
   "admin.leave.legal.apply": "Appliquer ({count} solde(s) à relever)",
   "admin.leave.legal.close": "Fermer",
   "admin.leave.legal.done": "{raised} solde(s) relevé(s), {types} type(s) de congé créé(s).",
+  "admin.leave.legal.col.accrued": "Acquis à ce jour",
+  "admin.leave.legal.status.monthly": "Mensuel",
+  "admin.leave.legal.accrueNow": "Mettre à jour maintenant",
+  "admin.leave.legal.credited": "{count} mois crédité(s).",
+  "admin.leave.legal.mode.label": "Acquisition du congé annuel",
+  "admin.leave.legal.mode.monthly": "Chaque mois (automatique)",
+  "admin.leave.legal.mode.monthlyHelp": "Chaque mois entier de service crédite le droit du mois le 1er du mois suivant, mois manquants rattrapés. Une année déjà créditée en une fois n’est pas recréditée.",
+  "admin.leave.legal.mode.annual": "Une fois par an",
+  "admin.leave.legal.mode.annualHelp": "Le droit de l’année est crédité en une fois avec le bouton « Appliquer ».",
 };
