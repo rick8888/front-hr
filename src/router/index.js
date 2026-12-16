@@ -115,6 +115,7 @@ import SupAdminLayout from "../components/layout/SupAdminLayout.vue";
 const EntreprisesPage = () => import("../pages/sup-admin/entreprises/EntreprisesPage.vue");
 const FiscalitesPage = () => import("../pages/sup-admin/fiscalites/FiscalitesPage.vue");
 const CotisationsPage = () => import("../pages/sup-admin/cotisations/CotisationsPage.vue");
+const CountryRulesPage = () => import("../pages/sup-admin/regles-pays/CountryRulesPage.vue");
 const DeclarationsPage = () => import("../pages/sup-admin/declarations/DeclarationsPage.vue");
 const PlansPage = () => import("../pages/sup-admin/plans/PlansPage.vue");
 const FacturationPage = () => import("../pages/sup-admin/facturation/FacturationPage.vue");
@@ -935,6 +936,12 @@ const routes = [
         name: "SupAdminCotisations",
         component: CotisationsPage,
         meta: { title: "Cotisations légales" },
+      },
+      {
+        path: "regles-pays",
+        name: "SupAdminCountryRules",
+        component: CountryRulesPage,
+        meta: { title: "Règles pays" },
       },
       {
         path: "declarations",

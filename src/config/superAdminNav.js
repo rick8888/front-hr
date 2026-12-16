@@ -24,6 +24,12 @@ export const SUPER_ADMIN_NAV = [
     icon: "\u{1F4CA}",
   },
   {
+    id: "regles-pays",
+    label: "Règles pays",
+    path: "/sup-admin/regles-pays",
+    icon: "\u{1F4D1}",
+  },
+  {
     id: "declarations",
     label: "Déclarations",
     path: "/sup-admin/declarations",

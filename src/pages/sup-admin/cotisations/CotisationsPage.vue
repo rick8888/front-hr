@@ -137,30 +137,33 @@
             <td class="px-4 py-3">
               <LegalTaxTypeBadge :type="tax.type" />
               <p v-if="tax.type === 'progressive'" class="mt-1 text-xs text-neutral-500">
-                {{ tax.brackets?.length ?? 0 }} tranche(s)
+                {{ tax.current ? tax.current.brackets_count : (tax.brackets?.length ?? 0) }} tranche(s)
               </p>
             </td>
             <td class="px-4 py-3 text-sm text-neutral-600">{{ baseTargetLabel(tax.base_target) }}</td>
             <td class="px-4 py-3 text-sm text-neutral-800">
               <template v-if="tax.type === 'percent' || tax.type === 'formula'">
-                {{ formatRatePercent(tax.employer_rate) }}
+                {{ formatRatePercent(inForce(tax).employer_rate) }}
               </template>
               <template v-else-if="tax.type === 'fixed'">
-                {{ formatAmount(tax.employer_rate, currency) }}
+                {{ formatAmount(inForce(tax).employer_rate, currency) }}
               </template>
               <span v-else class="text-neutral-400">—</span>
             </td>
             <td class="px-4 py-3 text-sm text-neutral-800">
               <template v-if="tax.type === 'percent' || tax.type === 'formula'">
-                {{ formatRatePercent(tax.employee_rate) }}
+                {{ formatRatePercent(inForce(tax).employee_rate) }}
               </template>
               <template v-else-if="tax.type === 'fixed'">
-                {{ formatAmount(tax.employee_rate, currency) }}
+                {{ formatAmount(inForce(tax).employee_rate, currency) }}
               </template>
               <span v-else class="text-neutral-400">—</span>
             </td>
             <td class="px-4 py-3 text-sm text-neutral-600">
-              {{ tax.ceiling != null ? formatAmount(tax.ceiling, currency) : "—" }}
+              {{ inForce(tax).ceiling != null ? formatAmount(inForce(tax).ceiling, currency) : "—" }}
+              <p v-if="tax.current" class="mt-1 text-xs text-sky-700" :title="tax.current.legal_reference || ''">
+                Version du {{ formatShortDate(tax.current.effective_from) }}
+              </p>
             </td>
             <td class="px-4 py-3">
               <span
@@ -188,6 +191,14 @@
               </button>
               <button
                 type="button"
+                class="mr-2 text-sm font-medium text-primary-600 hover:text-primary-800"
+                :disabled="store.saving"
+                @click="openVersions(tax)"
+              >
+                Versions<span v-if="tax.versions_count"> ({{ tax.versions_count }})</span>
+              </button>
+              <button
+                type="button"
                 class="text-sm text-red-600 hover:text-red-800"
                 :disabled="store.saving"
                 @click="requestDelete(tax)"
@@ -207,6 +218,13 @@
       :default-country-id="store.selectedCountryId"
       :disabled="store.saving"
       @save="onSave"
+    />
+
+    <LegalTaxVersionsModal
+      v-model:open="versionsOpen"
+      :tax="versionsTax"
+      :currency="currency"
+      @changed="store.fetchLegalTaxes()"
     />
 
     <ConfirmDialog
@@ -231,6 +249,7 @@ import ListingTableShell from "../../../components/leave-management/ListingTable
 import LegalTaxCategoryBadge from "./components/LegalTaxCategoryBadge.vue";
 import LegalTaxTypeBadge from "./components/LegalTaxTypeBadge.vue";
 import LegalTaxFormModal from "./components/LegalTaxFormModal.vue";
+import LegalTaxVersionsModal from "./components/LegalTaxVersionsModal.vue";
 import {
   baseTargetLabel,
   formatRatePercent,
@@ -262,6 +281,23 @@ const {
   pageSize: 10,
   searchFields: ["code", "name", "description", "category", "type", "base_target"],
 });
+
+const versionsOpen = ref(false);
+const versionsTax = ref(null);
+
+/** Valeurs en vigueur aujourd'hui : version datée si elle existe, sinon la fiche. */
+function inForce(tax) {
+  return tax.current ?? tax;
+}
+
+function formatShortDate(iso) {
+  return new Date(`${iso}T00:00:00`).toLocaleDateString("fr-FR");
+}
+
+function openVersions(tax) {
+  versionsTax.value = tax;
+  versionsOpen.value = true;
+}
 
 function openCreate() {
   editingTax.value = null;
