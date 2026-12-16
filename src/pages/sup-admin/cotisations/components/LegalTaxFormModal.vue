@@ -7,6 +7,18 @@
     @update:model-value="$emit('update:open', $event)"
   >
     <form v-if="open" class="space-y-5" @submit.prevent="submit">
+      <p v-if="isEdit" class="rounded-lg border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-900">
+        Modifier la fiche corrige les valeurs d’origine<span v-if="tax?.versions_count"> (mois antérieurs à la première version datée)</span>.
+        Pour un changement de loi, utilisez plutôt le bouton « Versions » : les mois passés gardent leurs valeurs.
+      </p>
+      <div v-if="correctionMessage" class="space-y-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="alert">
+        <p>{{ correctionMessage }}</p>
+        <label class="block">
+          <span class="mb-1 block font-medium">Motif de la correction <span class="text-red-500">*</span></span>
+          <textarea v-model="form.correction_reason" rows="2" maxlength="500" class="input-base w-full" placeholder="Ex. taux saisi par erreur à 5,5 % au lieu de 5 %" />
+        </label>
+      </div>
+      <p v-if="serverError" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">{{ serverError }}</p>
       <div class="grid gap-4 sm:grid-cols-2">
         <div>
           <label class="mb-1 block text-sm font-medium text-neutral-800">
@@ -211,6 +223,7 @@
 import { computed, reactive, ref, watch } from "vue";
 import Modal from "../../../../components/common/Modal.vue";
 import TaxBracketsEditor from "./TaxBracketsEditor.vue";
+import { parseApiError } from "../../../../utils/apiErrors.js";
 import {
   LEGAL_TAX_TYPE_LABELS,
   LEGAL_TAX_CATEGORY_LABELS,
@@ -225,15 +238,19 @@ const props = defineProps({
   countries: { type: Array, default: () => [] },
   defaultCountryId: { type: Number, default: null },
   disabled: { type: Boolean, default: false },
+  /** Enregistre et renvoie une promesse : la fenêtre ne se ferme qu'en cas de succès. */
+  saveHandler: { type: Function, required: true },
 });
 
-const emit = defineEmits(["update:open", "save"]);
+const emit = defineEmits(["update:open"]);
 
 const typeLabels = LEGAL_TAX_TYPE_LABELS;
 const categoryLabels = LEGAL_TAX_CATEGORY_LABELS;
 const baseLabels = BASE_TARGET_LABELS;
 const isEdit = computed(() => !!props.tax?.id);
 const errors = ref({});
+const serverError = ref("");
+const correctionMessage = ref("");
 
 const currency = computed(() => {
   const country = countryById(props.countries, form.country_id);
@@ -263,6 +280,7 @@ const form = reactive({
   effective_from: "",
   effective_to: "",
   brackets: [],
+  correction_reason: "",
 });
 
 watch(
@@ -270,6 +288,9 @@ watch(
   (isOpen) => {
     if (!isOpen) return;
     errors.value = {};
+    serverError.value = "";
+    correctionMessage.value = "";
+    form.correction_reason = "";
     if (props.tax) {
       Object.assign(form, {
         country_id: props.tax.country_id,
@@ -377,12 +398,23 @@ function buildPayload() {
     effective_from: form.effective_from || null,
     effective_to: form.effective_to || null,
     brackets: form.type === "progressive" ? form.brackets : [],
+    ...(form.correction_reason.trim() ? { correction_reason: form.correction_reason.trim() } : {}),
   };
 }
 
-function submit() {
+async function submit() {
   if (!validate()) return;
-  emit("save", buildPayload());
-  emit("update:open", false);
+  serverError.value = "";
+  try {
+    await props.saveHandler(buildPayload());
+    emit("update:open", false);
+  } catch (e) {
+    const fieldErrors = e?.response?.data?.errors ?? {};
+    if (fieldErrors.correction_reason) {
+      correctionMessage.value = [fieldErrors.correction_reason].flat().join(" ");
+    } else {
+      serverError.value = parseApiError(e);
+    }
+  }
 }
 </script>

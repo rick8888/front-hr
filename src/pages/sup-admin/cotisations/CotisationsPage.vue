@@ -217,7 +217,7 @@
       :countries="store.countries"
       :default-country-id="store.selectedCountryId"
       :disabled="store.saving"
-      @save="onSave"
+      :save-handler="onSave"
     />
 
     <LegalTaxVersionsModal
@@ -309,11 +309,17 @@ function openEdit(tax) {
   modalOpen.value = true;
 }
 
+/** L'erreur s'affiche dans la fenêtre d'édition, pas en haut de la page. */
 async function onSave(payload) {
-  if (editingTax.value?.id) {
-    await store.updateLegalTax(editingTax.value.id, payload);
-  } else {
-    await store.createLegalTax(payload);
+  try {
+    if (editingTax.value?.id) {
+      await store.updateLegalTax(editingTax.value.id, payload);
+    } else {
+      await store.createLegalTax(payload);
+    }
+  } catch (e) {
+    store.error = null;
+    throw e;
   }
 }
 

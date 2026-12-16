@@ -20,6 +20,18 @@ export const leaveBalancesApiService = {
     return unwrap(data);
   },
 
+  /** Congés légaux du pays (3.2) : aperçu du droit annuel de chaque salarié. */
+  async legalPreview(year) {
+    const { data } = await apiClient.get("/legal-leave/entitlements", { params: { year } });
+    return unwrap(data);
+  },
+
+  /** Crée les types légaux manquants et relève les soldes inférieurs au minimum légal. */
+  async legalApply(year) {
+    const { data } = await apiClient.post("/legal-leave/entitlements", { year });
+    return unwrap(data);
+  },
+
   async setInitial(employeeCode, payload) {
     const { data } = await apiClient.put(
       `/leave-balances/${encodeURIComponent(employeeCode)}/initial`,

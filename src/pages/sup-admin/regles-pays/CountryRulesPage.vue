@@ -3,9 +3,9 @@
     <PageHero title="Règles pays" :breadcrumbs="[{ label: 'Super Admin' }, { label: 'Règles pays' }]" />
 
     <p class="mb-6 max-w-3xl text-sm text-neutral-600">
-      Règles de rupture du contrat et plan comptable de paie, par pays et datées. Une version s’applique à partir de sa date
-      (date de sortie pour un décompte final, fin du mois exporté pour la comptabilité) ; sans version, l’application utilise
-      les règles livrées. Les cotisations et barèmes se versionnent dans « Cotisations légales ».
+      Règles de rupture du contrat, congés légaux et plan comptable de paie, par pays et datées. Une version s’applique à
+      partir de sa date (date de sortie pour un décompte final, 1er janvier de l’année pour les congés, fin du mois exporté
+      pour la comptabilité) ; sans version, l’application utilise les règles livrées. Les cotisations et barèmes se versionnent dans « Cotisations légales ».
     </p>
 
     <div class="mb-6 flex flex-wrap items-end gap-4">
@@ -77,8 +77,9 @@
           </label>
         </div>
 
-        <TerminationRulesForm v-if="kind === 'termination'" v-model="termination" />
-        <AccountingPlanForm v-else v-model="accounting" />
+        <TerminationRulesForm v-if="kind === 'termination'" v-model="forms.termination" />
+        <LeaveRulesForm v-else-if="kind === 'leave'" v-model="forms.leave" />
+        <AccountingPlanForm v-else v-model="forms.accounting" />
 
         <label class="block text-sm">
           <span class="mb-1 block font-medium text-neutral-800">Commentaire</span>
@@ -98,11 +99,12 @@ import PageHero from "../../../components/common/PageHero.vue";
 import { parseApiError } from "../../../utils/apiErrors.js";
 import { countriesApiService } from "../../organization/services/countries.api.service.js";
 import AccountingPlanForm from "./components/AccountingPlanForm.vue";
+import LeaveRulesForm from "./components/LeaveRulesForm.vue";
 import TerminationRulesForm from "./components/TerminationRulesForm.vue";
 import { countryRulesApi } from "./services/country-rules.api.service.js";
 
 /** Règles pays datées (3.2) : rupture du contrat et plan comptable. */
-const KINDS = { termination: "Rupture du contrat", accounting: "Plan comptable" };
+const KINDS = { termination: "Rupture du contrat", leave: "Congés légaux", accounting: "Plan comptable" };
 
 const countries = ref([{ code: "CD", name: "RD Congo" }]);
 const country = ref("CD");
@@ -113,8 +115,8 @@ const busy = ref(false);
 const error = ref("");
 const saved = ref(false);
 const meta = reactive({ effective_from: "", legal_reference: "", note: "" });
-const termination = ref(null);
-const accounting = ref(null);
+/** Une saisie par type de règles. */
+const forms = reactive({ termination: null, leave: null, accounting: null });
 
 function firstOfNextMonth() {
   const d = new Date();
@@ -130,8 +132,7 @@ function formatDate(iso) {
 /** Copie profonde : le formulaire ne modifie jamais l'historique affiché. */
 function fill(payload) {
   const copy = payload ? JSON.parse(JSON.stringify(payload)) : null;
-  if (kind.value === "termination") termination.value = copy;
-  else accounting.value = copy;
+  forms[kind.value] = copy;
 }
 
 function resetForm() {
@@ -164,7 +165,7 @@ async function submit() {
       effective_from: meta.effective_from,
       legal_reference: meta.legal_reference.trim() || null,
       note: meta.note.trim() || null,
-      payload: kind.value === "termination" ? termination.value : accounting.value,
+      payload: forms[kind.value],
     });
     resetForm();
     saved.value = true;

@@ -77,3 +77,64 @@ describe("règles pays", () => {
     expect(wrapper.text()).toContain("Version enregistrée.");
   });
 });
+
+describe("modification d'une cotisation", () => {
+  it("demande un motif quand la correction touche des bulletins validés, puis le renvoie", async () => {
+    const { default: LegalTaxFormModal } = await import("../../src/pages/sup-admin/cotisations/components/LegalTaxFormModal.vue");
+    const refusal = { response: { status: 422, data: { errors: { correction_reason: ["Ces paramètres ont servi à 2 bulletin(s)…"] } } } };
+    const saveHandler = vi.fn().mockRejectedValueOnce(refusal).mockResolvedValueOnce({});
+    const tax = { id: 1, country_id: 1, code: "CNSS_RDC", name: "CNSS", type: "percent", base_target: "GROSS", employer_rate: 0.13, employee_rate: 0.05, versions_count: 1 };
+    const wrapper = mount(LegalTaxFormModal, {
+      props: { open: false, tax, countries: [{ id: 1, code: "CD", currency: "CDF" }], saveHandler },
+      global: { stubs: { Modal: { props: ["modelValue"], template: "<div v-if='modelValue'><slot /><slot name='footer' /></div>" }, TaxBracketsEditor: true } },
+    });
+    await wrapper.setProps({ open: true });
+
+    expect(wrapper.text()).toContain("utilisez plutôt le bouton « Versions »");
+    const save = () => wrapper.findAll("button").find((b) => b.text() === "Enregistrer").trigger("click");
+    await save();
+    await flushPromises();
+    expect(wrapper.text()).toContain("Ces paramètres ont servi à 2 bulletin(s)");
+    expect(wrapper.emitted("update:open")).toBeUndefined();
+
+    await wrapper.find("textarea[maxlength='500']").setValue("Erreur de saisie du taux");
+    await save();
+    await flushPromises();
+    expect(saveHandler.mock.calls[1][0].correction_reason).toBe("Erreur de saisie du taux");
+    expect(saveHandler.mock.calls[0][0].correction_reason).toBeUndefined();
+    expect(wrapper.emitted("update:open")).toEqual([[false]]);
+  });
+});
+
+describe("congés légaux", () => {
+  it("affiche le droit légal par salarié puis applique et recharge les soldes", async () => {
+    const { default: LegalLeaveModal } = await import("../../src/pages/leave-management/components/LegalLeaveModal.vue");
+    const { leaveBalancesApiService } = await import("../../src/pages/leave/services/leaveBalances.api.service.js");
+    const preview = {
+      year: 2026,
+      description: "RDC [À VALIDER]",
+      missing_types: [{ code: "CONGE_ANNUEL", name: "Congé annuel" }],
+      to_raise: 1,
+      rows: [
+        { employee_id: 1, name: "Agent KS-1", matricule: "KS-1", months: 12, rate: 1, seniority_days: 2, days: 14, current: null, status: "raise", minor: false },
+        { employee_id: 2, name: "Agent KS-3", matricule: "KS-3", months: 12, rate: 1.5, seniority_days: 0, days: 18, current: 20, status: "above", minor: true },
+      ],
+    };
+    vi.spyOn(leaveBalancesApiService, "legalPreview").mockResolvedValue(preview);
+    const apply = vi.spyOn(leaveBalancesApiService, "legalApply").mockResolvedValue({ raised: 1, created_types: ["CONGE_ANNUEL"], preview: { ...preview, to_raise: 0, missing_types: [] } });
+    const wrapper = mount(LegalLeaveModal, { props: { open: true }, global: { stubs } });
+    await flushPromises();
+
+    expect(wrapper.text()).toContain("Congé annuel");
+    expect(wrapper.text()).toContain("À relever");
+    expect(wrapper.text()).toContain("Plus favorable");
+    expect(wrapper.text()).toContain("moins de 18 ans");
+    const button = wrapper.findAll("button").find((b) => b.text().startsWith("Appliquer"));
+    await button.trigger("click");
+    await flushPromises();
+
+    expect(apply).toHaveBeenCalledWith(new Date().getFullYear());
+    expect(wrapper.text()).toContain("1 solde(s) relevé(s), 1 type(s) de congé créé(s).");
+    expect(wrapper.emitted("applied")).toHaveLength(1);
+  });
+});

@@ -5,6 +5,11 @@
       :breadcrumbs="breadcrumbs"
     />
 
+    <div v-if="canApplyLegal" class="mb-4 flex justify-end">
+      <button type="button" class="btn-outline" @click="legalOpen = true">{{ t("admin.leave.legal.button") }}</button>
+    </div>
+    <LegalLeaveModal v-model:open="legalOpen" @applied="loadData" />
+
     <BalanceFiltersPanel
       v-model="filtersModel"
       :employee-options="employeeOptions"
@@ -158,14 +163,20 @@
 </template>
 
 <script setup>
-import { computed, onMounted } from "vue";
+import { computed, onMounted, ref } from "vue";
 import PageHero from "../../components/common/PageHero.vue";
 import ListingTableShell from "../../components/leave-management/ListingTableShell.vue";
 import BalanceFiltersPanel from "../../components/leave-management/BalanceFiltersPanel.vue";
 import { useLeaveBalances } from "../leave/composables/useLeaveBalances.js";
 import { useI18n } from "../../i18n/index.js";
+import { useAuthStore } from "../../stores/authStore.js";
+import LegalLeaveModal from "./components/LegalLeaveModal.vue";
 
 const { t, locale } = useI18n();
+const authStore = useAuthStore();
+/** Action collective : réservée aux administrateurs de la société. */
+const canApplyLegal = computed(() => ["admin", "tenant"].includes(authStore.user?.role));
+const legalOpen = ref(false);
 
 const breadcrumbs = computed(() => {
   void locale.value;
